@@ -1,0 +1,255 @@
+{
+  "projection": {
+    "asset_id": "POS-0052-T1",
+    "category": "POS",
+    "date_opened": "2025-12-22T20:58:00+05:30",
+    "description": "The receipt printer connected to POS terminal T1 has stopped printing customer receipts since approximately 20:45 today. Orders are being processed normally in the FoodTech POS system, but no physical receipts are being generated. The printer appears to be powered on and connected, but the system shows no response when attempting to print test receipts. This is affecting customer service as we cannot provide order confirmations.",
+    "escalation_flag": false,
+    "flags": [],
+    "observation_time": "2025-12-22T21:05:00+05:30",
+    "priority": "P3",
+    "related_tickets": [],
+    "store_id": "SW-0052",
+    "subcategory": "Printer Integration",
+    "subject": "Receipt printer not printing orders at POS terminal T1",
+    "system_version": "FoodTech POS v4.2.2",
+    "tags": [
+      "pos",
+      "printer-integration"
+    ],
+    "ticket_history": [
+      {
+        "actor": "L1 Agent",
+        "note": "Ticket received and assigned to queue. Initial troubleshooting advised: restart POS terminal and check USB/network cable connections to printer.",
+        "timestamp": "2025-12-22T21:05:00+05:30"
+      }
+    ],
+    "ticket_id": "INC-00064"
+  },
+  "triage": {
+    "clarification_questions": [],
+    "confidence": 0.95,
+    "error_codes": [],
+    "escalation_criteria": [],
+    "inferred_category": "Printers",
+    "model_route": "l1_guided",
+    "non_it_content": "",
+    "printer_issue": true,
+    "pure_non_it": false,
+    "rationale": "The issue is a standard printer connectivity/integration problem. The L1 agent has already advised a restart and cable check. Per the FAQ (C3), further L1 troubleshooting steps (checking print queue, verifying network status, and checking printer settings) should be performed before escalating to L2, as the current symptoms do not yet meet the specific L2 escalation criteria defined in C8 or C11.",
+    "steps_already_tried": [
+      {
+        "history_index": 0,
+        "source_kind": "ticket_history",
+        "text": "restart POS terminal and check USB/network cable connections to printer"
+      }
+    ],
+    "symptoms": [
+      "Receipt printer not printing customer receipts",
+      "System shows no response when attempting to print test receipts",
+      "Printer appears powered on and connected"
+    ]
+  },
+  "raw_resolution": {
+    "escalation": {
+      "asset_id": "POS-0052-T1",
+      "error_codes": "unknown",
+      "escalation_criteria": [
+        {
+          "citations": [
+            "C8"
+          ],
+          "text": "Escalate to L2 if printer IP is unreachable, test connection returns 'Connection Refused' or 'Port 9100 timeout', or if printer remains offline after troubleshooting [C8]."
+        }
+      ],
+      "executive_summary": "POS-0052-T1 receipt printer is failing to print customer receipts. The issue started at 20:45 today. The printer is powered on but unresponsive to test prints. Previous L1 attempts included a POS restart and cable check.",
+      "priority": "P3",
+      "recommended_next_steps": [
+        {
+          "citations": [
+            "C8"
+          ],
+          "text": "If the printer remains offline after L1 steps, perform a network ping to the printer IP address [C8]."
+        },
+        {
+          "citations": [
+            "C9"
+          ],
+          "text": "Capture screenshots of the Hardware Configuration menu and any error messages if the issue persists [C9]."
+        }
+      ],
+      "sla_due_times": {
+        "escalation_to_l2_due": "2025-12-22T23:58:00+05:30",
+        "first_response_due": "2025-12-22T21:58:00+05:30",
+        "resolution_target_due": "2025-12-23T04:58:00+05:30",
+        "status": "available"
+      },
+      "steps_already_tried": [
+        {
+          "history_index": 0,
+          "source_kind": "ticket_history",
+          "text": "restart POS terminal and check USB/network cable connections to printer"
+        }
+      ],
+      "store_impact": "Unable to provide customer receipts or order confirmations at POS terminal T1, impacting customer service."
+    },
+    "requester_summary": "The receipt printer at POS terminal T1 is not printing customer receipts despite appearing powered on and connected. The POS system shows no response when attempting to print test receipts.",
+    "steps": [
+      {
+        "citations": [
+          "C3"
+        ],
+        "text": "Power off the printer for 10 seconds, then power it back on to refresh the connection [C3]."
+      },
+      {
+        "citations": [
+          "C3"
+        ],
+        "text": "Check the StarMC Print v2 print queue on the POS terminal. If jobs are stuck, right-click the printer in system settings, select 'Clear Print Queue', and restart the POS system [C3]."
+      },
+      {
+        "citations": [
+          "C3"
+        ],
+        "text": "Verify the printer's network status. If the printer is network-connected, note the IP address from the printer's network settings display and verify the ethernet cable is firmly connected [C3]."
+      },
+      {
+        "citations": [
+          "C5"
+        ],
+        "text": "Verify the printer role assignment in Hardware Configuration. Ensure the printer is correctly designated as the 'Customer Receipt Printer' [C5]."
+      }
+    ],
+    "work_note": "L1 troubleshooting initiated. Advised user to perform power cycle, clear print queue, verify physical connections, and check printer role assignments per C3 and C5. Do not attempt to clean the thermal head or force paper removal if a jam is suspected; contact IT support if mechanical issues are found [C3]."
+  },
+  "retrieval": {
+    "context_chunk_ids": [
+      "runbooks/pos-printer-integration.md#9876986423ca-1",
+      "system-specs/epson-printer.md#4db36eb239b0-1",
+      "faq/printers-faq.md#6b3fb47d050a-1",
+      "runbooks/printer-wrong-output.md#0f8de8095870-1",
+      "runbooks/pos-printer-integration.md#03f271daff70-1",
+      "runbooks/printer-wrong-output.md#b5527ed8b085-1",
+      "runbooks/pos-printer-integration.md#fffd7fca6986-1",
+      "runbooks/pos-printer-integration.md#f326fafad3bc-1",
+      "runbooks/pos-printer-integration.md#e0e7d42162d9-1",
+      "runbooks/printer-wrong-output.md#b2d168e49d13-1",
+      "runbooks/printer-wrong-output.md#566db009fc3d-1",
+      "runbooks/printer-wrong-output.md#a427a1bafbc8-1",
+      "runbooks/printer-wrong-output.md#2d86370f0e46-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1",
+      "sop/escalation-procedure.md#858620853e0d-1"
+    ],
+    "dropped_ids": [],
+    "estimated_tokens": 3394,
+    "forced_ids": [
+      "runbooks/pos-printer-integration.md#e0e7d42162d9-1",
+      "runbooks/pos-printer-integration.md#f326fafad3bc-1",
+      "runbooks/pos-printer-integration.md#fffd7fca6986-1",
+      "runbooks/printer-wrong-output.md#2d86370f0e46-1",
+      "runbooks/printer-wrong-output.md#566db009fc3d-1",
+      "runbooks/printer-wrong-output.md#a427a1bafbc8-1",
+      "runbooks/printer-wrong-output.md#b2d168e49d13-1",
+      "sop/escalation-procedure.md#858620853e0d-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1"
+    ],
+    "raw_doc_ranking": [
+      "runbooks/pos-printer-integration.md",
+      "system-specs/epson-printer.md",
+      "faq/printers-faq.md",
+      "runbooks/printer-wrong-output.md",
+      "faq/pos-faq.md",
+      "runbooks/printer-offline.md",
+      "system-specs/star-printer.md",
+      "runbooks/online-orders-sync-failure.md",
+      "runbooks/online-orders-aggregator-disconnect.md",
+      "runbooks/printer-driver-reinstall.md",
+      "sop/escalation-procedure.md",
+      "sop/shift-end-checklist.md",
+      "runbooks/pos-software-update.md",
+      "runbooks/online-orders-not-on-kds.md",
+      "runbooks/printer-paper-jam.md",
+      "faq/online-orders-faq.md",
+      "sop/shift-start-checklist.md",
+      "runbooks/pos-scanner.md",
+      "runbooks/pos-end-of-day.md",
+      "runbooks/pos-payment-error.md",
+      "runbooks/pos-pin-pad.md",
+      "faq/kiosks-faq.md",
+      "runbooks/network-router-offline.md",
+      "runbooks/pos-startup-failure.md",
+      "runbooks/pos-screen-frozen.md",
+      "runbooks/pos-slow-performance.md",
+      "runbooks/network-devices-not-connecting.md",
+      "runbooks/kiosk-payment-reader.md",
+      "runbooks/online-orders-menu-mismatch.md",
+      "runbooks/network-guest-wifi.md",
+      "runbooks/network-vpn.md",
+      "system-specs/foodtech-pos.md",
+      "runbooks/network-slow.md",
+      "runbooks/pos-cash-drawer.md",
+      "runbooks/kiosk-touchscreen.md",
+      "runbooks/kiosk-frozen.md",
+      "runbooks/soft-serve-not-cooling.md",
+      "runbooks/kiosk-software-crash.md",
+      "runbooks/soft-serve-motor-alarm.md",
+      "system-specs/orbitpos.md",
+      "runbooks/soft-serve-overcooling.md",
+      "runbooks/soft-serve-error-codes.md",
+      "faq/network-faq.md",
+      "faq/soft-serve-faq.md",
+      "runbooks/soft-serve-cleaning-stuck.md",
+      "system-specs/frostypro-soft-serve.md",
+      "system-specs/netlink-router.md",
+      "system-specs/creamtech-soft-serve.md"
+    ],
+    "top_raw_score": 95.0495183505572
+  },
+  "enrichment": {
+    "asset": {
+      "asset_id": "POS-0052-T1",
+      "asset_type": "POS Terminal",
+      "install_date": "2022-01-10",
+      "last_service_date": "2023-09-18",
+      "make": "FoodTech POS",
+      "model": "FoodTech POS Terminal 1",
+      "serial_number": "FT335134",
+      "store_id": "SW-0052",
+      "system_version": "FoodTech POS v4.2.2",
+      "warranty_expiry": "2025-01-10"
+    },
+    "flags": []
+  },
+  "sla": {
+    "available": true,
+    "category": "POS",
+    "category_label": "SLA category supplied",
+    "escalation_to_l2_due": "2025-12-22T23:58:00+05:30",
+    "first_response_due": "2025-12-22T21:58:00+05:30",
+    "l2_clock_source": "sop/escalation-procedure.md / L2 Response SLAs (separate clock from escalation completion; business-hour arithmetic not computed)",
+    "minutes": {
+      "escalation_to_l2_minutes": 180,
+      "first_response_minutes": 60,
+      "resolution_target_minutes": 480
+    },
+    "priority": "P3",
+    "resolution_target_due": "2025-12-23T04:58:00+05:30",
+    "source": "data/sla_matrix.csv (intake wall-clock minutes from date_opened)"
+  },
+  "draft": {
+    "l1_work_note": "L1 troubleshooting initiated. Advised user to perform power cycle, clear print queue, verify physical connections, and check printer role assignments per C3 and C5. Do not attempt to clean the thermal head or force paper removal if a jam is suspected; contact IT support if mechanical issues are found [C3].",
+    "requester_reply": "You reported: \"System shows no response when attempting to print test receipts\".\nYour affected asset: \"POS-0052-T1\".\nYou already reported trying: \"restart POS terminal and check USB/network cable connections to printer\".\nBefore you start\n- Press and hold the power button on the receipt printer for 10 seconds until it fully shuts down [runbooks/pos-printer-integration.md#df3d90740deb-1]\n1. Power off the printer for 10 seconds, then power it back on to refresh the connection [C3]. [faq/printers-faq.md#6b3fb47d050a-1]\n2. Check the StarMC Print v2 print queue on the POS terminal. If jobs are stuck, right-click the printer in system settings, select 'Clear Print Queue', and restart the POS system [C3]. [faq/printers-faq.md#6b3fb47d050a-1]\n3. Verify the printer's network status. If the printer is network-connected, note the IP address from the printer's network settings display and verify the ethernet cable is firmly connected [C3]. [faq/printers-faq.md#6b3fb47d050a-1]\n4. Verify the printer role assignment in Hardware Configuration. Ensure the printer is correctly designated as the 'Customer Receipt Printer' [C5]. [runbooks/pos-printer-integration.md#03f271daff70-1]"
+  },
+  "outcome": {
+    "delivery_validated": true,
+    "disposition": "draft_guidance",
+    "extra_actions": [],
+    "failure_reason": "none",
+    "final_route": "l1_guided",
+    "flags": [],
+    "model_route": "l1_guided",
+    "override_reasons": [],
+    "precedence_row": "11",
+    "review_status": "ready_for_approval"
+  }
+}

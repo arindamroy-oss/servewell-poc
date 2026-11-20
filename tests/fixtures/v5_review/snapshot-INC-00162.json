@@ -1,0 +1,230 @@
+{
+  "projection": {
+    "asset_id": "POS-0111-T1",
+    "category": "POS",
+    "date_opened": "2026-03-04T19:18:00+05:30",
+    "description": "Receipt printer connected to POS terminal 1 stopped printing orders since this afternoon. Customers getting frustrated. Tried power cycling but issue persists. Need urgent fix.",
+    "escalation_flag": false,
+    "flags": [],
+    "observation_time": "2026-03-04T19:18:00+05:30",
+    "priority": "P2",
+    "related_tickets": [],
+    "store_id": "SW-0111",
+    "subcategory": "Printer Integration",
+    "subject": "Receipt printer offline on terminal 1",
+    "system_version": "FoodTech POS v4.2.1",
+    "tags": [
+      "pos",
+      "printer-integration"
+    ],
+    "ticket_history": [],
+    "ticket_id": "INC-00162"
+  },
+  "triage": {
+    "clarification_questions": [],
+    "confidence": 0.95,
+    "error_codes": [],
+    "escalation_criteria": [],
+    "inferred_category": "Printers",
+    "model_route": "l1_guided",
+    "non_it_content": "",
+    "printer_issue": true,
+    "pure_non_it": false,
+    "rationale": "The user reported a printer offline issue and has only attempted a power cycle. According to runbooks/pos-printer-integration.md, there are several L1 diagnostic steps (checking physical connections, paper supply, and POS configuration) that must be performed before escalation is warranted. The ticket does not meet the criteria for immediate L2 escalation as defined in C4, C7, and C9.",
+    "steps_already_tried": [
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "Tried power cycling"
+      }
+    ],
+    "symptoms": [
+      "Receipt printer offline",
+      "Stopped printing orders"
+    ]
+  },
+  "raw_resolution": {
+    "escalation": {
+      "asset_id": "POS-0111-T1",
+      "error_codes": "unknown",
+      "escalation_criteria": "unknown",
+      "executive_summary": "POS terminal 1 receipt printer is offline. Customer reports power cycling did not resolve the issue. Terminal is running FoodTech POS v4.2.1.",
+      "priority": "P2",
+      "recommended_next_steps": [],
+      "sla_due_times": {
+        "escalation_to_l2_due": "2026-03-04T20:48:00+05:30",
+        "first_response_due": "2026-03-04T19:48:00+05:30",
+        "resolution_target_due": "2026-03-04T23:18:00+05:30",
+        "status": "available"
+      },
+      "steps_already_tried": [
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "Tried power cycling"
+        }
+      ],
+      "store_impact": "Receipt printer offline prevents customer receipt generation, causing frustration at the Goregaon East location."
+    },
+    "requester_summary": "The user reports that the receipt printer on POS terminal 1 has stopped printing orders. They have attempted a power cycle, but the issue persists.",
+    "steps": [
+      {
+        "citations": [
+          "C5"
+        ],
+        "text": "Verify the printer is physically connected by ensuring the Ethernet cable is firmly seated in the printer's network port and the store network switch. Ensure there is no visible cable damage."
+      },
+      {
+        "citations": [
+          "C5"
+        ],
+        "text": "Check the printer paper supply to ensure paper is loaded correctly and not jammed. Press the feed button once to confirm the paper advances smoothly."
+      },
+      {
+        "citations": [
+          "C3"
+        ],
+        "text": "Access the FoodTech POS printer configuration menu by navigating to Manager Menu -> System Setup -> Peripherals -> Printers. Verify the printer status is 'Active' or 'Connected' and note the IP address."
+      },
+      {
+        "citations": [
+          "C6"
+        ],
+        "text": "In the Hardware Configuration menu, select the printer and click 'Test Connection'. If the test fails, follow the specific error message guidance provided in the runbook."
+      },
+      {
+        "citations": [
+          "C2"
+        ],
+        "text": "If the test connection succeeds but the printer still shows offline at checkout, navigate to Settings -> Hardware Configuration, select the printer, and use the 'Offline/Online Toggle' or 'Reset Connection' button. Wait 15 seconds and perform a test transaction."
+      }
+    ],
+    "work_note": "L1 troubleshooting initiated. User has only performed a power cycle. Advised user to verify physical connections, paper supply, and POS configuration settings per runbook. Do not perform driver or firmware installations at this stage."
+  },
+  "retrieval": {
+    "context_chunk_ids": [
+      "runbooks/pos-printer-integration.md#9876986423ca-1",
+      "runbooks/pos-printer-integration.md#34b578bfa8e6-1",
+      "runbooks/pos-printer-integration.md#af3a1d1d31af-1",
+      "runbooks/pos-printer-integration.md#f326fafad3bc-1",
+      "runbooks/pos-printer-integration.md#df3d90740deb-1",
+      "runbooks/pos-printer-integration.md#bcf1fe9fb39c-1",
+      "runbooks/pos-printer-integration.md#fffd7fca6986-1",
+      "runbooks/pos-printer-integration.md#e0e7d42162d9-1",
+      "runbooks/printer-offline.md#d2b2e45b8729-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1",
+      "sop/escalation-procedure.md#858620853e0d-1"
+    ],
+    "dropped_ids": [],
+    "estimated_tokens": 2993,
+    "forced_ids": [
+      "runbooks/pos-printer-integration.md#e0e7d42162d9-1",
+      "runbooks/pos-printer-integration.md#f326fafad3bc-1",
+      "runbooks/pos-printer-integration.md#fffd7fca6986-1",
+      "runbooks/printer-offline.md#d2b2e45b8729-1",
+      "sop/escalation-procedure.md#858620853e0d-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1"
+    ],
+    "raw_doc_ranking": [
+      "runbooks/pos-printer-integration.md",
+      "faq/printers-faq.md",
+      "faq/pos-faq.md",
+      "runbooks/printer-offline.md",
+      "runbooks/printer-paper-jam.md",
+      "system-specs/star-printer.md",
+      "runbooks/printer-wrong-output.md",
+      "sop/shift-start-checklist.md",
+      "system-specs/epson-printer.md",
+      "runbooks/pos-software-update.md",
+      "sop/shift-end-checklist.md",
+      "runbooks/printer-driver-reinstall.md",
+      "runbooks/pos-payment-error.md",
+      "runbooks/kiosk-payment-reader.md",
+      "runbooks/pos-end-of-day.md",
+      "runbooks/online-orders-aggregator-disconnect.md",
+      "runbooks/online-orders-not-on-kds.md",
+      "faq/online-orders-faq.md",
+      "runbooks/pos-startup-failure.md",
+      "runbooks/pos-screen-frozen.md",
+      "runbooks/pos-slow-performance.md",
+      "system-specs/foodtech-pos.md",
+      "faq/kiosks-faq.md",
+      "system-specs/orbitpos.md",
+      "runbooks/online-orders-sync-failure.md",
+      "runbooks/pos-scanner.md",
+      "runbooks/pos-pin-pad.md",
+      "runbooks/network-router-offline.md",
+      "runbooks/network-devices-not-connecting.md",
+      "runbooks/network-guest-wifi.md",
+      "sop/escalation-procedure.md",
+      "runbooks/online-orders-menu-mismatch.md",
+      "faq/soft-serve-faq.md",
+      "runbooks/pos-cash-drawer.md",
+      "system-specs/frostypro-soft-serve.md",
+      "runbooks/kiosk-touchscreen.md",
+      "runbooks/soft-serve-not-cooling.md",
+      "runbooks/network-vpn.md",
+      "runbooks/soft-serve-motor-alarm.md",
+      "system-specs/creamtech-soft-serve.md",
+      "runbooks/soft-serve-overcooling.md",
+      "runbooks/kiosk-frozen.md",
+      "runbooks/soft-serve-error-codes.md",
+      "runbooks/soft-serve-cleaning-stuck.md",
+      "runbooks/network-slow.md",
+      "system-specs/netlink-router.md",
+      "runbooks/kiosk-software-crash.md",
+      "faq/network-faq.md"
+    ],
+    "top_raw_score": 39.93094135934795
+  },
+  "enrichment": {
+    "asset": {
+      "asset_id": "POS-0111-T1",
+      "asset_type": "POS Terminal",
+      "install_date": "2022-05-26",
+      "last_service_date": "2023-04-14",
+      "make": "FoodTech POS",
+      "model": "FoodTech POS Terminal 1",
+      "serial_number": "FT822040",
+      "store_id": "SW-0111",
+      "system_version": "FoodTech POS v4.2.1",
+      "warranty_expiry": "2025-05-26"
+    },
+    "flags": []
+  },
+  "sla": {
+    "available": true,
+    "category": "POS",
+    "category_label": "SLA category supplied",
+    "escalation_to_l2_due": "2026-03-04T20:48:00+05:30",
+    "first_response_due": "2026-03-04T19:48:00+05:30",
+    "l2_clock_source": "sop/escalation-procedure.md / L2 Response SLAs (separate clock from escalation completion; business-hour arithmetic not computed)",
+    "minutes": {
+      "escalation_to_l2_minutes": 90,
+      "first_response_minutes": 30,
+      "resolution_target_minutes": 240
+    },
+    "priority": "P2",
+    "resolution_target_due": "2026-03-04T23:18:00+05:30",
+    "source": "data/sla_matrix.csv (intake wall-clock minutes from date_opened)"
+  },
+  "draft": {
+    "l1_work_note": "L1 troubleshooting initiated. User has only performed a power cycle. Advised user to verify physical connections, paper supply, and POS configuration settings per runbook. Do not perform driver or firmware installations at this stage.\nDocumentation conflict: Receipt printers use **58mm width** [runbooks/printer-paper-jam.md#cde806088585-1]; Use only 80mm thermal receipt paper [faq/printers-faq.md#c947fa277cd2-1]",
+    "requester_reply": "You reported: \"Receipt printer offline; Stopped printing orders\".\nYour affected asset: \"POS-0111-T1\".\nYou already reported trying: \"Tried power cycling\".\nBefore you start\n- Press and hold the power button on the receipt printer for 10 seconds until it fully shuts down [runbooks/pos-printer-integration.md#df3d90740deb-1]\n1. Verify the printer is physically connected by ensuring the Ethernet cable is firmly seated in the printer's network port and the store network switch. Ensure there is no visible cable damage. [runbooks/pos-printer-integration.md#df3d90740deb-1]\n2. Check the printer paper supply to ensure paper is loaded correctly and not jammed. Press the feed button once to confirm the paper advances smoothly. [runbooks/pos-printer-integration.md#df3d90740deb-1]\n3. Access the FoodTech POS printer configuration menu by navigating to Manager Menu -> System Setup -> Peripherals -> Printers. Verify the printer status is 'Active' or 'Connected' and note the IP address. [runbooks/pos-printer-integration.md#af3a1d1d31af-1]\n4. In the Hardware Configuration menu, select the printer and click 'Test Connection'. If the test fails, follow the specific error message guidance provided in the runbook. [runbooks/pos-printer-integration.md#bcf1fe9fb39c-1]\n5. If the test connection succeeds but the printer still shows offline at checkout, navigate to Settings -> Hardware Configuration, select the printer, and use the 'Offline/Online Toggle' or 'Reset Connection' button. Wait 15 seconds and perform a test transaction. [runbooks/pos-printer-integration.md#34b578bfa8e6-1]\nCheck the roll width against the label on the printer or its spec sheet before loading; our documentation has conflicting values."
+  },
+  "outcome": {
+    "delivery_validated": true,
+    "disposition": "draft_guidance",
+    "extra_actions": [],
+    "failure_reason": "none",
+    "final_route": "l1_guided",
+    "flags": [
+      "kb_conflict_paper_width",
+      "polarity_ambiguity"
+    ],
+    "model_route": "l1_guided",
+    "override_reasons": [],
+    "precedence_row": "11",
+    "review_status": "needs_review"
+  }
+}

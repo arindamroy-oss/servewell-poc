@@ -1,0 +1,214 @@
+{
+  "projection": {
+    "asset_id": "PRN-0048-P1",
+    "category": "Printers",
+    "date_opened": "2026-01-07T18:36:00+05:30",
+    "description": "The Epson TM-T88VI receipt printer at the main counter has gone offline and is not accepting print jobs. Staff attempted to restart the device but it remains unresponsive. The printer shows no error lights on the panel. Power cable appears properly connected. This is affecting order receipt printing during peak service hours.",
+    "escalation_flag": false,
+    "flags": [],
+    "observation_time": "2026-01-07T18:36:00+05:30",
+    "priority": "P3",
+    "related_tickets": [],
+    "store_id": "SW-0048",
+    "subcategory": "Printer Offline",
+    "subject": "Receipt printer PRN-0048-P1 not responding at counter 1",
+    "system_version": "EpsonTM-T88VI v1.12",
+    "tags": [
+      "printer",
+      "hardware",
+      "printer-offline"
+    ],
+    "ticket_history": [],
+    "ticket_id": "INC-00316"
+  },
+  "triage": {
+    "clarification_questions": [],
+    "confidence": 0.95,
+    "error_codes": [],
+    "escalation_criteria": [],
+    "inferred_category": "Printers",
+    "model_route": "l1_guided",
+    "non_it_content": "",
+    "printer_issue": true,
+    "pure_non_it": false,
+    "rationale": "The printer is reported as offline and unresponsive. While a restart was attempted, the L1 troubleshooting steps (checking connections, verifying power, and performing a test connection via POS) have not been fully documented as completed. Per the runbooks, L1 diagnosis must be completed before escalation is considered.",
+    "steps_already_tried": [
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "Staff attempted to restart the device"
+      }
+    ],
+    "symptoms": [
+      "Printer offline",
+      "Not accepting print jobs",
+      "Unresponsive",
+      "No error lights"
+    ]
+  },
+  "raw_resolution": {
+    "escalation": null,
+    "requester_summary": "The Epson TM-T88VI receipt printer (PRN-0048-P1) at the main counter is offline and unresponsive, despite a staff-initiated restart. The printer has no error lights, and the power cable is connected. This is impacting order processing during peak hours.",
+    "steps": [
+      {
+        "citations": [
+          "C2",
+          "C5"
+        ],
+        "text": "Verify the printer paper roll is not empty or jammed. If the paper is low or jammed, replace or clear it according to the guidelines. Do not force any paper removal."
+      },
+      {
+        "citations": [
+          "C5"
+        ],
+        "text": "Perform a hard power cycle: Turn the printer off, unplug the power cable for 10 seconds, then reconnect and power it back on."
+      },
+      {
+        "citations": [
+          "C5"
+        ],
+        "text": "Verify the physical connection of the network or USB cable to both the printer and the POS terminal."
+      },
+      {
+        "citations": [
+          "C6"
+        ],
+        "text": "Navigate to the POS Hardware Configuration menu, select the printer, and click 'Test Connection' to check the status."
+      },
+      {
+        "citations": [
+          "C5",
+          "C6"
+        ],
+        "text": "If the test connection fails, check the printer's network settings display for the IP address and ensure the POS terminal is on the same network."
+      }
+    ],
+    "work_note": "L1 troubleshooting initiated. Advised user to verify paper status, perform a hard power cycle, and check physical cable connections. Instructed user to perform a 'Test Connection' via the POS Hardware Configuration menu to isolate the failure point. Safety reminder: Do not force paper removal or attempt to clean the thermal head."
+  },
+  "retrieval": {
+    "context_chunk_ids": [
+      "runbooks/pos-printer-integration.md#9876986423ca-1",
+      "sop/shift-end-checklist.md#797547a7304a-1",
+      "runbooks/printer-offline.md#572f6f4f1b37-1",
+      "runbooks/pos-printer-integration.md#34b578bfa8e6-1",
+      "faq/printers-faq.md#6b3fb47d050a-1",
+      "runbooks/pos-printer-integration.md#bcf1fe9fb39c-1",
+      "runbooks/pos-printer-integration.md#fffd7fca6986-1",
+      "runbooks/pos-printer-integration.md#f326fafad3bc-1",
+      "runbooks/pos-printer-integration.md#e0e7d42162d9-1",
+      "runbooks/printer-offline.md#d2b2e45b8729-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1",
+      "sop/escalation-procedure.md#858620853e0d-1"
+    ],
+    "dropped_ids": [],
+    "estimated_tokens": 3453,
+    "forced_ids": [
+      "runbooks/pos-printer-integration.md#e0e7d42162d9-1",
+      "runbooks/pos-printer-integration.md#f326fafad3bc-1",
+      "runbooks/pos-printer-integration.md#fffd7fca6986-1",
+      "runbooks/printer-offline.md#d2b2e45b8729-1",
+      "sop/escalation-procedure.md#858620853e0d-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1"
+    ],
+    "raw_doc_ranking": [
+      "runbooks/pos-printer-integration.md",
+      "sop/shift-end-checklist.md",
+      "runbooks/printer-offline.md",
+      "faq/printers-faq.md",
+      "runbooks/printer-driver-reinstall.md",
+      "system-specs/epson-printer.md",
+      "system-specs/star-printer.md",
+      "runbooks/printer-paper-jam.md",
+      "sop/shift-start-checklist.md",
+      "faq/pos-faq.md",
+      "runbooks/printer-wrong-output.md",
+      "runbooks/pos-software-update.md",
+      "runbooks/kiosk-payment-reader.md",
+      "runbooks/pos-pin-pad.md",
+      "faq/kiosks-faq.md",
+      "faq/online-orders-faq.md",
+      "runbooks/network-router-offline.md",
+      "runbooks/online-orders-aggregator-disconnect.md",
+      "runbooks/network-slow.md",
+      "faq/soft-serve-faq.md",
+      "runbooks/online-orders-not-on-kds.md",
+      "runbooks/kiosk-frozen.md",
+      "system-specs/foodtech-pos.md",
+      "runbooks/pos-end-of-day.md",
+      "runbooks/network-devices-not-connecting.md",
+      "runbooks/soft-serve-cleaning-stuck.md",
+      "runbooks/pos-payment-error.md",
+      "runbooks/pos-screen-frozen.md",
+      "runbooks/pos-scanner.md",
+      "runbooks/pos-startup-failure.md",
+      "runbooks/soft-serve-error-codes.md",
+      "runbooks/pos-slow-performance.md",
+      "runbooks/online-orders-sync-failure.md",
+      "runbooks/network-vpn.md",
+      "runbooks/pos-cash-drawer.md",
+      "runbooks/kiosk-software-crash.md",
+      "faq/network-faq.md",
+      "runbooks/soft-serve-not-cooling.md",
+      "system-specs/frostypro-soft-serve.md",
+      "runbooks/network-guest-wifi.md",
+      "sop/escalation-procedure.md",
+      "system-specs/orbitpos.md",
+      "system-specs/creamtech-soft-serve.md",
+      "runbooks/kiosk-touchscreen.md",
+      "runbooks/soft-serve-overcooling.md",
+      "runbooks/soft-serve-motor-alarm.md",
+      "runbooks/online-orders-menu-mismatch.md",
+      "system-specs/netlink-router.md"
+    ],
+    "top_raw_score": 64.29080355155338
+  },
+  "enrichment": {
+    "asset": {
+      "asset_id": "PRN-0048-P1",
+      "asset_type": "Receipt Printer",
+      "install_date": "2023-09-15",
+      "last_service_date": "2023-06-01",
+      "make": "EpsonTM-T88VI",
+      "model": "EpsonTM-T88VI",
+      "serial_number": "EP443848",
+      "store_id": "SW-0048",
+      "system_version": "EpsonTM-T88VI v1.12",
+      "warranty_expiry": "2026-09-20"
+    },
+    "flags": []
+  },
+  "sla": {
+    "available": true,
+    "category": "Printers",
+    "category_label": "SLA category supplied",
+    "escalation_to_l2_due": "2026-01-07T21:36:00+05:30",
+    "first_response_due": "2026-01-07T19:36:00+05:30",
+    "l2_clock_source": "sop/escalation-procedure.md / L2 Response SLAs (separate clock from escalation completion; business-hour arithmetic not computed)",
+    "minutes": {
+      "escalation_to_l2_minutes": 180,
+      "first_response_minutes": 60,
+      "resolution_target_minutes": 480
+    },
+    "priority": "P3",
+    "resolution_target_due": "2026-01-08T02:36:00+05:30",
+    "source": "data/sla_matrix.csv (intake wall-clock minutes from date_opened)"
+  },
+  "draft": {
+    "l1_work_note": "L1 troubleshooting initiated. Advised user to verify paper status, perform a hard power cycle, and check physical cable connections. Instructed user to perform a 'Test Connection' via the POS Hardware Configuration menu to isolate the failure point. Safety reminder: Do not force paper removal or attempt to clean the thermal head.\nDocumentation conflict: Receipt printers use **58mm width** [runbooks/printer-paper-jam.md#cde806088585-1]; Use only 80mm thermal receipt paper [faq/printers-faq.md#c947fa277cd2-1]",
+    "requester_reply": "You reported: \"Not accepting print jobs; Unresponsive; No error lights\".\nYour affected asset: \"PRN-0048-P1\".\nYou already reported trying: \"Staff attempted to restart the device\".\nBefore you start\n- Press and hold the power button on the receipt printer for 10 seconds until it fully shuts down [runbooks/pos-printer-integration.md#df3d90740deb-1]\n1. Verify the printer paper roll is not empty or jammed. If the paper is low or jammed, replace or clear it according to the guidelines. Do not force any paper removal. [sop/shift-end-checklist.md#797547a7304a-1, faq/printers-faq.md#6b3fb47d050a-1]\n2. Perform a hard power cycle: Turn the printer off, unplug the power cable for 10 seconds, then reconnect and power it back on. [faq/printers-faq.md#6b3fb47d050a-1]\n3. Verify the physical connection of the network or USB cable to both the printer and the POS terminal. [faq/printers-faq.md#6b3fb47d050a-1]\n4. Navigate to the POS Hardware Configuration menu, select the printer, and click 'Test Connection' to check the status. [runbooks/pos-printer-integration.md#bcf1fe9fb39c-1]\n5. If the test connection fails, check the printer's network settings display for the IP address and ensure the POS terminal is on the same network. [faq/printers-faq.md#6b3fb47d050a-1, runbooks/pos-printer-integration.md#bcf1fe9fb39c-1]\nCheck the roll width against the label on the printer or its spec sheet before loading; our documentation has conflicting values."
+  },
+  "outcome": {
+    "delivery_validated": true,
+    "disposition": "draft_guidance",
+    "extra_actions": [],
+    "failure_reason": "none",
+    "final_route": "l1_guided",
+    "flags": [
+      "kb_conflict_paper_width"
+    ],
+    "model_route": "l1_guided",
+    "override_reasons": [],
+    "precedence_row": "11",
+    "review_status": "needs_review"
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "projection": {
+    "asset_id": "PRN-0078-P1",
+    "category": "Printers",
+    "date_opened": "2026-03-08T18:41:00+05:30",
+    "description": "The kitchen receipt printer (StarMC Print v2 v3.0, Asset ID: PRN-0078-P1) located at the counter has begun outputting illegible, corrupted text on all customer receipts since approximately 17:45 IST today. Instead of clear itemized orders and pricing, the printer is producing random special characters, symbols, and fragmented text that makes receipts completely unreadable. This is severely impacting customer service and order fulfillment\u2014we cannot provide legible receipts to customers, and kitchen staff cannot read incoming orders. We have already attempted the following troubleshooting steps: (1) power cycled the printer three times, (2) cleared the print queue via the StarMC administration panel, (3) checked the USB cable connection (appears secure), (4) reprinted a test page which also produced garbled output, and (5) verified the printer driver version in system settings (v3.0 confirmed). The issue persists across all print jobs regardless of source. No recent updates or configuration changes were made to this device. This is a critical issue affecting store operations and revenue. Immediate escalation and on-site support are required.",
+    "flags": [],
+    "observation_time": "2026-03-08T18:41:00+05:30",
+    "priority": "P1",
+    "related_tickets": [],
+    "store_id": "SW-0078",
+    "subcategory": "Garbled Text",
+    "subject": "Receipt printer PRN-0078-P1 printing garbled/corrupted characters on all receipts",
+    "system_version": "StarMC Print v2 v3.0",
+    "tags": [
+      "printer",
+      "hardware",
+      "garbled-text"
+    ],
+    "ticket_id": "INC-00240"
+  },
+  "triage": {
+    "clarification_questions": [],
+    "confidence": 0.95,
+    "error_codes": [],
+    "escalation_criteria": [
+      {
+        "citations": [
+          "runbooks/pos-printer-integration.md#f326fafad3bc-1"
+        ],
+        "text": "Garbled receipts persist after print density adjustment (Resolution C, Step 4)"
+      },
+      {
+        "citations": [
+          "runbooks/printer-wrong-output.md#566db009fc3d-1"
+        ],
+        "text": "Test print remains completely blank after all Resolution steps"
+      }
+    ],
+    "inferred_category": "Printers",
+    "model_route": "l2_escalation",
+    "non_it_content": "",
+    "printer_issue": true,
+    "pure_non_it": false,
+    "rationale": "The user has performed basic troubleshooting including power cycling, clearing the queue, and verifying the driver. The issue of garbled text persists on test prints. Per runbook C4 and C8, since the issue persists after basic troubleshooting and the driver version is confirmed, escalation to L2 is required.",
+    "steps_already_tried": [
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "power cycled the printer three times"
+      },
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "cleared the print queue via the StarMC administration panel"
+      },
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "checked the USB cable connection (appears secure)"
+      },
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "reprinted a test page which also produced garbled output"
+      },
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "verified the printer driver version in system settings (v3.0 confirmed)"
+      }
+    ],
+    "symptoms": [
+      "Receipts print with random special characters, symbols, and fragmented text",
+      "Test page produces garbled output",
+      "Issue persists across all print jobs"
+    ]
+  },
+  "raw_resolution": {
+    "escalation": {
+      "asset_id": "PRN-0078-P1",
+      "error_codes": "unknown",
+      "escalation_criteria": [
+        {
+          "citations": [
+            "C8"
+          ],
+          "text": "Garbled receipts persist after print density adjustment (Resolution C, Step 4)"
+        },
+        {
+          "citations": [
+            "C11"
+          ],
+          "text": "Test print remains completely blank after all Resolution steps"
+        }
+      ],
+      "executive_summary": "Store SW-0078 reports that receipt printer PRN-0078-P1 is producing garbled, unreadable text on all customer and kitchen receipts. Basic troubleshooting including power cycling and queue clearing has failed to resolve the issue. The printer is currently unusable, impacting store operations.",
+      "priority": "P1",
+      "recommended_next_steps": [
+        {
+          "citations": [
+            "C6"
+          ],
+          "text": "Verify printer LED status (color and blink pattern) [C6]."
+        },
+        {
+          "citations": [
+            "C6"
+          ],
+          "text": "Check character encoding setting in StarMC Print v2 [C6]."
+        }
+      ],
+      "sla_due_times": {
+        "escalation_to_l2_due": "2026-03-08T19:11:00+05:30",
+        "first_response_due": "2026-03-08T18:56:00+05:30",
+        "resolution_target_due": "2026-03-08T19:41:00+05:30",
+        "status": "available"
+      },
+      "steps_already_tried": [
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "power cycled the printer three times"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "cleared the print queue via the StarMC administration panel"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "checked the USB cable connection (appears secure)"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "reprinted a test page which also produced garbled output"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "verified the printer driver version in system settings (v3.0 confirmed)"
+        }
+      ],
+      "store_impact": "Critical impact on store operations; kitchen staff cannot read incoming orders and customer receipts are illegible."
+    },
+    "requester_summary": "The kitchen receipt printer (PRN-0078-P1) is outputting garbled, illegible text on all receipts and test pages. The issue began at 17:45 IST and persists despite multiple power cycles, clearing the print queue, and verifying the driver version (v3.0).",
+    "steps": [
+      {
+        "citations": [
+          "C4"
+        ],
+        "text": "Verify the paper is loaded correctly and is not jammed [C4]."
+      },
+      {
+        "citations": [
+          "C4"
+        ],
+        "text": "Ensure the printhead is clean using a lint-free cloth with 70% isopropyl alcohol [C4]."
+      },
+      {
+        "citations": [
+          "C4"
+        ],
+        "text": "Confirm the paper type is standard receipt stock and is not curled, wet, or expired [C4]."
+      },
+      {
+        "citations": [
+          "C4"
+        ],
+        "text": "In Hardware Configuration, verify the Print Density is set to 100% and the Paper Width matches the printer specification sheet [C4]."
+      }
+    ],
+    "work_note": "L1: Performed power cycle, queue clear, and driver verification. Issue persists on test prints. Escalating to L2 as garbled output continues after basic troubleshooting. Note: Do not perform driver/firmware installation at L1; this is reserved for L2."
+  },
+  "retrieval": {
+    "context_chunk_ids": [
+      "runbooks/printer-wrong-output.md#0f8de8095870-1",
+      "runbooks/printer-wrong-output.md#b5527ed8b085-1",
+      "runbooks/pos-printer-integration.md#9876986423ca-1",
+      "runbooks/pos-printer-integration.md#190d7cbeb8a3-1",
+      "system-specs/star-printer.md#0f7b70778fe1-1",
+      "runbooks/printer-wrong-output.md#a427a1bafbc8-1",
+      "runbooks/pos-printer-integration.md#fffd7fca6986-1",
+      "runbooks/pos-printer-integration.md#f326fafad3bc-1",
+      "runbooks/pos-printer-integration.md#e0e7d42162d9-1",
+      "runbooks/printer-wrong-output.md#b2d168e49d13-1",
+      "runbooks/printer-wrong-output.md#566db009fc3d-1",
+      "runbooks/printer-wrong-output.md#2d86370f0e46-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1",
+      "sop/escalation-procedure.md#858620853e0d-1"
+    ],
+    "dropped_ids": [],
+    "estimated_tokens": 2867,
+    "forced_ids": [
+      "runbooks/pos-printer-integration.md#e0e7d42162d9-1",
+      "runbooks/pos-printer-integration.md#f326fafad3bc-1",
+      "runbooks/pos-printer-integration.md#fffd7fca6986-1",
+      "runbooks/printer-wrong-output.md#2d86370f0e46-1",
+      "runbooks/printer-wrong-output.md#566db009fc3d-1",
+      "runbooks/printer-wrong-output.md#a427a1bafbc8-1",
+      "runbooks/printer-wrong-output.md#b2d168e49d13-1",
+      "sop/escalation-procedure.md#858620853e0d-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1"
+    ],
+    "raw_doc_ranking": [
+      "runbooks/printer-wrong-output.md",
+      "runbooks/pos-printer-integration.md",
+      "system-specs/star-printer.md",
+      "runbooks/printer-driver-reinstall.md",
+      "system-specs/epson-printer.md",
+      "sop/shift-start-checklist.md",
+      "runbooks/printer-offline.md",
+      "faq/printers-faq.md",
+      "runbooks/printer-paper-jam.md",
+      "sop/shift-end-checklist.md",
+      "faq/pos-faq.md",
+      "runbooks/pos-scanner.md",
+      "faq/kiosks-faq.md",
+      "faq/online-orders-faq.md",
+      "sop/escalation-procedure.md",
+      "runbooks/online-orders-sync-failure.md",
+      "runbooks/network-router-offline.md",
+      "runbooks/pos-pin-pad.md",
+      "runbooks/online-orders-aggregator-disconnect.md",
+      "runbooks/network-devices-not-connecting.md",
+      "runbooks/online-orders-not-on-kds.md",
+      "runbooks/network-guest-wifi.md",
+      "runbooks/kiosk-touchscreen.md",
+      "runbooks/kiosk-frozen.md",
+      "runbooks/pos-cash-drawer.md",
+      "runbooks/network-vpn.md",
+      "runbooks/network-slow.md",
+      "runbooks/pos-screen-frozen.md",
+      "system-specs/orbitpos.md",
+      "system-specs/foodtech-pos.md",
+      "runbooks/pos-end-of-day.md",
+      "runbooks/pos-slow-performance.md",
+      "runbooks/kiosk-software-crash.md",
+      "runbooks/soft-serve-overcooling.md",
+      "runbooks/pos-software-update.md",
+      "runbooks/online-orders-menu-mismatch.md",
+      "runbooks/soft-serve-not-cooling.md",
+      "faq/network-faq.md",
+      "runbooks/soft-serve-motor-alarm.md",
+      "system-specs/frostypro-soft-serve.md",
+      "runbooks/pos-payment-error.md",
+      "runbooks/pos-startup-failure.md",
+      "runbooks/kiosk-payment-reader.md",
+      "system-specs/netlink-router.md",
+      "faq/soft-serve-faq.md",
+      "runbooks/soft-serve-error-codes.md",
+      "runbooks/soft-serve-cleaning-stuck.md",
+      "system-specs/creamtech-soft-serve.md"
+    ],
+    "top_raw_score": 191.75913726572134
+  },
+  "enrichment": {
+    "asset": {
+      "asset_id": "PRN-0078-P1",
+      "asset_type": "Receipt Printer",
+      "install_date": "2023-10-08",
+      "last_service_date": "2023-12-27",
+      "make": "StarMC Print v2",
+      "model": "StarMC Print v2",
+      "serial_number": "EP726822",
+      "store_id": "SW-0078",
+      "system_version": "StarMC Print v2 v3.0",
+      "warranty_expiry": "2025-04-10"
+    },
+    "flags": []
+  },
+  "sla": {
+    "available": true,
+    "category": "Printers",
+    "category_label": "SLA category supplied",
+    "escalation_to_l2_due": "2026-03-08T19:11:00+05:30",
+    "first_response_due": "2026-03-08T18:56:00+05:30",
+    "l2_clock_source": "sop/escalation-procedure.md / L2 Response SLAs (separate clock from escalation completion; business-hour arithmetic not computed)",
+    "minutes": {
+      "escalation_to_l2_minutes": 30,
+      "first_response_minutes": 15,
+      "resolution_target_minutes": 60
+    },
+    "priority": "P1",
+    "resolution_target_due": "2026-03-08T19:41:00+05:30",
+    "source": "data/sla_matrix.csv (intake wall-clock minutes from date_opened)"
+  },
+  "draft": {
+    "escalation_package": {
+      "asset_id": "PRN-0078-P1",
+      "collect_before_handoff": [
+        "collect before handoff: error_codes"
+      ],
+      "error_codes": "unknown",
+      "escalation_criteria": [
+        {
+          "citations": [
+            "runbooks/pos-printer-integration.md#f326fafad3bc-1"
+          ],
+          "text": "Garbled receipts persist after print density adjustment (Resolution C, Step 4)"
+        },
+        {
+          "citations": [
+            "runbooks/printer-wrong-output.md#566db009fc3d-1"
+          ],
+          "text": "Test print remains completely blank after all Resolution steps"
+        }
+      ],
+      "executive_summary": "Store SW-0078 reports that receipt printer PRN-0078-P1 is producing garbled, unreadable text on all customer and kitchen receipts. Basic troubleshooting including power cycling and queue clearing has failed to resolve the issue. The printer is currently unusable, impacting store operations.",
+      "priority": "P1",
+      "recommended_next_steps": [
+        {
+          "citations": [
+            "runbooks/printer-wrong-output.md#a427a1bafbc8-1"
+          ],
+          "text": "Verify printer LED status (color and blink pattern) [C6]."
+        },
+        {
+          "citations": [
+            "runbooks/printer-wrong-output.md#a427a1bafbc8-1"
+          ],
+          "text": "Check character encoding setting in StarMC Print v2 [C6]."
+        }
+      ],
+      "sla_due_times": {
+        "escalation_to_l2_due": "2026-03-08T19:11:00+05:30",
+        "first_response_due": "2026-03-08T18:56:00+05:30",
+        "resolution_target_due": "2026-03-08T19:41:00+05:30",
+        "status": "available"
+      },
+      "steps_already_tried": [
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "power cycled the printer three times"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "cleared the print queue via the StarMC administration panel"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "checked the USB cable connection (appears secure)"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "reprinted a test page which also produced garbled output"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "verified the printer driver version in system settings (v3.0 confirmed)"
+        }
+      ],
+      "store_impact": "Critical impact on store operations; kitchen staff cannot read incoming orders and customer receipts are illegible."
+    },
+    "l1_work_note": "L1: Performed power cycle, queue clear, and driver verification. Issue persists on test prints. Escalating to L2 as garbled output continues after basic troubleshooting. Note: Do not perform driver/firmware installation at L1; this is reserved for L2."
+  },
+  "outcome": {
+    "delivery_validated": true,
+    "disposition": "draft_escalation",
+    "extra_actions": [],
+    "failure_reason": "none",
+    "final_route": "l2_escalation",
+    "flags": [],
+    "model_route": "l2_escalation",
+    "override_reasons": [],
+    "precedence_row": "11",
+    "review_status": "needs_review"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "projection": {
+    "asset_id": "PRN-0010-P1",
+    "category": "Printers",
+    "date_opened": "2025-11-11T18:55:00+05:30",
+    "description": "Receipt printer not printing. Paper appears to be stuck inside the mechanism.",
+    "escalation_flag": false,
+    "flags": [],
+    "observation_time": "2025-11-11T18:55:00+05:30",
+    "priority": "P3",
+    "related_tickets": [],
+    "store_id": "SW-0010",
+    "subcategory": "Paper Jam",
+    "subject": "Paper jam in receipt printer PRN-0010-P1",
+    "system_version": "StarMC Print v2 v3.0",
+    "tags": [
+      "printer",
+      "hardware",
+      "paper-jam"
+    ],
+    "ticket_history": [],
+    "ticket_id": "INC-00114"
+  },
+  "triage": {
+    "clarification_questions": [],
+    "confidence": 1.0,
+    "error_codes": [],
+    "escalation_criteria": [],
+    "inferred_category": "Printers",
+    "model_route": "l1_guided",
+    "non_it_content": "",
+    "printer_issue": true,
+    "pure_non_it": false,
+    "rationale": "The ticket describes a clear paper jam in a receipt printer. This is a standard L1 issue covered by the 'Receipt / Kitchen Printer Paper Jam' runbook. No L2 escalation criteria have been met yet as L1 troubleshooting has not been attempted.",
+    "steps_already_tried": [],
+    "symptoms": [
+      "Receipt printer not printing",
+      "Paper appears to be stuck inside the mechanism"
+    ]
+  },
+  "raw_resolution": {
+    "escalation": null,
+    "requester_summary": "The user reports that the receipt printer (PRN-0010-P1) is not printing due to a paper jam in the mechanism.",
+    "steps": [
+      {
+        "citations": [
+          "C5"
+        ],
+        "text": "Power OFF the printer, wait 30 seconds, then power ON and observe the startup sequence [C5]."
+      },
+      {
+        "citations": [
+          "C6"
+        ],
+        "text": "If the printer displays an error during startup, open the paper compartment by lifting the cover to its mechanical stop [C6]."
+      },
+      {
+        "citations": [
+          "C6"
+        ],
+        "text": "Press the paper roll release lever, remove the paper roll, and place it on a clean surface [C6]."
+      },
+      {
+        "citations": [
+          "C6"
+        ],
+        "text": "Gently remove any loose paper fragments or debris using a soft brush or compressed air. Do not use metal tools or sharp objects near the print head [C6]."
+      },
+      {
+        "citations": [
+          "C6"
+        ],
+        "text": "Extract jammed paper by pulling straight out in the direction of paper flow. If deeply lodged, use a plastic spoon or soft plastic card to guide it free [C6]."
+      },
+      {
+        "citations": [
+          "C6"
+        ],
+        "text": "Inspect the print head and rubber feed roller. If residue is present on the roller, clean it with a lint-free cloth dampened with 70% isopropyl alcohol and allow to air dry for 30 seconds [C6]."
+      },
+      {
+        "citations": [
+          "C6"
+        ],
+        "text": "Reload a fresh thermal paper roll. Verify the roll width matches the printer specification (check the printer label/spec sheet). Ensure the paper unrolls toward you, feed it through the slot, and secure the roll [C6]."
+      },
+      {
+        "citations": [
+          "C6"
+        ],
+        "text": "Close the cover, power ON the printer, and print a test receipt from the POS terminal to verify smooth operation [C6]."
+      }
+    ],
+    "work_note": "L1: Initiated paper jam clearance procedure for PRN-0010-P1 per runbook C6. Advised user to verify paper width against printer label/spec sheet. If issue persists or if print head damage/sensor malfunction is observed, escalate to L2 per C10."
+  },
+  "retrieval": {
+    "context_chunk_ids": [
+      "runbooks/printer-paper-jam.md#fae5ef6f3337-1",
+      "runbooks/printer-paper-jam.md#c5d75466fcb6-1",
+      "runbooks/printer-paper-jam.md#b75eaaa12160-1",
+      "runbooks/printer-paper-jam.md#d684ae62edee-1",
+      "runbooks/printer-paper-jam.md#21ea4ee2cd6d-1",
+      "runbooks/printer-paper-jam.md#20248b5ed024-1",
+      "runbooks/pos-printer-integration.md#fffd7fca6986-1",
+      "runbooks/pos-printer-integration.md#f326fafad3bc-1",
+      "runbooks/pos-printer-integration.md#e0e7d42162d9-1",
+      "runbooks/printer-paper-jam.md#e599652e1e23-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1",
+      "sop/escalation-procedure.md#858620853e0d-1"
+    ],
+    "dropped_ids": [],
+    "estimated_tokens": 3082,
+    "forced_ids": [
+      "runbooks/pos-printer-integration.md#e0e7d42162d9-1",
+      "runbooks/pos-printer-integration.md#f326fafad3bc-1",
+      "runbooks/pos-printer-integration.md#fffd7fca6986-1",
+      "runbooks/printer-paper-jam.md#e599652e1e23-1",
+      "sop/escalation-procedure.md#858620853e0d-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1"
+    ],
+    "raw_doc_ranking": [
+      "runbooks/printer-paper-jam.md",
+      "system-specs/epson-printer.md",
+      "faq/printers-faq.md",
+      "system-specs/star-printer.md",
+      "runbooks/pos-printer-integration.md",
+      "runbooks/printer-wrong-output.md",
+      "sop/shift-end-checklist.md",
+      "sop/shift-start-checklist.md",
+      "runbooks/printer-driver-reinstall.md",
+      "faq/pos-faq.md",
+      "runbooks/printer-offline.md",
+      "runbooks/soft-serve-cleaning-stuck.md",
+      "runbooks/pos-software-update.md",
+      "runbooks/pos-cash-drawer.md",
+      "system-specs/foodtech-pos.md",
+      "runbooks/soft-serve-overcooling.md",
+      "system-specs/orbitpos.md",
+      "runbooks/pos-pin-pad.md",
+      "runbooks/online-orders-aggregator-disconnect.md",
+      "runbooks/pos-scanner.md",
+      "runbooks/pos-end-of-day.md",
+      "runbooks/soft-serve-motor-alarm.md",
+      "runbooks/network-vpn.md",
+      "runbooks/kiosk-payment-reader.md",
+      "runbooks/online-orders-not-on-kds.md",
+      "runbooks/online-orders-sync-failure.md",
+      "runbooks/network-devices-not-connecting.md",
+      "runbooks/network-slow.md",
+      "runbooks/network-router-offline.md",
+      "runbooks/network-guest-wifi.md",
+      "faq/soft-serve-faq.md",
+      "runbooks/pos-slow-performance.md",
+      "runbooks/pos-screen-frozen.md",
+      "runbooks/online-orders-menu-mismatch.md",
+      "runbooks/kiosk-frozen.md",
+      "sop/escalation-procedure.md",
+      "runbooks/soft-serve-not-cooling.md",
+      "runbooks/kiosk-touchscreen.md",
+      "runbooks/pos-startup-failure.md",
+      "faq/online-orders-faq.md",
+      "system-specs/frostypro-soft-serve.md",
+      "runbooks/pos-payment-error.md",
+      "system-specs/creamtech-soft-serve.md",
+      "faq/kiosks-faq.md",
+      "runbooks/kiosk-software-crash.md",
+      "runbooks/soft-serve-error-codes.md",
+      "system-specs/netlink-router.md",
+      "faq/network-faq.md"
+    ],
+    "top_raw_score": 80.17265952789926
+  },
+  "enrichment": {
+    "asset": {
+      "asset_id": "PRN-0010-P1",
+      "asset_type": "Receipt Printer",
+      "install_date": "2023-09-21",
+      "last_service_date": "2023-11-30",
+      "make": "StarMC Print v2",
+      "model": "StarMC Print v2",
+      "serial_number": "EP504832",
+      "store_id": "SW-0010",
+      "system_version": "StarMC Print v2 v3.0",
+      "warranty_expiry": "2025-11-08"
+    },
+    "flags": []
+  },
+  "sla": {
+    "available": true,
+    "category": "Printers",
+    "category_label": "SLA category supplied",
+    "escalation_to_l2_due": "2025-11-11T21:55:00+05:30",
+    "first_response_due": "2025-11-11T19:55:00+05:30",
+    "l2_clock_source": "sop/escalation-procedure.md / L2 Response SLAs (separate clock from escalation completion; business-hour arithmetic not computed)",
+    "minutes": {
+      "escalation_to_l2_minutes": 180,
+      "first_response_minutes": 60,
+      "resolution_target_minutes": 480
+    },
+    "priority": "P3",
+    "resolution_target_due": "2025-11-12T02:55:00+05:30",
+    "source": "data/sla_matrix.csv (intake wall-clock minutes from date_opened)"
+  },
+  "draft": {
+    "l1_work_note": "L1: Initiated paper jam clearance procedure for PRN-0010-P1 per runbook C6. Advised user to verify paper width against printer label/spec sheet. If issue persists or if print head damage/sensor malfunction is observed, escalate to L2 per C10.\nDocumentation conflict: Receipt printers use **58mm width** [runbooks/printer-paper-jam.md#cde806088585-1]; Use only 80mm thermal receipt paper [faq/printers-faq.md#c947fa277cd2-1]",
+    "requester_reply": "You reported: \"Receipt printer not printing; Paper appears to be stuck inside the mechanism\".\nYour affected asset: \"PRN-0010-P1\".\nYou already reported trying: no verified attempts recorded.\nBefore you start\n- Press the power button on the printer to OFF. Wait 10 seconds before proceeding. [runbooks/printer-paper-jam.md#cde806088585-1]\n- Do NOT use metal tools, scissors, or sharp objects near the print head [runbooks/printer-paper-jam.md#20248b5ed024-1]\n- Do not pull forcefully. [runbooks/printer-paper-jam.md#20248b5ed024-1]\n1. Power OFF the printer, wait 30 seconds, then power ON and observe the startup sequence [C5]. [runbooks/printer-paper-jam.md#21ea4ee2cd6d-1]\n2. If the printer displays an error during startup, open the paper compartment by lifting the cover to its mechanical stop [C6]. [runbooks/printer-paper-jam.md#20248b5ed024-1]\n3. Press the paper roll release lever, remove the paper roll, and place it on a clean surface [C6]. [runbooks/printer-paper-jam.md#20248b5ed024-1]\n4. Gently remove any loose paper fragments or debris using a soft brush or compressed air. Do not use metal tools or sharp objects near the print head [C6]. [runbooks/printer-paper-jam.md#20248b5ed024-1]\n5. Extract jammed paper by pulling straight out in the direction of paper flow. If deeply lodged, use a plastic spoon or soft plastic card to guide it free [C6]. [runbooks/printer-paper-jam.md#20248b5ed024-1]\n6. Inspect the print head and rubber feed roller. If residue is present on the roller, clean it with a lint-free cloth dampened with 70% isopropyl alcohol and allow to air dry for 30 seconds [C6]. [runbooks/printer-paper-jam.md#20248b5ed024-1]\n7. Reload a fresh thermal paper roll. Verify the roll width matches the printer specification (check the printer label/spec sheet). Ensure the paper unrolls toward you, feed it through the slot, and secure the roll [C6]. [runbooks/printer-paper-jam.md#20248b5ed024-1]\n8. Close the cover, power ON the printer, and print a test receipt from the POS terminal to verify smooth operation [C6]. [runbooks/printer-paper-jam.md#20248b5ed024-1]\nCheck the roll width against the label on the printer or its spec sheet before loading; our documentation has conflicting values."
+  },
+  "outcome": {
+    "delivery_validated": true,
+    "disposition": "draft_guidance",
+    "extra_actions": [],
+    "failure_reason": "none",
+    "final_route": "l1_guided",
+    "flags": [
+      "kb_conflict_paper_width",
+      "polarity_ambiguity"
+    ],
+    "model_route": "l1_guided",
+    "override_reasons": [],
+    "precedence_row": "11",
+    "review_status": "needs_review"
+  }
+}

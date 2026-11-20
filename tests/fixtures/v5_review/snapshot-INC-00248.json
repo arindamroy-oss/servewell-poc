@@ -1,0 +1,242 @@
+{
+  "projection": {
+    "asset_id": "PRN-0073-P1",
+    "category": "Printers",
+    "date_opened": "2026-02-12T18:10:00+05:30",
+    "description": "Epson TM-T88VI at counter 1 is printing completely blank receipts. Paper is loaded and printer seems to be functioning otherwise. Started happening this evening. Need urgent fix.",
+    "escalation_flag": false,
+    "flags": [],
+    "observation_time": "2026-02-12T18:10:00+05:30",
+    "priority": "P4",
+    "related_tickets": [],
+    "store_id": "SW-0073",
+    "subcategory": "Blank Receipt",
+    "subject": "Receipt printer printing blank pages",
+    "system_version": "EpsonTM-T88VI v1.12",
+    "tags": [
+      "printer",
+      "hardware",
+      "blank-receipt"
+    ],
+    "ticket_history": [],
+    "ticket_id": "INC-00248"
+  },
+  "triage": {
+    "clarification_questions": [],
+    "confidence": 0.95,
+    "error_codes": [],
+    "escalation_criteria": [],
+    "inferred_category": "Printers",
+    "model_route": "l1_guided",
+    "non_it_content": "",
+    "printer_issue": true,
+    "pure_non_it": false,
+    "rationale": "The issue is a blank receipt on an Epson TM-T88VI. Per runbooks/printer-wrong-output.md, the first step is to perform a test print to differentiate between hardware/driver failure and application issues. As no troubleshooting steps have been performed beyond checking paper, L1 guidance is appropriate.",
+    "steps_already_tried": [
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "Paper is loaded"
+      }
+    ],
+    "symptoms": [
+      "Receipts print completely blank"
+    ]
+  },
+  "raw_resolution": {
+    "escalation": {
+      "asset_id": "PRN-0073-P1",
+      "error_codes": "unknown",
+      "escalation_criteria": [
+        {
+          "citations": [
+            "C9"
+          ],
+          "text": "Test print remains completely blank after all Resolution steps"
+        }
+      ],
+      "executive_summary": "The Epson TM-T88VI (Asset: PRN-0073-P1) at ServeWell - Andheri East is producing blank receipts. The issue began on 2026-02-12. Initial troubleshooting steps are underway to determine if this is a hardware or driver-level failure.",
+      "priority": "P4",
+      "recommended_next_steps": [
+        {
+          "citations": [
+            "C9",
+            "C10",
+            "C11"
+          ],
+          "text": "If the test print remains blank after cleaning the printhead, escalate to L2 and provide the printer serial number, LED status, and driver version [C9, C10, C11]."
+        }
+      ],
+      "sla_due_times": {
+        "escalation_to_l2_due": "2026-02-13T00:10:00+05:30",
+        "first_response_due": "2026-02-12T20:10:00+05:30",
+        "resolution_target_due": "2026-02-13T18:10:00+05:30",
+        "status": "available"
+      },
+      "steps_already_tried": [
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "Paper is loaded"
+        }
+      ],
+      "store_impact": "The printer is a critical component for transaction processing at the Andheri East location. Blank receipts prevent customers from receiving order confirmations."
+    },
+    "requester_summary": "The user reports that the Epson TM-T88VI printer at counter 1 is printing completely blank receipts, despite paper being loaded and the printer appearing to function otherwise.",
+    "steps": [
+      {
+        "citations": [
+          "C6"
+        ],
+        "text": "Verify the printer is powered on and the paper is loaded correctly. Ensure the paper roll is not curled, wet, or expired [C6]."
+      },
+      {
+        "citations": [
+          "C2"
+        ],
+        "text": "Perform a test print from the POS interface: Navigate to Reports -> Test Print, select 'Standard Guest Receipt', select 'Epson TM-T88VI', and click 'Print Test Receipt' [C2]."
+      },
+      {
+        "citations": [
+          "C2"
+        ],
+        "text": "Observe the test print output: If the output is blank, this indicates a hardware or driver failure [C2]."
+      },
+      {
+        "citations": [
+          "C6"
+        ],
+        "text": "If the output is blank, inspect the thermal print head for visible dirt and clean it using a lint-free cloth with 70% isopropyl alcohol if necessary [C6]."
+      }
+    ],
+    "work_note": "L1: Initiated troubleshooting for blank receipt issue on PRN-0073-P1. User confirmed paper is loaded. Instructed user to perform a system test print to isolate hardware/driver failure. Advised cleaning the printhead with 70% isopropyl alcohol if the issue persists. Do not attempt driver or firmware installation at this stage."
+  },
+  "retrieval": {
+    "context_chunk_ids": [
+      "runbooks/printer-wrong-output.md#0f8de8095870-1",
+      "runbooks/printer-wrong-output.md#987f4e53f80f-1",
+      "runbooks/printer-wrong-output.md#b5527ed8b085-1",
+      "runbooks/printer-paper-jam.md#fae5ef6f3337-1",
+      "system-specs/epson-printer.md#4db36eb239b0-1",
+      "runbooks/pos-printer-integration.md#190d7cbeb8a3-1",
+      "runbooks/printer-paper-jam.md#e599652e1e23-1",
+      "runbooks/printer-wrong-output.md#b2d168e49d13-1",
+      "runbooks/printer-wrong-output.md#566db009fc3d-1",
+      "runbooks/printer-wrong-output.md#a427a1bafbc8-1",
+      "runbooks/printer-wrong-output.md#2d86370f0e46-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1",
+      "sop/escalation-procedure.md#858620853e0d-1"
+    ],
+    "dropped_ids": [],
+    "estimated_tokens": 2800,
+    "forced_ids": [
+      "runbooks/printer-paper-jam.md#e599652e1e23-1",
+      "runbooks/printer-wrong-output.md#2d86370f0e46-1",
+      "runbooks/printer-wrong-output.md#566db009fc3d-1",
+      "runbooks/printer-wrong-output.md#a427a1bafbc8-1",
+      "runbooks/printer-wrong-output.md#b2d168e49d13-1",
+      "sop/escalation-procedure.md#858620853e0d-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1"
+    ],
+    "raw_doc_ranking": [
+      "runbooks/printer-wrong-output.md",
+      "runbooks/printer-paper-jam.md",
+      "system-specs/epson-printer.md",
+      "runbooks/pos-printer-integration.md",
+      "system-specs/star-printer.md",
+      "runbooks/printer-driver-reinstall.md",
+      "faq/printers-faq.md",
+      "runbooks/printer-offline.md",
+      "sop/shift-end-checklist.md",
+      "faq/pos-faq.md",
+      "sop/shift-start-checklist.md",
+      "runbooks/pos-pin-pad.md",
+      "runbooks/pos-software-update.md",
+      "runbooks/network-router-offline.md",
+      "runbooks/network-slow.md",
+      "runbooks/kiosk-payment-reader.md",
+      "runbooks/online-orders-aggregator-disconnect.md",
+      "runbooks/network-vpn.md",
+      "runbooks/online-orders-not-on-kds.md",
+      "runbooks/soft-serve-not-cooling.md",
+      "runbooks/kiosk-frozen.md",
+      "runbooks/pos-cash-drawer.md",
+      "faq/kiosks-faq.md",
+      "faq/online-orders-faq.md",
+      "runbooks/network-devices-not-connecting.md",
+      "system-specs/orbitpos.md",
+      "runbooks/online-orders-sync-failure.md",
+      "faq/soft-serve-faq.md",
+      "sop/escalation-procedure.md",
+      "runbooks/online-orders-menu-mismatch.md",
+      "runbooks/soft-serve-motor-alarm.md",
+      "system-specs/foodtech-pos.md",
+      "system-specs/frostypro-soft-serve.md",
+      "runbooks/pos-screen-frozen.md",
+      "runbooks/pos-slow-performance.md",
+      "runbooks/network-guest-wifi.md",
+      "runbooks/soft-serve-cleaning-stuck.md",
+      "runbooks/soft-serve-error-codes.md",
+      "runbooks/kiosk-touchscreen.md",
+      "runbooks/soft-serve-overcooling.md",
+      "runbooks/pos-end-of-day.md",
+      "runbooks/pos-startup-failure.md",
+      "system-specs/creamtech-soft-serve.md",
+      "runbooks/pos-scanner.md",
+      "runbooks/kiosk-software-crash.md",
+      "runbooks/pos-payment-error.md",
+      "system-specs/netlink-router.md",
+      "faq/network-faq.md"
+    ],
+    "top_raw_score": 58.10977804593533
+  },
+  "enrichment": {
+    "asset": {
+      "asset_id": "PRN-0073-P1",
+      "asset_type": "Receipt Printer",
+      "install_date": "2021-05-21",
+      "last_service_date": "2023-12-15",
+      "make": "EpsonTM-T88VI",
+      "model": "EpsonTM-T88VI",
+      "serial_number": "EP898867",
+      "store_id": "SW-0073",
+      "system_version": "EpsonTM-T88VI v1.12",
+      "warranty_expiry": "2025-06-17"
+    },
+    "flags": []
+  },
+  "sla": {
+    "available": true,
+    "category": "Printers",
+    "category_label": "SLA category supplied",
+    "escalation_to_l2_due": "2026-02-13T00:10:00+05:30",
+    "first_response_due": "2026-02-12T20:10:00+05:30",
+    "l2_clock_source": "sop/escalation-procedure.md / L2 Response SLAs (separate clock from escalation completion; business-hour arithmetic not computed)",
+    "minutes": {
+      "escalation_to_l2_minutes": 360,
+      "first_response_minutes": 120,
+      "resolution_target_minutes": 1440
+    },
+    "priority": "P4",
+    "resolution_target_due": "2026-02-13T18:10:00+05:30",
+    "source": "data/sla_matrix.csv (intake wall-clock minutes from date_opened)"
+  },
+  "draft": {
+    "l1_work_note": "L1: Initiated troubleshooting for blank receipt issue on PRN-0073-P1. User confirmed paper is loaded. Instructed user to perform a system test print to isolate hardware/driver failure. Advised cleaning the printhead with 70% isopropyl alcohol if the issue persists. Do not attempt driver or firmware installation at this stage.\nDocumentation conflict: Receipt printers use **58mm width** [runbooks/printer-paper-jam.md#cde806088585-1]; Use only 80mm thermal receipt paper [faq/printers-faq.md#c947fa277cd2-1]",
+    "requester_reply": "You reported: \"a printer issue requiring support\".\nYour affected asset: \"PRN-0073-P1\".\nYou already reported trying: \"Paper is loaded\".\nBefore you start\n- Power off the printer and unplug from wall outlet [runbooks/printer-wrong-output.md#ec938936a99d-1]\n- Press and hold the power button on the receipt printer for 10 seconds until it fully shuts down [runbooks/pos-printer-integration.md#df3d90740deb-1]\n1. Verify the printer is powered on and the paper is loaded correctly. Ensure the paper roll is not curled, wet, or expired [C6]. [runbooks/pos-printer-integration.md#190d7cbeb8a3-1]\n2. Perform a test print from the POS interface: Navigate to Reports -> Test Print, select 'Standard Guest Receipt', select 'Epson TM-T88VI', and click 'Print Test Receipt' [C2]. [runbooks/printer-wrong-output.md#987f4e53f80f-1]\n3. Observe the test print output: If the output is blank, this indicates a hardware or driver failure [C2]. [runbooks/printer-wrong-output.md#987f4e53f80f-1]\nCheck the roll width against the label on the printer or its spec sheet before loading; our documentation has conflicting values."
+  },
+  "outcome": {
+    "delivery_validated": true,
+    "disposition": "draft_guidance",
+    "extra_actions": [],
+    "failure_reason": "none",
+    "final_route": "l1_guided",
+    "flags": [
+      "kb_conflict_paper_width"
+    ],
+    "model_route": "l1_guided",
+    "override_reasons": [],
+    "precedence_row": "11",
+    "review_status": "needs_review"
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "projection": {
+    "asset_id": "PRN-0059-P1",
+    "category": "Printers",
+    "date_opened": "2026-05-15T12:06:00+05:30",
+    "description": "The Epson TM-T88VI receipt printer (asset PRN-0059-P1, v1.12) connected to the main POS terminal is not being recognized by the system since this morning at approximately 11:45 AM. The printer does not appear in the Devices list within the POS application, and no USB or network connection status indicators are visible. The printer unit powers on normally with green LED indicators active, and the physical USB cable appears firmly connected to the POS workstation. We have already attempted the following troubleshooting steps: (1) restarted the POS application twice, (2) checked Device Manager on the workstation and confirmed the printer driver is installed but shows a yellow exclamation mark, (3) unplugged and reconnected the USB cable after waiting 30 seconds, and (4) verified that no other devices are competing for the same USB port. This is impacting the speed of our order fulfillment during peak lunch hours, as we are currently manually writing receipts for all transactions. The store manager has confirmed this is the only receipt printer available at this location. Request immediate remote diagnostics or on-site support to restore printer functionality.",
+    "flags": [],
+    "observation_time": "2026-05-15T12:06:00+05:30",
+    "priority": "P4",
+    "related_tickets": [],
+    "store_id": "SW-0059",
+    "subcategory": "Not Detected",
+    "subject": "Epson TM-T88VI receipt printer not detected by POS system at Nungambakkam store",
+    "system_version": "EpsonTM-T88VI v1.12",
+    "tags": [
+      "printer",
+      "hardware",
+      "not-detected"
+    ],
+    "ticket_id": "INC-00154"
+  },
+  "triage": {
+    "clarification_questions": [],
+    "confidence": 0.95,
+    "error_codes": [],
+    "escalation_criteria": [
+      {
+        "citations": [
+          "runbooks/printer-offline.md#d2b2e45b8729-1"
+        ],
+        "text": "Device Manager shows yellow warning icon with error code after driver reinstall"
+      },
+      {
+        "citations": [
+          "runbooks/printer-offline.md#d2b2e45b8729-1"
+        ],
+        "text": "Issue persists after completing all L1 Resolution steps"
+      }
+    ],
+    "inferred_category": "Printers",
+    "model_route": "l2_escalation",
+    "non_it_content": "",
+    "printer_issue": true,
+    "pure_non_it": false,
+    "rationale": "The user has performed basic troubleshooting including power cycling, cable reseating, and checking Device Manager. The printer is showing a yellow exclamation mark in Device Manager, which meets the escalation criteria for L2 support as per runbooks/printer-offline.md (C4) and sop/escalation-procedure.md (Procedure / Step 2).",
+    "steps_already_tried": [
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "restarted the POS application twice"
+      },
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "checked Device Manager on the workstation and confirmed the printer driver is installed but shows a yellow exclamation mark"
+      },
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "unplugged and reconnected the USB cable after waiting 30 seconds"
+      },
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "verified that no other devices are competing for the same USB port"
+      }
+    ],
+    "symptoms": [
+      "Printer not recognized by the system",
+      "Printer does not appear in the Devices list within the POS application",
+      "No USB or network connection status indicators visible",
+      "Printer driver shows a yellow exclamation mark in Device Manager"
+    ]
+  },
+  "raw_resolution": {
+    "escalation": {
+      "asset_id": "PRN-0059-P1",
+      "error_codes": "unknown",
+      "escalation_criteria": [
+        {
+          "citations": [
+            "C4"
+          ],
+          "text": "Device Manager shows yellow warning icon with error code after driver reinstall"
+        },
+        {
+          "citations": [
+            "C4"
+          ],
+          "text": "Issue persists after completing all L1 Resolution steps"
+        }
+      ],
+      "executive_summary": "Epson TM-T88VI (PRN-0059-P1) at SW-0059 is not detected by the POS system. Despite L1 troubleshooting (restarts, cable reseating), the device displays a yellow exclamation mark in Device Manager, indicating a persistent driver or hardware communication failure.",
+      "priority": "P4",
+      "recommended_next_steps": [
+        {
+          "citations": [
+            "C3"
+          ],
+          "text": "Perform a clean driver uninstall and reinstall following the procedure in C3."
+        },
+        {
+          "citations": [
+            "C9"
+          ],
+          "text": "Collect Windows 10 build number and Device Manager properties screenshot for further analysis."
+        }
+      ],
+      "sla_due_times": {
+        "escalation_to_l2_due": "2026-05-15T18:06:00+05:30",
+        "first_response_due": "2026-05-15T14:06:00+05:30",
+        "resolution_target_due": "2026-05-16T12:06:00+05:30",
+        "status": "available"
+      },
+      "steps_already_tried": [
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "restarted the POS application twice"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "checked Device Manager on the workstation and confirmed the printer driver is installed but shows a yellow exclamation mark"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "unplugged and reconnected the USB cable after waiting 30 seconds"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "verified that no other devices are competing for the same USB port"
+        }
+      ],
+      "store_impact": "Store is currently manually writing receipts for all transactions during peak lunch hours, impacting order fulfillment speed."
+    },
+    "requester_summary": "The Epson TM-T88VI receipt printer (PRN-0059-P1) at the Nungambakkam store is not being recognized by the POS system. The printer powers on, but shows a yellow exclamation mark in Device Manager. The user has already attempted restarting the POS, checking Device Manager, reseating the USB cable, and verifying the USB port.",
+    "steps": [
+      {
+        "citations": [
+          "C1"
+        ],
+        "text": "Verify the printer label or specification sheet to confirm the exact roll width supported by the Epson TM-T88VI."
+      }
+    ],
+    "work_note": "L1 troubleshooting completed: POS restarted, USB cable reseated, and Device Manager checked. Printer shows yellow exclamation mark in Device Manager. Escalating to L2 as per runbook criteria for persistent driver/detection issues."
+  },
+  "retrieval": {
+    "context_chunk_ids": [
+      "runbooks/printer-offline.md#572f6f4f1b37-1",
+      "runbooks/printer-offline.md#f103aef11bc8-1",
+      "runbooks/printer-driver-reinstall.md#ad26d5c2048e-1",
+      "runbooks/printer-offline.md#d2b2e45b8729-1",
+      "runbooks/printer-driver-reinstall.md#1f88581cde13-1",
+      "runbooks/printer-offline.md#5aff24806955-1",
+      "runbooks/printer-driver-reinstall.md#b991d0210009-1",
+      "runbooks/printer-driver-reinstall.md#714694fc112c-1",
+      "runbooks/printer-driver-reinstall.md#bd124f66ac1f-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1",
+      "sop/escalation-procedure.md#858620853e0d-1"
+    ],
+    "dropped_ids": [],
+    "estimated_tokens": 3865,
+    "forced_ids": [
+      "runbooks/printer-driver-reinstall.md#714694fc112c-1",
+      "runbooks/printer-driver-reinstall.md#b991d0210009-1",
+      "runbooks/printer-driver-reinstall.md#bd124f66ac1f-1",
+      "runbooks/printer-offline.md#d2b2e45b8729-1",
+      "sop/escalation-procedure.md#858620853e0d-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1"
+    ],
+    "raw_doc_ranking": [
+      "runbooks/printer-offline.md",
+      "runbooks/printer-driver-reinstall.md",
+      "runbooks/pos-printer-integration.md",
+      "faq/printers-faq.md",
+      "runbooks/pos-scanner.md",
+      "runbooks/network-router-offline.md",
+      "runbooks/printer-wrong-output.md",
+      "system-specs/star-printer.md",
+      "sop/shift-end-checklist.md",
+      "runbooks/pos-end-of-day.md",
+      "faq/pos-faq.md",
+      "runbooks/printer-paper-jam.md",
+      "runbooks/pos-pin-pad.md",
+      "system-specs/epson-printer.md",
+      "runbooks/online-orders-sync-failure.md",
+      "sop/shift-start-checklist.md",
+      "runbooks/network-devices-not-connecting.md",
+      "faq/online-orders-faq.md",
+      "faq/kiosks-faq.md",
+      "runbooks/network-slow.md",
+      "runbooks/pos-screen-frozen.md",
+      "runbooks/network-guest-wifi.md",
+      "runbooks/online-orders-not-on-kds.md",
+      "runbooks/pos-cash-drawer.md",
+      "runbooks/pos-software-update.md",
+      "runbooks/pos-payment-error.md",
+      "runbooks/online-orders-aggregator-disconnect.md",
+      "runbooks/network-vpn.md",
+      "runbooks/kiosk-payment-reader.md",
+      "faq/network-faq.md",
+      "runbooks/pos-startup-failure.md",
+      "runbooks/kiosk-frozen.md",
+      "runbooks/online-orders-menu-mismatch.md",
+      "runbooks/pos-slow-performance.md",
+      "runbooks/soft-serve-error-codes.md",
+      "runbooks/soft-serve-not-cooling.md",
+      "runbooks/kiosk-software-crash.md",
+      "runbooks/kiosk-touchscreen.md",
+      "sop/escalation-procedure.md",
+      "runbooks/soft-serve-overcooling.md",
+      "faq/soft-serve-faq.md",
+      "system-specs/foodtech-pos.md",
+      "runbooks/soft-serve-motor-alarm.md",
+      "runbooks/soft-serve-cleaning-stuck.md",
+      "system-specs/orbitpos.md",
+      "system-specs/creamtech-soft-serve.md",
+      "system-specs/frostypro-soft-serve.md",
+      "system-specs/netlink-router.md"
+    ],
+    "top_raw_score": 138.34343782731713
+  },
+  "enrichment": {
+    "asset": {
+      "asset_id": "PRN-0059-P1",
+      "asset_type": "Receipt Printer",
+      "install_date": "2023-02-24",
+      "last_service_date": "2023-04-10",
+      "make": "EpsonTM-T88VI",
+      "model": "EpsonTM-T88VI",
+      "serial_number": "EP697983",
+      "store_id": "SW-0059",
+      "system_version": "EpsonTM-T88VI v1.12",
+      "warranty_expiry": "2027-01-13"
+    },
+    "flags": []
+  },
+  "sla": {
+    "available": true,
+    "category": "Printers",
+    "category_label": "SLA category supplied",
+    "escalation_to_l2_due": "2026-05-15T18:06:00+05:30",
+    "first_response_due": "2026-05-15T14:06:00+05:30",
+    "l2_clock_source": "sop/escalation-procedure.md / L2 Response SLAs (separate clock from escalation completion; business-hour arithmetic not computed)",
+    "minutes": {
+      "escalation_to_l2_minutes": 360,
+      "first_response_minutes": 120,
+      "resolution_target_minutes": 1440
+    },
+    "priority": "P4",
+    "resolution_target_due": "2026-05-16T12:06:00+05:30",
+    "source": "data/sla_matrix.csv (intake wall-clock minutes from date_opened)"
+  },
+  "draft": {
+    "escalation_package": {
+      "asset_id": "PRN-0059-P1",
+      "collect_before_handoff": [
+        "collect before handoff: error_codes"
+      ],
+      "error_codes": "unknown",
+      "escalation_criteria": [
+        {
+          "citations": [
+            "runbooks/printer-offline.md#d2b2e45b8729-1"
+          ],
+          "text": "Device Manager shows yellow warning icon with error code after driver reinstall"
+        },
+        {
+          "citations": [
+            "runbooks/printer-offline.md#d2b2e45b8729-1"
+          ],
+          "text": "Issue persists after completing all L1 Resolution steps"
+        }
+      ],
+      "executive_summary": "Epson TM-T88VI (PRN-0059-P1) at SW-0059 is not detected by the POS system. Despite L1 troubleshooting (restarts, cable reseating), the device displays a yellow exclamation mark in Device Manager, indicating a persistent driver or hardware communication failure.",
+      "priority": "P4",
+      "recommended_next_steps": [
+        {
+          "citations": [
+            "runbooks/printer-driver-reinstall.md#bd124f66ac1f-1"
+          ],
+          "text": "Collect Windows 10 build number and Device Manager properties screenshot for further analysis."
+        }
+      ],
+      "sla_due_times": {
+        "escalation_to_l2_due": "2026-05-15T18:06:00+05:30",
+        "first_response_due": "2026-05-15T14:06:00+05:30",
+        "resolution_target_due": "2026-05-16T12:06:00+05:30",
+        "status": "available"
+      },
+      "steps_already_tried": [
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "restarted the POS application twice"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "checked Device Manager on the workstation and confirmed the printer driver is installed but shows a yellow exclamation mark"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "unplugged and reconnected the USB cable after waiting 30 seconds"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "verified that no other devices are competing for the same USB port"
+        }
+      ],
+      "store_impact": "Store is currently manually writing receipts for all transactions during peak lunch hours, impacting order fulfillment speed."
+    },
+    "l1_work_note": "L1 troubleshooting completed: POS restarted, USB cable reseated, and Device Manager checked. Printer shows yellow exclamation mark in Device Manager. Escalating to L2 as per runbook criteria for persistent driver/detection issues.\nL1 agent only: Do not skip the clean uninstall step. [runbooks/printer-driver-reinstall.md#0ccc4fd341d2-1]\nL1 agent only: Perform a clean driver uninstall and reinstall following the procedure in C3. [runbooks/printer-driver-reinstall.md#ad26d5c2048e-1]"
+  },
+  "outcome": {
+    "delivery_validated": true,
+    "disposition": "draft_escalation",
+    "extra_actions": [],
+    "failure_reason": "none",
+    "final_route": "l2_escalation",
+    "flags": [],
+    "model_route": "l2_escalation",
+    "override_reasons": [],
+    "precedence_row": "11",
+    "review_status": "needs_review"
+  }
+}

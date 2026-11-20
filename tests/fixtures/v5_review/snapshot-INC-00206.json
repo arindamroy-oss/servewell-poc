@@ -1,0 +1,357 @@
+{
+  "projection": {
+    "asset_id": "PRN-0053-P1",
+    "category": "Printers",
+    "date_opened": "2026-05-06T14:45:00+05:30",
+    "description": "The Epson TM-T88VI receipt printer (PRN-0053-P1) at ServeWell - Rajajinagar has been producing garbled and unreadable text on customer receipts since approximately 2:15 PM today (6th May 2026). Instead of clear alphanumeric characters, the printer outputs random symbols, broken characters, and misaligned text across the receipt. This issue is affecting all transactions processed through the POS terminal connected to this printer. The printer still powers on normally, the paper feed mechanism functions without jam, and no error lights are illuminated on the device. I have already attempted the following troubleshooting steps: (1) powered off and restarted the printer, (2) checked and cleaned the print head with the provided maintenance cloth, (3) verified the USB cable connection is secure at both ends, (4) tested with a fresh roll of thermal receipt paper, and (5) reviewed the printer settings in the ServeWell POS software\u2014all settings appear correct and unchanged. The issue persists across multiple test prints. Business impact: We are currently unable to issue legible customer receipts, which is affecting transaction records and customer satisfaction. The store remains operational but staff are manually writing receipt numbers as a temporary workaround. Asset details confirmed: Epson TM-T88VI, System Version v1.12, Asset ID PRN-0053-P1. Request urgent attention.",
+    "escalation_flag": true,
+    "flags": [],
+    "observation_time": "2026-05-06T15:35:00+05:30",
+    "priority": "P4",
+    "related_tickets": [],
+    "store_id": "SW-0053",
+    "subcategory": "Garbled Text",
+    "subject": "Receipt printer outputting garbled/unreadable text at Rajajinagar store",
+    "system_version": "EpsonTM-T88VI v1.12",
+    "tags": [
+      "printer",
+      "hardware",
+      "garbled-text"
+    ],
+    "ticket_history": [
+      {
+        "actor": "L1 Agent",
+        "note": "Ticket received and validated. Confirmed all troubleshooting steps attempted by submitter are appropriate. Garbled text issue appears hardware-related rather than software-based given print head cleaning did not resolve.",
+        "timestamp": "2026-05-06T15:12:00+05:30"
+      },
+      {
+        "actor": "L1 Agent",
+        "note": "Remote diagnostic check initiated on printer firmware. Device firmware version v1.12 confirmed current and up-to-date. Escalated to L2 Hardware Support due to persistent garbled output despite all standard troubleshooting\u2014likely requires printer replacement or component repair.",
+        "timestamp": "2026-05-06T15:35:00+05:30"
+      }
+    ],
+    "ticket_id": "INC-00206"
+  },
+  "triage": {
+    "clarification_questions": [],
+    "confidence": 1.0,
+    "error_codes": [],
+    "escalation_criteria": [
+      {
+        "citations": [
+          "runbooks/pos-printer-integration.md#f326fafad3bc-1"
+        ],
+        "text": "Garbled receipts persist after print density adjustment"
+      },
+      {
+        "citations": [
+          "runbooks/printer-wrong-output.md#566db009fc3d-1"
+        ],
+        "text": "Test print remains completely blank after all Resolution steps"
+      }
+    ],
+    "inferred_category": "Printers",
+    "model_route": "l2_escalation",
+    "non_it_content": "",
+    "printer_issue": true,
+    "pure_non_it": false,
+    "rationale": "The user has performed all standard L1 troubleshooting steps for garbled printer output, including power cycling, cleaning the print head, checking cables, and verifying settings. As the issue persists, it meets the escalation criteria for L2 support per runbooks/pos-printer-integration.md and runbooks/printer-wrong-output.md.",
+    "steps_already_tried": [
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "powered off and restarted the printer"
+      },
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "checked and cleaned the print head with the provided maintenance cloth"
+      },
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "verified the USB cable connection is secure at both ends"
+      },
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "tested with a fresh roll of thermal receipt paper"
+      },
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "reviewed the printer settings in the ServeWell POS software"
+      }
+    ],
+    "symptoms": [
+      "Receipts print garbled and unreadable text",
+      "Random symbols and broken characters",
+      "Misaligned text"
+    ]
+  },
+  "raw_resolution": {
+    "escalation": {
+      "asset_id": "PRN-0053-P1",
+      "error_codes": "unknown",
+      "escalation_criteria": [
+        {
+          "citations": [
+            "C8"
+          ],
+          "text": "Garbled receipts persist after print density adjustment"
+        },
+        {
+          "citations": [
+            "C10"
+          ],
+          "text": "Test print remains completely blank after all Resolution steps"
+        }
+      ],
+      "executive_summary": "Receipt printer PRN-0053-P1 at ServeWell - Rajajinagar is outputting garbled and unreadable text. Standard L1 troubleshooting, including print head cleaning and setting verification, has failed to resolve the issue. The printer is currently unusable for customer receipts.",
+      "priority": "P4",
+      "recommended_next_steps": [],
+      "sla_due_times": {
+        "escalation_to_l2_due": "2026-05-06T20:45:00+05:30",
+        "first_response_due": "2026-05-06T16:45:00+05:30",
+        "resolution_target_due": "2026-05-07T14:45:00+05:30",
+        "status": "available"
+      },
+      "steps_already_tried": [
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "powered off and restarted the printer"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "checked and cleaned the print head with the provided maintenance cloth"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "verified the USB cable connection is secure at both ends"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "tested with a fresh roll of thermal receipt paper"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "reviewed the printer settings in the ServeWell POS software"
+        }
+      ],
+      "store_impact": "Unable to issue legible customer receipts; staff are manually writing receipt numbers. Affects transaction records and customer satisfaction."
+    },
+    "requester_summary": "The Epson TM-T88VI receipt printer (PRN-0053-P1) at ServeWell - Rajajinagar is producing garbled, unreadable, and misaligned text on receipts. The issue persists despite power cycling, cleaning the print head, checking cable connections, testing with new paper, and verifying POS software settings.",
+    "steps": [
+      {
+        "citations": [
+          "C3"
+        ],
+        "text": "Verify the printer label or spec sheet to confirm the correct paper width for the Epson TM-T88VI, as print width settings must match the hardware specifications [C3]."
+      },
+      {
+        "citations": [
+          "C3"
+        ],
+        "text": "In Hardware Configuration, open Printer Properties and verify that Print Density is set to 100% [C3]."
+      },
+      {
+        "citations": [
+          "C3"
+        ],
+        "text": "Check the driver version in Windows Devices and Printers under the Advanced tab; if the driver is older than 6 months, escalate to L2 for a driver update [C3]."
+      }
+    ],
+    "work_note": "L1 troubleshooting completed: Power cycle, print head cleaning, cable check, paper replacement, and software setting verification performed. Issue persists. Remote firmware check confirmed v1.12 is current. Escalating to L2 for potential hardware replacement or component repair."
+  },
+  "retrieval": {
+    "context_chunk_ids": [
+      "runbooks/printer-wrong-output.md#987f4e53f80f-1",
+      "runbooks/printer-wrong-output.md#0f8de8095870-1",
+      "runbooks/pos-printer-integration.md#190d7cbeb8a3-1",
+      "runbooks/pos-printer-integration.md#e0e7d42162d9-1",
+      "runbooks/printer-wrong-output.md#b5527ed8b085-1",
+      "runbooks/pos-printer-integration.md#9876986423ca-1",
+      "runbooks/pos-printer-integration.md#fffd7fca6986-1",
+      "runbooks/pos-printer-integration.md#f326fafad3bc-1",
+      "runbooks/printer-wrong-output.md#b2d168e49d13-1",
+      "runbooks/printer-wrong-output.md#566db009fc3d-1",
+      "runbooks/printer-wrong-output.md#a427a1bafbc8-1",
+      "runbooks/printer-wrong-output.md#2d86370f0e46-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1",
+      "sop/escalation-procedure.md#858620853e0d-1"
+    ],
+    "dropped_ids": [],
+    "estimated_tokens": 2898,
+    "forced_ids": [
+      "runbooks/pos-printer-integration.md#e0e7d42162d9-1",
+      "runbooks/pos-printer-integration.md#f326fafad3bc-1",
+      "runbooks/pos-printer-integration.md#fffd7fca6986-1",
+      "runbooks/printer-wrong-output.md#2d86370f0e46-1",
+      "runbooks/printer-wrong-output.md#566db009fc3d-1",
+      "runbooks/printer-wrong-output.md#a427a1bafbc8-1",
+      "runbooks/printer-wrong-output.md#b2d168e49d13-1",
+      "sop/escalation-procedure.md#858620853e0d-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1"
+    ],
+    "raw_doc_ranking": [
+      "runbooks/printer-wrong-output.md",
+      "runbooks/pos-printer-integration.md",
+      "sop/shift-start-checklist.md",
+      "faq/printers-faq.md",
+      "runbooks/printer-paper-jam.md",
+      "system-specs/star-printer.md",
+      "faq/pos-faq.md",
+      "system-specs/epson-printer.md",
+      "runbooks/printer-offline.md",
+      "runbooks/printer-driver-reinstall.md",
+      "sop/shift-end-checklist.md",
+      "sop/escalation-procedure.md",
+      "runbooks/network-vpn.md",
+      "runbooks/pos-scanner.md",
+      "faq/online-orders-faq.md",
+      "faq/network-faq.md",
+      "faq/kiosks-faq.md",
+      "runbooks/pos-pin-pad.md",
+      "runbooks/pos-payment-error.md",
+      "runbooks/online-orders-aggregator-disconnect.md",
+      "runbooks/online-orders-sync-failure.md",
+      "system-specs/foodtech-pos.md",
+      "runbooks/network-devices-not-connecting.md",
+      "runbooks/kiosk-touchscreen.md",
+      "runbooks/pos-screen-frozen.md",
+      "runbooks/pos-end-of-day.md",
+      "runbooks/pos-startup-failure.md",
+      "runbooks/online-orders-not-on-kds.md",
+      "runbooks/network-router-offline.md",
+      "runbooks/soft-serve-error-codes.md",
+      "runbooks/pos-slow-performance.md",
+      "runbooks/pos-software-update.md",
+      "runbooks/pos-cash-drawer.md",
+      "runbooks/network-slow.md",
+      "runbooks/soft-serve-not-cooling.md",
+      "runbooks/soft-serve-overcooling.md",
+      "runbooks/kiosk-software-crash.md",
+      "system-specs/frostypro-soft-serve.md",
+      "runbooks/kiosk-payment-reader.md",
+      "runbooks/kiosk-frozen.md",
+      "runbooks/network-guest-wifi.md",
+      "system-specs/orbitpos.md",
+      "runbooks/online-orders-menu-mismatch.md",
+      "faq/soft-serve-faq.md",
+      "runbooks/soft-serve-motor-alarm.md",
+      "runbooks/soft-serve-cleaning-stuck.md",
+      "system-specs/creamtech-soft-serve.md",
+      "system-specs/netlink-router.md"
+    ],
+    "top_raw_score": 191.8654013727018
+  },
+  "enrichment": {
+    "asset": {
+      "asset_id": "PRN-0053-P1",
+      "asset_type": "Receipt Printer",
+      "install_date": "2020-09-21",
+      "last_service_date": "2023-08-10",
+      "make": "EpsonTM-T88VI",
+      "model": "EpsonTM-T88VI",
+      "serial_number": "EP905077",
+      "store_id": "SW-0053",
+      "system_version": "EpsonTM-T88VI v1.12",
+      "warranty_expiry": "2027-10-27"
+    },
+    "flags": []
+  },
+  "sla": {
+    "available": true,
+    "category": "Printers",
+    "category_label": "SLA category supplied",
+    "escalation_to_l2_due": "2026-05-06T20:45:00+05:30",
+    "first_response_due": "2026-05-06T16:45:00+05:30",
+    "l2_clock_source": "sop/escalation-procedure.md / L2 Response SLAs (separate clock from escalation completion; business-hour arithmetic not computed)",
+    "minutes": {
+      "escalation_to_l2_minutes": 360,
+      "first_response_minutes": 120,
+      "resolution_target_minutes": 1440
+    },
+    "priority": "P4",
+    "resolution_target_due": "2026-05-07T14:45:00+05:30",
+    "source": "data/sla_matrix.csv (intake wall-clock minutes from date_opened)"
+  },
+  "draft": {
+    "escalation_package": {
+      "asset_id": "PRN-0053-P1",
+      "collect_before_handoff": [
+        "collect before handoff: error_codes"
+      ],
+      "error_codes": "unknown",
+      "escalation_criteria": [
+        {
+          "citations": [
+            "runbooks/pos-printer-integration.md#f326fafad3bc-1"
+          ],
+          "text": "Garbled receipts persist after print density adjustment"
+        },
+        {
+          "citations": [
+            "runbooks/printer-wrong-output.md#566db009fc3d-1"
+          ],
+          "text": "Test print remains completely blank after all Resolution steps"
+        }
+      ],
+      "executive_summary": "Receipt printer PRN-0053-P1 at ServeWell - Rajajinagar is outputting garbled and unreadable text. Standard L1 troubleshooting, including print head cleaning and setting verification, has failed to resolve the issue. The printer is currently unusable for customer receipts.",
+      "priority": "P4",
+      "recommended_next_steps": [],
+      "sla_due_times": {
+        "escalation_to_l2_due": "2026-05-06T20:45:00+05:30",
+        "first_response_due": "2026-05-06T16:45:00+05:30",
+        "resolution_target_due": "2026-05-07T14:45:00+05:30",
+        "status": "available"
+      },
+      "steps_already_tried": [
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "powered off and restarted the printer"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "checked and cleaned the print head with the provided maintenance cloth"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "verified the USB cable connection is secure at both ends"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "tested with a fresh roll of thermal receipt paper"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "reviewed the printer settings in the ServeWell POS software"
+        }
+      ],
+      "store_impact": "Unable to issue legible customer receipts; staff are manually writing receipt numbers. Affects transaction records and customer satisfaction."
+    },
+    "l1_work_note": "L1 troubleshooting completed: Power cycle, print head cleaning, cable check, paper replacement, and software setting verification performed. Issue persists. Remote firmware check confirmed v1.12 is current. Escalating to L2 for potential hardware replacement or component repair."
+  },
+  "outcome": {
+    "delivery_validated": true,
+    "disposition": "draft_escalation",
+    "extra_actions": [],
+    "failure_reason": "none",
+    "final_route": "l2_escalation",
+    "flags": [],
+    "model_route": "l2_escalation",
+    "override_reasons": [],
+    "precedence_row": "11",
+    "review_status": "needs_review"
+  }
+}

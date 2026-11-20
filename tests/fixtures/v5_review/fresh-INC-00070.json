@@ -1,0 +1,279 @@
+{
+  "projection": {
+    "asset_id": "PRN-0099-P1",
+    "category": "Printers",
+    "date_opened": "2026-02-25T15:09:00+05:30",
+    "description": "The receipt printer (StarMC Print v2 v3.0, asset PRN-0099-P1) at the Dwarka location has been producing incorrectly formatted output since approximately 10:45 AM today. Customer receipts are printing with text appearing compressed horizontally, making item names, prices, and order details difficult to read. The printer was functioning normally yesterday evening. No error messages are displayed on the printer LCD panel. Steps already attempted: (1) Power cycled the printer twice with 2-minute intervals between cycles; (2) Verified paper quality and alignment\u2014no paper jams detected; (3) Checked printer queue on POS terminal and cleared all pending jobs; (4) Accessed printer settings menu and confirmed no recent configuration changes were made. The issue persists across all transactions. This is impacting customer experience as receipts are unreadable, though operational continuity is maintained as we are verbally confirming orders. Immediate attention needed to restore proper receipt formatting during peak service hours.",
+    "flags": [],
+    "observation_time": "2026-02-25T15:09:00+05:30",
+    "priority": "P3",
+    "related_tickets": [],
+    "store_id": "SW-0099",
+    "subcategory": "Wrong Output",
+    "subject": "Receipt printer PRN-0099-P1 printing compressed/distorted format since morning",
+    "system_version": "StarMC Print v2 v3.0",
+    "tags": [
+      "printer",
+      "hardware",
+      "wrong-output"
+    ],
+    "ticket_id": "INC-00070"
+  },
+  "triage": {
+    "clarification_questions": [],
+    "confidence": 0.95,
+    "error_codes": [],
+    "escalation_criteria": [],
+    "inferred_category": "Printers",
+    "model_route": "l1_guided",
+    "non_it_content": "",
+    "printer_issue": true,
+    "pure_non_it": false,
+    "rationale": "The user has performed basic troubleshooting (power cycle, paper check, queue clearing). The issue is a formatting/distortion problem. According to runbooks/printer-wrong-output.md, the next logical step is to perform Resolution Step 3 (Adjust Print Width and Format Settings) before considering escalation to L2.",
+    "steps_already_tried": [
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "Power cycled the printer twice with 2-minute intervals between cycles"
+      },
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "Verified paper quality and alignment\u2014no paper jams detected"
+      },
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "Checked printer queue on POS terminal and cleared all pending jobs"
+      },
+      {
+        "history_index": null,
+        "source_kind": "ticket.description",
+        "text": "Accessed printer settings menu and confirmed no recent configuration changes were made"
+      }
+    ],
+    "symptoms": [
+      "Receipts printing with text appearing compressed horizontally",
+      "Item names, prices, and order details difficult to read",
+      "Incorrectly formatted output"
+    ]
+  },
+  "raw_resolution": {
+    "escalation": {
+      "asset_id": "PRN-0099-P1",
+      "error_codes": "unknown",
+      "escalation_criteria": [
+        {
+          "citations": [
+            "C10"
+          ],
+          "text": "Test print remains completely blank after all Resolution steps"
+        },
+        {
+          "citations": [
+            "C10"
+          ],
+          "text": "Garbled characters persist after correcting character encoding to JIS"
+        }
+      ],
+      "executive_summary": "Receipt printer PRN-0099-P1 at ServeWell - Dwarka is producing compressed and distorted output. The issue is persistent across all transactions and began at 10:45 AM. Basic troubleshooting including power cycling and queue clearing has not resolved the formatting issue.",
+      "priority": "P3",
+      "recommended_next_steps": [
+        {
+          "citations": [
+            "C3",
+            "C5"
+          ],
+          "text": "If format remains incorrect after adjusting width and margins, escalate to L2 with a photo of the garbled receipt and confirmation of all completed steps."
+        }
+      ],
+      "sla_due_times": {
+        "escalation_to_l2_due": "2026-02-25T18:09:00+05:30",
+        "first_response_due": "2026-02-25T16:09:00+05:30",
+        "resolution_target_due": "2026-02-25T23:09:00+05:30",
+        "status": "available"
+      },
+      "steps_already_tried": [
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "Power cycled the printer twice with 2-minute intervals between cycles"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "Verified paper quality and alignment\u2014no paper jams detected"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "Checked printer queue on POS terminal and cleared all pending jobs"
+        },
+        {
+          "history_index": null,
+          "source_kind": "ticket.description",
+          "text": "Accessed printer settings menu and confirmed no recent configuration changes were made"
+        }
+      ],
+      "store_impact": "Receipts are unreadable, impacting customer experience. Operational continuity is maintained via verbal order confirmation."
+    },
+    "requester_summary": "The receipt printer (PRN-0099-P1) at the Dwarka location is producing compressed and distorted receipt output. The issue began today at 10:45 AM and persists across all transactions, despite power cycling, checking for paper jams, clearing the print queue, and verifying basic settings.",
+    "steps": [
+      {
+        "citations": [
+          "C3"
+        ],
+        "text": "Open the StarMC Print v2 settings menu, navigate to Printer Configuration, and verify that the Receipt Width is set to 80mm. Do not assume the current width; verify this against the printer label or specification sheet."
+      },
+      {
+        "citations": [
+          "C3"
+        ],
+        "text": "Navigate to the Receipt Format tab and confirm the Left Margin is set to 0mm and the Top Margin is set to 5mm."
+      },
+      {
+        "citations": [
+          "C3"
+        ],
+        "text": "If the margins or width are non-standard, reset them to the defaults, click Restore Factory Settings, then click Save and Apply."
+      },
+      {
+        "citations": [
+          "C3"
+        ],
+        "text": "Close the StarMC Print v2 application, reopen it, and run a test receipt print."
+      }
+    ],
+    "work_note": "L1: User reports compressed/distorted receipt output. Performed power cycle, paper check, queue clear, and initial settings review. Instructed user to verify 80mm width and standard margin settings (0mm/5mm) per C3. Safety reminder: Ensure printer is powered down and unplugged before any physical inspection; avoid water or metal near the device."
+  },
+  "retrieval": {
+    "context_chunk_ids": [
+      "runbooks/printer-wrong-output.md#0f8de8095870-1",
+      "system-specs/star-printer.md#0f7b70778fe1-1",
+      "runbooks/printer-wrong-output.md#0333a61a290f-1",
+      "runbooks/printer-wrong-output.md#a427a1bafbc8-1",
+      "runbooks/pos-printer-integration.md#e0e7d42162d9-1",
+      "runbooks/printer-paper-jam.md#fae5ef6f3337-1",
+      "runbooks/pos-printer-integration.md#fffd7fca6986-1",
+      "runbooks/pos-printer-integration.md#f326fafad3bc-1",
+      "runbooks/printer-wrong-output.md#b2d168e49d13-1",
+      "runbooks/printer-wrong-output.md#566db009fc3d-1",
+      "runbooks/printer-wrong-output.md#2d86370f0e46-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1",
+      "sop/escalation-procedure.md#858620853e0d-1"
+    ],
+    "dropped_ids": [],
+    "estimated_tokens": 2592,
+    "forced_ids": [
+      "runbooks/pos-printer-integration.md#e0e7d42162d9-1",
+      "runbooks/pos-printer-integration.md#f326fafad3bc-1",
+      "runbooks/pos-printer-integration.md#fffd7fca6986-1",
+      "runbooks/printer-wrong-output.md#2d86370f0e46-1",
+      "runbooks/printer-wrong-output.md#566db009fc3d-1",
+      "runbooks/printer-wrong-output.md#a427a1bafbc8-1",
+      "runbooks/printer-wrong-output.md#b2d168e49d13-1",
+      "sop/escalation-procedure.md#858620853e0d-1",
+      "sop/escalation-procedure.md#97bceabc37e1-1"
+    ],
+    "raw_doc_ranking": [
+      "runbooks/printer-wrong-output.md",
+      "system-specs/star-printer.md",
+      "runbooks/pos-printer-integration.md",
+      "runbooks/printer-paper-jam.md",
+      "system-specs/epson-printer.md",
+      "faq/printers-faq.md",
+      "runbooks/printer-offline.md",
+      "runbooks/printer-driver-reinstall.md",
+      "sop/shift-start-checklist.md",
+      "sop/shift-end-checklist.md",
+      "faq/pos-faq.md",
+      "runbooks/pos-screen-frozen.md",
+      "runbooks/online-orders-not-on-kds.md",
+      "runbooks/network-router-offline.md",
+      "runbooks/online-orders-menu-mismatch.md",
+      "runbooks/pos-scanner.md",
+      "runbooks/pos-software-update.md",
+      "runbooks/kiosk-software-crash.md",
+      "faq/online-orders-faq.md",
+      "runbooks/soft-serve-cleaning-stuck.md",
+      "runbooks/online-orders-sync-failure.md",
+      "runbooks/soft-serve-overcooling.md",
+      "runbooks/network-devices-not-connecting.md",
+      "sop/escalation-procedure.md",
+      "faq/network-faq.md",
+      "runbooks/pos-startup-failure.md",
+      "faq/kiosks-faq.md",
+      "runbooks/online-orders-aggregator-disconnect.md",
+      "runbooks/kiosk-touchscreen.md",
+      "runbooks/pos-end-of-day.md",
+      "runbooks/soft-serve-not-cooling.md",
+      "runbooks/network-guest-wifi.md",
+      "runbooks/kiosk-frozen.md",
+      "faq/soft-serve-faq.md",
+      "runbooks/network-vpn.md",
+      "system-specs/frostypro-soft-serve.md",
+      "runbooks/soft-serve-error-codes.md",
+      "system-specs/foodtech-pos.md",
+      "runbooks/soft-serve-motor-alarm.md",
+      "runbooks/pos-pin-pad.md",
+      "runbooks/pos-slow-performance.md",
+      "runbooks/pos-payment-error.md",
+      "runbooks/network-slow.md",
+      "runbooks/pos-cash-drawer.md",
+      "runbooks/kiosk-payment-reader.md",
+      "system-specs/orbitpos.md",
+      "system-specs/creamtech-soft-serve.md",
+      "system-specs/netlink-router.md"
+    ],
+    "top_raw_score": 118.366684775124
+  },
+  "enrichment": {
+    "asset": {
+      "asset_id": "PRN-0099-P1",
+      "asset_type": "Receipt Printer",
+      "install_date": "2023-12-26",
+      "last_service_date": "2023-02-28",
+      "make": "StarMC Print v2",
+      "model": "StarMC Print v2",
+      "serial_number": "EP146853",
+      "store_id": "SW-0099",
+      "system_version": "StarMC Print v2 v3.0",
+      "warranty_expiry": "2025-02-16"
+    },
+    "flags": []
+  },
+  "sla": {
+    "available": true,
+    "category": "Printers",
+    "category_label": "SLA category supplied",
+    "escalation_to_l2_due": "2026-02-25T18:09:00+05:30",
+    "first_response_due": "2026-02-25T16:09:00+05:30",
+    "l2_clock_source": "sop/escalation-procedure.md / L2 Response SLAs (separate clock from escalation completion; business-hour arithmetic not computed)",
+    "minutes": {
+      "escalation_to_l2_minutes": 180,
+      "first_response_minutes": 60,
+      "resolution_target_minutes": 480
+    },
+    "priority": "P3",
+    "resolution_target_due": "2026-02-25T23:09:00+05:30",
+    "source": "data/sla_matrix.csv (intake wall-clock minutes from date_opened)"
+  },
+  "draft": {
+    "l1_work_note": "L1: User reports compressed/distorted receipt output. Performed power cycle, paper check, queue clear, and initial settings review. Instructed user to verify 80mm width and standard margin settings (0mm/5mm) per C3. Safety reminder: Ensure printer is powered down and unplugged before any physical inspection; avoid water or metal near the device.\nDocumentation conflict: Receipt printers use **58mm width** [runbooks/printer-paper-jam.md#cde806088585-1]; Use only 80mm thermal receipt paper [faq/printers-faq.md#c947fa277cd2-1]",
+    "requester_reply": "You reported: \"Item names, prices, and order details difficult to read; Incorrectly formatted output\".\nYour affected asset: \"PRN-0099-P1\".\nYou already reported trying: \"Power cycled the printer twice with 2-minute intervals between cycles\"; \"Verified paper quality and alignment\u2014no paper jams detected\"; \"Checked printer queue on POS terminal and cleared all pending jobs\"; \"Accessed printer settings menu and confirmed no recent configuration changes were made\".\nBefore you start\n- Power off the printer and unplug from wall outlet [runbooks/printer-wrong-output.md#ec938936a99d-1]\n1. If the margins or width are non-standard, reset them to the defaults, click Restore Factory Settings, then click Save and Apply. [runbooks/printer-wrong-output.md#0333a61a290f-1]\n2. Close the StarMC Print v2 application, reopen it, and run a test receipt print. [runbooks/printer-wrong-output.md#0333a61a290f-1]\nCheck the roll width against the label on the printer or its spec sheet before loading; our documentation has conflicting values."
+  },
+  "outcome": {
+    "delivery_validated": true,
+    "disposition": "draft_guidance",
+    "extra_actions": [],
+    "failure_reason": "none",
+    "final_route": "l1_guided",
+    "flags": [
+      "kb_conflict_paper_width"
+    ],
+    "model_route": "l1_guided",
+    "override_reasons": [],
+    "precedence_row": "11",
+    "review_status": "needs_review"
+  }
+}
