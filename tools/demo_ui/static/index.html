@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ServeWell Support Console</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><strong>ServeWell</strong><span class="brand-context">IT support console</span></div>
+      <fieldset class="mode-switch" aria-label="Execution mode">
+        <label><input type="radio" name="mode" value="practice" checked><span>Practice</span></label>
+        <label><input type="radio" name="mode" value="saved"><span>Saved v8 result</span></label>
+        <label><input type="radio" name="mode" value="live"><span>Live Vertex</span></label>
+      </fieldset>
+    </div>
+    <div id="mode-band" class="mode-band" data-mode="practice">
+      <div><strong id="mode-label">PRACTICE · offline</strong><span id="mode-description">simulated model; not a real prediction</span><span id="spend" hidden></span></div>
+    </div>
+    <nav class="navigation" aria-label="Console sections">
+      <button type="button" data-view="run" aria-current="page">Run a ticket</button>
+      <button type="button" data-view="scenarios">Demo scenarios</button>
+      <button type="button" data-view="edge">Edge cases <span class="nav-count">36</span></button>
+      <button type="button" data-view="results">Results</button>
+      <button type="button" data-view="guide">Guide</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-run">
+      <h1>Run a ticket</h1>
+      <div class="run-layout">
+        <form id="ticket-form" class="panel" novalidate>
+          <header class="panel-header"><h2>Ticket input</h2></header>
+          <fieldset id="ticket-inputs" class="form-body">
+            <label>Input type
+              <select id="kind"><option value="text">Free text</option><option value="json">Pasted JSON</option><option value="dataset">Dataset ticket ID</option><option value="scenario" hidden>Demo scenario</option></select>
+            </label>
+            <div id="scenario-input" class="source-callout" hidden><strong id="scenario-name"></strong><p id="scenario-description"></p><button type="button" id="clear-scenario" class="secondary">Edit input</button></div>
+            <label id="text-field"><span id="text-label">Ticket description</span><textarea id="ticket-text" rows="6" placeholder="Paste the ticket as reported by the store."></textarea></label>
+            <label id="dataset-field" hidden>Dataset ticket ID<input id="ticket-id" placeholder="INC-00248" autocomplete="off" maxlength="9"></label>
+            <div id="metadata" class="fields">
+              <label>Store <span class="optional">optional</span><input id="store" placeholder="SW-0007" maxlength="120"></label>
+              <label>Asset <span class="optional">optional</span><input id="asset" placeholder="PRN-0007-P1" maxlength="120"></label>
+              <label>Priority<select id="priority"><option value="">Unspecified</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select></label>
+              <label>Category<select id="category"><option value="">Unspecified</option><option>Printers</option><option>POS</option><option>Wi-Fi / Network</option><option>Online Orders</option><option>Soft Serve</option><option>Kiosks</option></select></label>
+            </div>
+            <label>Intake task<select id="task"><option value="fresh">Fresh · as first reported</option><option value="snapshot">Snapshot · includes historical context</option></select></label>
+            <label id="source-field" hidden>Recorded source<select id="saved-source"></select></label>
+          </fieldset>
+          <div class="form-actions"><button type="submit" id="check-button" class="secondary">Check ticket</button><button id="run-button" type="button" class="primary" disabled>Run ticket</button></div>
+          <p id="form-error" class="error" role="alert" hidden></p>
+        </form>
+        <div class="run-output">
+          <section class="panel" id="preview" aria-live="polite">
+            <header class="panel-header"><h2>Check preview</h2></header>
+            <div id="preview-content" class="panel-body"><p class="muted">Check a ticket to preview what the runtime will receive.</p></div>
+          </section>
+          <section id="run-result" class="panel result-panel" aria-live="polite" hidden></section>
+          <section id="approval" class="panel" aria-live="polite" hidden></section>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-scenarios" hidden>
+      <h1>Demo scenarios</h1>
+      <p class="lede">Load a ticket, check its input, then run or replay it in the indicated mode.</p>
+      <div id="scenarios" class="cards"></div>
+    </section>
+
+    <section id="view-edge" hidden>
+      <h1>Edge cases</h1>
+      <p id="edge-summary" class="lede" aria-live="polite"></p>
+      <div id="edge-content" class="table-wrap"></div>
+    </section>
+
+    <section id="view-results" hidden>
+      <h1>Evaluation results</h1>
+      <div id="results" aria-live="polite"></div>
+    </section>
+
+    <section id="view-guide" class="reading" hidden>
+      <h1>Presenter guide</h1>
+      <section class="panel panel-body guide-block">
+        <h2>What happens to a ticket</h2>
+        <ol class="pipeline">
+          <li><strong>Intake</strong><span>Read the report.</span></li><li><strong>Enrich</strong><span>Look up the store, asset and history.</span></li>
+          <li><strong>Retrieve</strong><span>Find relevant knowledge.</span></li><li><strong>Triage call</strong><span>Assess the issue.</span></li>
+          <li><strong>Precedence</strong><span>Apply routing rules.</span></li><li><strong>Resolution call</strong><span>Draft when eligible.</span></li>
+          <li><strong>Guards</strong><span>Check facts, sources and safety.</span></li><li><strong>Human approval</strong><span>Apply a simulated update.</span></li>
+        </ol>
+        <p>An undocumented system can use a fixed handoff template without a resolution model call.</p>
+      </section>
+      <section class="panel panel-body guide-block">
+        <h2>Choose a mode</h2>
+        <dl class="glossary">
+          <dt>Practice</dt><dd>Run the full pipeline with a simulated model. Zero cost.</dd>
+          <dt>Saved v8 result</dt><dd>Open a recorded model result with its original run ID. Zero cost. Approval updates a new local simulation.</dd>
+          <dt>Live Vertex</dt><dd>Run the current ticket through Gemini 3.1 Flash-Lite on paid Vertex. Review remaining spend and confirm before every run.</dd>
+        </dl>
+      </section>
+      <section class="panel panel-body guide-block">
+        <h2>Present a panel ticket</h2>
+        <ol class="walkthrough">
+          <li>Rehearse first in Practice with <strong>Printer offline</strong>, then open <strong>Blank receipts</strong> in Saved mode to compare with a recorded result.</li>
+          <li>Choose <strong>Live Vertex</strong>, paste the panel's ticket as free text or JSON and include only metadata they supplied. Check the Fresh preview.</li>
+          <li>Click <strong>Run ticket</strong>, read the paid confirmation and confirm once. Let the result finish and describe its route, draft and relevant evidence.</li>
+          <li>For a useful draft or handoff, click the matching simulated action and show the ticket version change.</li>
+          <li>For a deferral, explain which fact, source or provider response was missing and what human support should verify next. Use Demo scenarios to show a recorded result if helpful.</li>
+        </ol>
+      </section>
+      <section class="panel panel-body guide-block">
+        <h2>Read the decision</h2>
+        <dl class="glossary"><dt>Draft guidance</dt><dd>Grounded steps for the requester, available for human review.</dd><dt>Specialist handoff</dt><dd>A package of facts and evidence for L2 support.</dd><dt>Clarification</dt><dd>A question for the requester about a missing or inconsistent detail.</dd><dt>Deferral</dt><dd>Human support picks up the case when the system cannot safely deliver a useful draft.</dd><dt>Triage only</dt><dd>The issue is routed, with no repair draft for an incident outside the pilot.</dd><dt>Non-IT redirect</dt><dd>A pointer to the appropriate team for a non-IT request or the non-IT part of a mixed request.</dd></dl>
+      </section>
+      <section class="panel panel-body guide-block">
+        <h2>PowerShell fallback</h2>
+        <p>Run from the project root. Set the backend explicitly and filter actions to the new run ID.</p>
+        <pre><code>$env:SERVEWELL_LLM_BACKEND = 'fake:ok'
+uv run --no-sync servewell spend
+$run = 'walk-' + [guid]::NewGuid().ToString('N').Substring(0, 10)
+$result = uv run --no-sync servewell run --text 'Receipt printer offline. USB cable is connected.' --store SW-0007 --asset PRN-0007-P1 --priority P2 --category Printers --run-id $run | ConvertFrom-Json
+$pending = uv run --no-sync servewell pending | ConvertFrom-Json
+$pending.actions | Where-Object { $_.run_id -eq $run }
+uv run --no-sync servewell show-ticket $result.ticket_id
+# Replace the placeholder with the exact action ID you chose above.
+uv run --no-sync servewell approve '&lt;action-id&gt;'
+uv run --no-sync servewell show-ticket $result.ticket_id</code></pre>
+        <p>For an authorized paid CLI run, confirm readiness and remaining spend, then set <code>$env:SERVEWELL_LLM_BACKEND = 'real'</code> and use a new run ID.</p>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="live-confirm" aria-labelledby="live-title">
+    <h2 id="live-title">Confirm paid Live run</h2>
+    <p id="confirm-ticket"></p>
+    <p>Vertex may make up to three model requests for this ticket. It uses the shared spend cap.</p>
+    <p id="confirm-spend" class="muted"></p>
+    <div class="dialog-actions"><button id="live-cancel" class="secondary" type="button" autofocus>Cancel</button><button id="live-submit" class="danger" type="button">Confirm Live run</button></div>
+  </dialog>
+  <dialog id="edge-dialog" aria-labelledby="edge-title">
+    <div class="dialog-header"><h2 id="edge-title"></h2><button id="edge-close" class="secondary" type="button">Close</button></div>
+    <div id="edge-detail"></div>
+  </dialog>
+</body>
+</html>
