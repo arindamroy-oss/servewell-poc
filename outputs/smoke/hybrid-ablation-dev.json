@@ -1,0 +1,3176 @@
+{
+  "label": "dev decision",
+  "split": "dev",
+  "decision": "not",
+  "decision_locked_at": "2026-11-20T04:45:51.888128+00:00",
+  "gate": {
+    "rule": "adopt-worthy only if hybrid overall raw recall@5 >= BM25 + 0.05 absolute AND MRR >= BM25",
+    "required_recall@5_gain": 0.05,
+    "bm25_recall@5": 0.5622294372294372,
+    "hybrid_recall@5": 0.598989898989899,
+    "absolute_recall@5_gain": 0.03676046176046177,
+    "bm25_MRR": 0.8642676767676768,
+    "hybrid_MRR": 0.946969696969697,
+    "recall_passed": false,
+    "mrr_passed": true,
+    "result": "not"
+  },
+  "bm25_reproduction": "exact",
+  "bm25_reproduction_source": "outputs/eval/offline-phase1/retrieval-dev-snapshot.json",
+  "runtime_retrieval": "BM25 unchanged",
+  "task": "snapshot",
+  "query_projection": "build_query(project_ticket(ticket, snapshot)); subject weight 2; no enrichment",
+  "kb_sha256": "1623d3b73675a7776846dc230b499f935923d6c5e335a3518d874b953a748155",
+  "embedding": {
+    "model": "nomic-embed-text",
+    "model_name": "nomic-embed-text:latest",
+    "endpoint": "http://127.0.0.1:11434/api/embed",
+    "document_prefix": "search_document: ",
+    "query_prefix": "search_query: ",
+    "truncate": false,
+    "similarity": "cosine",
+    "dim": 768,
+    "context_length": 2048,
+    "chunks": 891,
+    "index_embed_s": 21.982156999991275,
+    "longest_chunk": {
+      "chunk_id": "runbooks/soft-serve-error-codes.md#8743c0e5c7f2-1",
+      "characters": 6061,
+      "prompt_eval_count": 1456,
+      "probe_dim": 768
+    },
+    "cache": "outputs/emb_cache/1623d3b73675a7776846dc230b499f935923d6c5e335a3518d874b953a748155-nomic.json"
+  },
+  "hybrid": {
+    "method": "reciprocal rank fusion",
+    "k": 60,
+    "rank_base": 1,
+    "scope": "full chunk rankings, then Retriever.doc_ranking"
+  },
+  "label_caps": {
+    "tickets": 66,
+    "gold_nonempty": 66,
+    "multi_doc_labels": 66,
+    "labels_longer_than_5": 12,
+    "mean_relevant_docs": 4.515151515151516,
+    "max_relevant_docs": 7,
+    "sop_labels": 32,
+    "perfect_recall_ceiling": {
+      "recall@3": 0.7138528138528139,
+      "recall@5": 0.9624819624819625,
+      "recall@8": 1.0
+    }
+  },
+  "arms": {
+    "bm25": {
+      "overall": {
+        "attempted": 66,
+        "gold_nonempty": 66,
+        "raw_macro": {
+          "recall@3": 0.43412698412698414,
+          "recall@5": 0.5622294372294372,
+          "recall@8": 0.697041847041847,
+          "precision@5": 0.4878787878787879,
+          "MRR": 0.8642676767676768,
+          "hit@3": 0.9242424242424242
+        },
+        "hit@3": {
+          "count": 61,
+          "denominator": 66
+        },
+        "raw_runbook_hit@3": {
+          "count": 60,
+          "denominator": 66,
+          "mean": 0.9090909090909091
+        }
+      },
+      "pilot": {
+        "attempted": 8,
+        "gold_nonempty": 8,
+        "raw_macro": {
+          "recall@3": 0.47291666666666665,
+          "recall@5": 0.6354166666666666,
+          "recall@8": 0.8458333333333333,
+          "precision@5": 0.575,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "hit@3": {
+          "count": 8,
+          "denominator": 8
+        },
+        "raw_runbook_hit@3": {
+          "count": 8,
+          "denominator": 8,
+          "mean": 1
+        }
+      },
+      "latency_s": {
+        "overall": {
+          "n": 66,
+          "mean_s": 0.024752640912386898,
+          "p50_s": 0.01807709998684004,
+          "p95_s": 0.051633099996251985,
+          "method": "nearest-rank percentile, index ceil(p*n)-1"
+        },
+        "pilot": {
+          "n": 8,
+          "mean_s": 0.024376350000238745,
+          "p50_s": 0.009621300006983802,
+          "p95_s": 0.05043580001802184,
+          "method": "nearest-rank percentile, index ceil(p*n)-1"
+        },
+        "includes": "BM25 search only"
+      },
+      "hit_conditional_recall@5": {
+        "hit@3_count": 61,
+        "miss@3_count": 5,
+        "denominator": 66,
+        "mean_recall@5_when_hit@3": 0.5957455113192818,
+        "mean_recall@5_when_miss@3": 0.15333333333333335
+      }
+    },
+    "dense": {
+      "overall": {
+        "attempted": 66,
+        "gold_nonempty": 66,
+        "raw_macro": {
+          "recall@3": 0.46114718614718614,
+          "recall@5": 0.6002525252525253,
+          "recall@8": 0.674963924963925,
+          "precision@5": 0.5151515151515151,
+          "MRR": 0.9141414141414141,
+          "hit@3": 1
+        },
+        "hit@3": {
+          "count": 66,
+          "denominator": 66
+        },
+        "raw_runbook_hit@3": {
+          "count": 62,
+          "denominator": 66,
+          "mean": 0.9393939393939394
+        }
+      },
+      "pilot": {
+        "attempted": 8,
+        "gold_nonempty": 8,
+        "raw_macro": {
+          "recall@3": 0.63125,
+          "recall@5": 0.80625,
+          "recall@8": 0.9041666666666667,
+          "precision@5": 0.725,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "hit@3": {
+          "count": 8,
+          "denominator": 8
+        },
+        "raw_runbook_hit@3": {
+          "count": 8,
+          "denominator": 8,
+          "mean": 1
+        }
+      },
+      "latency_s": {
+        "overall": {
+          "n": 66,
+          "mean_s": 0.04513283181806786,
+          "p50_s": 0.04178620004677214,
+          "p95_s": 0.06468350000795908,
+          "method": "nearest-rank percentile, index ceil(p*n)-1"
+        },
+        "pilot": {
+          "n": 8,
+          "mean_s": 0.041346662499563536,
+          "p50_s": 0.04142449999926612,
+          "p95_s": 0.050855500012403354,
+          "method": "nearest-rank percentile, index ceil(p*n)-1"
+        },
+        "includes": "one query embed call plus cosine search"
+      },
+      "hit_conditional_recall@5": {
+        "hit@3_count": 66,
+        "miss@3_count": 0,
+        "denominator": 66,
+        "mean_recall@5_when_hit@3": 0.6002525252525253,
+        "mean_recall@5_when_miss@3": null
+      }
+    },
+    "hybrid": {
+      "overall": {
+        "attempted": 66,
+        "gold_nonempty": 66,
+        "raw_macro": {
+          "recall@3": 0.47554112554112554,
+          "recall@5": 0.598989898989899,
+          "recall@8": 0.6984487734487734,
+          "precision@5": 0.5151515151515151,
+          "MRR": 0.946969696969697,
+          "hit@3": 1
+        },
+        "hit@3": {
+          "count": 66,
+          "denominator": 66
+        },
+        "raw_runbook_hit@3": {
+          "count": 65,
+          "denominator": 66,
+          "mean": 0.9848484848484849
+        }
+      },
+      "pilot": {
+        "attempted": 8,
+        "gold_nonempty": 8,
+        "raw_macro": {
+          "recall@3": 0.60625,
+          "recall@5": 0.76875,
+          "recall@8": 0.9041666666666667,
+          "precision@5": 0.7000000000000001,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "hit@3": {
+          "count": 8,
+          "denominator": 8
+        },
+        "raw_runbook_hit@3": {
+          "count": 8,
+          "denominator": 8,
+          "mean": 1
+        }
+      },
+      "latency_s": {
+        "overall": {
+          "n": 66,
+          "mean_s": 0.04638220909206817,
+          "p50_s": 0.043198600033065304,
+          "p95_s": 0.06600790002266876,
+          "method": "nearest-rank percentile, index ceil(p*n)-1"
+        },
+        "pilot": {
+          "n": 8,
+          "mean_s": 0.04270130000077188,
+          "p50_s": 0.04271420001168735,
+          "p95_s": 0.052391600009286776,
+          "method": "nearest-rank percentile, index ceil(p*n)-1"
+        },
+        "includes": "the same query embed call plus cosine search plus RRF"
+      },
+      "hit_conditional_recall@5": {
+        "hit@3_count": 66,
+        "miss@3_count": 0,
+        "denominator": 66,
+        "mean_recall@5_when_hit@3": 0.598989898989899,
+        "mean_recall@5_when_miss@3": null
+      }
+    }
+  },
+  "rows": [
+    {
+      "ticket_id": "INC-00001",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 3,
+      "sop_in_gold": true,
+      "query_embed_s": 0.035938499990152195,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@8": 0.2,
+          "precision@5": 0.0,
+          "MRR": 0.125,
+          "hit@3": 0
+        },
+        "runbook_hit@3": 0,
+        "search_s": 0.019996899995021522
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.2,
+          "recall@5": 0.2,
+          "recall@8": 0.2,
+          "precision@5": 0.2,
+          "MRR": 0.3333333333333333,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.025955399993108585
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.2,
+          "recall@5": 0.2,
+          "recall@8": 0.2,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0008583999879192561
+      }
+    },
+    {
+      "ticket_id": "INC-00004",
+      "pilot": false,
+      "gold_count": 4,
+      "runbook_gold": 2,
+      "sop_in_gold": false,
+      "query_embed_s": 0.03546929999720305,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.25,
+          "recall@5": 0.25,
+          "recall@8": 0.5,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.009457400010433048
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@8": 1.0,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.021239800000330433
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.75,
+          "recall@8": 0.75,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0010808999941218644
+      }
+    },
+    {
+      "ticket_id": "INC-00012",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 3,
+      "sop_in_gold": true,
+      "query_embed_s": 0.012989999988349155,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.6,
+          "recall@8": 0.8,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.036904600012348965
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "recall@8": 0.8,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.023480800009565428
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "recall@8": 0.8,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0013949000276625156
+      }
+    },
+    {
+      "ticket_id": "INC-00017",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 1,
+      "sop_in_gold": false,
+      "query_embed_s": 0.011227400013012812,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.008764800004428253
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.021980800025630742
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0009460000146646053
+      }
+    },
+    {
+      "ticket_id": "INC-00019",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 1,
+      "sop_in_gold": true,
+      "query_embed_s": 0.031066800002008677,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.03412170000956394
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02122990001225844
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0019312999793328345
+      }
+    },
+    {
+      "ticket_id": "INC-00020",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 3,
+      "sop_in_gold": false,
+      "query_embed_s": 0.024427600001217797,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.047628400003304705
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.021396700001787394
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0009465000184718519
+      }
+    },
+    {
+      "ticket_id": "INC-00021",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 1,
+      "sop_in_gold": false,
+      "query_embed_s": 0.010900500026764348,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.012656400009291247
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02281220001168549
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0008756000024732202
+      }
+    },
+    {
+      "ticket_id": "INC-00026",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 1,
+      "sop_in_gold": true,
+      "query_embed_s": 0.011390100000426173,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "recall@8": 0.8,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.015029100002720952
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.6,
+          "recall@8": 0.8,
+          "precision@5": 0.6,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02284920000238344
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.6,
+          "recall@8": 0.8,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0009592999995220453
+      }
+    },
+    {
+      "ticket_id": "INC-00028",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 3,
+      "sop_in_gold": true,
+      "query_embed_s": 0.02809729997534305,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.4,
+          "recall@8": 0.4,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.01314470000215806
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.4,
+          "recall@8": 0.4,
+          "precision@5": 0.4,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.023466900020139292
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.4,
+          "recall@8": 0.6,
+          "precision@5": 0.4,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0010038000182248652
+      }
+    },
+    {
+      "ticket_id": "INC-00031",
+      "pilot": true,
+      "gold_count": 4,
+      "runbook_gold": 2,
+      "sop_in_gold": false,
+      "query_embed_s": 0.011629599990556017,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.75,
+          "recall@8": 0.75,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.004759799980092794
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.75,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.0297949000087101
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.75,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.001445000001695007
+      }
+    },
+    {
+      "ticket_id": "INC-00038",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 1,
+      "sop_in_gold": false,
+      "query_embed_s": 0.011279099999228492,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.012447300017811358
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.025045499991392717
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0009688000136520714
+      }
+    },
+    {
+      "ticket_id": "INC-00041",
+      "pilot": true,
+      "gold_count": 5,
+      "runbook_gold": 2,
+      "sop_in_gold": true,
+      "query_embed_s": 0.013688100007129833,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.036411200009752065
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02526439999928698
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0009022000012919307
+      }
+    },
+    {
+      "ticket_id": "INC-00051",
+      "pilot": false,
+      "gold_count": 6,
+      "runbook_gold": 3,
+      "sop_in_gold": true,
+      "query_embed_s": 0.01471389998914674,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 1.0,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.0359689999895636
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.028652500011958182
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.000904499989701435
+      }
+    },
+    {
+      "ticket_id": "INC-00060",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 1,
+      "sop_in_gold": false,
+      "query_embed_s": 0.011590199981583282,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@8": 0.3333333333333333,
+          "precision@5": 0.2,
+          "MRR": 0.3333333333333333,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.013346099993214011
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@8": 0.3333333333333333,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.025267699995310977
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@8": 0.3333333333333333,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0009240999934263527
+      }
+    },
+    {
+      "ticket_id": "INC-00063",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 3,
+      "sop_in_gold": false,
+      "query_embed_s": 0.030469699995592237,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.2,
+          "recall@5": 0.2,
+          "recall@8": 0.4,
+          "precision@5": 0.2,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.007153100013965741
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.2,
+          "recall@5": 0.2,
+          "recall@8": 0.2,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.023626699985470623
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.2,
+          "recall@5": 0.2,
+          "recall@8": 0.2,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0008947000023908913
+      }
+    },
+    {
+      "ticket_id": "INC-00071",
+      "pilot": true,
+      "gold_count": 5,
+      "runbook_gold": 3,
+      "sop_in_gold": false,
+      "query_embed_s": 0.015665599989006296,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.6,
+          "recall@8": 0.8,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.03801499999826774
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.027862599992658943
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.001406800001859665
+      }
+    },
+    {
+      "ticket_id": "INC-00075",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 3,
+      "sop_in_gold": false,
+      "query_embed_s": 0.014260699972510338,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "recall@8": 0.6,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.03311240000766702
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "recall@8": 0.6,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02360330001101829
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "recall@8": 0.6,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0009384999866597354
+      }
+    },
+    {
+      "ticket_id": "INC-00078",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 1,
+      "sop_in_gold": true,
+      "query_embed_s": 0.011710299993865192,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "recall@8": 0.8,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.01408430002629757
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.021486999990884215
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.6,
+          "recall@8": 0.8,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0009481000015512109
+      }
+    },
+    {
+      "ticket_id": "INC-00092",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 1,
+      "sop_in_gold": true,
+      "query_embed_s": 0.011515199992572889,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.014057799999136478
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.023254200001247227
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0009003000159282237
+      }
+    },
+    {
+      "ticket_id": "INC-00093",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 1,
+      "sop_in_gold": true,
+      "query_embed_s": 0.03956219999236055,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.032971000007819384
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.024818799982313067
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0012166000087745488
+      }
+    },
+    {
+      "ticket_id": "INC-00094",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 2,
+      "sop_in_gold": false,
+      "query_embed_s": 0.011325800005579367,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@8": 1.0,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.01604560000123456
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02975789998890832
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 1.0,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0014441999956034124
+      }
+    },
+    {
+      "ticket_id": "INC-00097",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 1,
+      "sop_in_gold": false,
+      "query_embed_s": 0.045853199990233406,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.0071567000122740865
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.022142200003145263
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0009583999926690012
+      }
+    },
+    {
+      "ticket_id": "INC-00101",
+      "pilot": false,
+      "gold_count": 4,
+      "runbook_gold": 2,
+      "sop_in_gold": false,
+      "query_embed_s": 0.012076999992132187,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.75,
+          "recall@8": 0.75,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.015036099997814745
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.75,
+          "recall@8": 0.75,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.024276400014059618
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.75,
+          "recall@8": 0.75,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0009472000238019973
+      }
+    },
+    {
+      "ticket_id": "INC-00110",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 1,
+      "sop_in_gold": false,
+      "query_embed_s": 0.011061400000471622,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.010265899996738881
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 1.0,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 0,
+        "search_s": 0.02243610000004992
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 0,
+        "rrf_s": 0.0009438999986741692
+      }
+    },
+    {
+      "ticket_id": "INC-00115",
+      "pilot": false,
+      "gold_count": 4,
+      "runbook_gold": 1,
+      "sop_in_gold": true,
+      "query_embed_s": 0.015641999983927235,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.25,
+          "recall@5": 0.25,
+          "recall@8": 0.25,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.04979100002674386
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.25,
+          "recall@5": 0.5,
+          "recall@8": 0.75,
+          "precision@5": 0.4,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.027004700008546934
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.25,
+          "recall@5": 0.5,
+          "recall@8": 0.75,
+          "precision@5": 0.4,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0014204999897629023
+      }
+    },
+    {
+      "ticket_id": "INC-00116",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 1,
+      "sop_in_gold": false,
+      "query_embed_s": 0.010979300015605986,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 1.0,
+          "precision@5": 0.4,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.008301800000481308
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.027074399986304343
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.001562499994179234
+      }
+    },
+    {
+      "ticket_id": "INC-00117",
+      "pilot": false,
+      "gold_count": 6,
+      "runbook_gold": 4,
+      "sop_in_gold": false,
+      "query_embed_s": 0.010948600014671683,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.5,
+          "recall@8": 0.5,
+          "precision@5": 0.6,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.00909999999566935
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02420049998909235
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.16666666666666666,
+          "recall@5": 0.3333333333333333,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.001221399987116456
+      }
+    },
+    {
+      "ticket_id": "INC-00118",
+      "pilot": false,
+      "gold_count": 7,
+      "runbook_gold": 3,
+      "sop_in_gold": true,
+      "query_embed_s": 0.014796200004639104,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.42857142857142855,
+          "recall@5": 0.7142857142857143,
+          "recall@8": 0.8571428571428571,
+          "precision@5": 1.0,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.04410700002335943
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.42857142857142855,
+          "recall@5": 0.7142857142857143,
+          "recall@8": 0.8571428571428571,
+          "precision@5": 1.0,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.028245900000911206
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.42857142857142855,
+          "recall@5": 0.7142857142857143,
+          "recall@8": 0.8571428571428571,
+          "precision@5": 1.0,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0012583000061567873
+      }
+    },
+    {
+      "ticket_id": "INC-00119",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 3,
+      "sop_in_gold": true,
+      "query_embed_s": 0.011498999985633418,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.0,
+          "recall@5": 0.2,
+          "recall@8": 0.2,
+          "precision@5": 0.2,
+          "MRR": 0.25,
+          "hit@3": 0
+        },
+        "runbook_hit@3": 0,
+        "search_s": 0.009584400017047301
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.2,
+          "recall@5": 0.2,
+          "recall@8": 0.2,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.025538799993228167
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.2,
+          "recall@5": 0.2,
+          "recall@8": 0.2,
+          "precision@5": 0.2,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.00127420001081191
+      }
+    },
+    {
+      "ticket_id": "INC-00122",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 3,
+      "sop_in_gold": false,
+      "query_embed_s": 0.013533699995605275,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.04108460000134073
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.027072299999417737
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0009649000130593777
+      }
+    },
+    {
+      "ticket_id": "INC-00123",
+      "pilot": false,
+      "gold_count": 4,
+      "runbook_gold": 2,
+      "sop_in_gold": false,
+      "query_embed_s": 0.011562800005776808,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.75,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.05874400000902824
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.75,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02680680001503788
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.75,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0015013000229373574
+      }
+    },
+    {
+      "ticket_id": "INC-00126",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 2,
+      "sop_in_gold": true,
+      "query_embed_s": 0.014016999979503453,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.6,
+          "recall@8": 0.6,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.051633099996251985
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.2,
+          "recall@5": 0.4,
+          "recall@8": 0.4,
+          "precision@5": 0.4,
+          "MRR": 0.3333333333333333,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.026165100018261
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.2,
+          "recall@5": 0.4,
+          "recall@8": 0.6,
+          "precision@5": 0.4,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0010088999988511205
+      }
+    },
+    {
+      "ticket_id": "INC-00131",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 1,
+      "sop_in_gold": true,
+      "query_embed_s": 0.012874500011093915,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.01517909998074174
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.028025399980833754
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.001015400019241497
+      }
+    },
+    {
+      "ticket_id": "INC-00143",
+      "pilot": false,
+      "gold_count": 7,
+      "runbook_gold": 3,
+      "sop_in_gold": true,
+      "query_embed_s": 0.012664100009715185,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.42857142857142855,
+          "recall@5": 0.42857142857142855,
+          "recall@8": 0.7142857142857143,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.01760610000928864
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.42857142857142855,
+          "recall@5": 0.5714285714285714,
+          "recall@8": 0.8571428571428571,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02832380001200363
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.2857142857142857,
+          "recall@5": 0.5714285714285714,
+          "recall@8": 0.8571428571428571,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0009003999875858426
+      }
+    },
+    {
+      "ticket_id": "INC-00145",
+      "pilot": true,
+      "gold_count": 5,
+      "runbook_gold": 3,
+      "sop_in_gold": false,
+      "query_embed_s": 0.021749200008343905,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.6,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.05043580001802184
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "recall@8": 0.8,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02910630000405945
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0015360999968834221
+      }
+    },
+    {
+      "ticket_id": "INC-00146",
+      "pilot": false,
+      "gold_count": 4,
+      "runbook_gold": 2,
+      "sop_in_gold": false,
+      "query_embed_s": 0.0342872999899555,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.75,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.03070010000374168
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.75,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02332649999880232
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.75,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.001202599989483133
+      }
+    },
+    {
+      "ticket_id": "INC-00148",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 3,
+      "sop_in_gold": true,
+      "query_embed_s": 0.020676099986303598,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.05223840000689961
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "recall@8": 0.6,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.026172100013354793
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "recall@8": 0.6,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0010257999820169061
+      }
+    },
+    {
+      "ticket_id": "INC-00157",
+      "pilot": false,
+      "gold_count": 7,
+      "runbook_gold": 4,
+      "sop_in_gold": true,
+      "query_embed_s": 0.03495800000382587,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.14285714285714285,
+          "recall@5": 0.2857142857142857,
+          "recall@8": 0.42857142857142855,
+          "precision@5": 0.4,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.006494800007203594
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.14285714285714285,
+          "recall@5": 0.2857142857142857,
+          "recall@8": 0.42857142857142855,
+          "precision@5": 0.4,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02972550000413321
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.14285714285714285,
+          "recall@5": 0.2857142857142857,
+          "recall@8": 0.42857142857142855,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0013244000147096813
+      }
+    },
+    {
+      "ticket_id": "INC-00165",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 4,
+      "sop_in_gold": false,
+      "query_embed_s": 0.03287340002134442,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.2,
+          "recall@5": 0.4,
+          "recall@8": 0.6,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 0,
+        "search_s": 0.019679499993799254
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.2,
+          "recall@5": 0.4,
+          "recall@8": 0.4,
+          "precision@5": 0.4,
+          "MRR": 0.3333333333333333,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 0,
+        "search_s": 0.028610600013053045
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.4,
+          "recall@8": 0.6,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0017579999985173345
+      }
+    },
+    {
+      "ticket_id": "INC-00166",
+      "pilot": false,
+      "gold_count": 4,
+      "runbook_gold": 1,
+      "sop_in_gold": true,
+      "query_embed_s": 0.01568879999103956,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.25,
+          "recall@5": 0.5,
+          "recall@8": 0.75,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.020969999983208254
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.75,
+          "recall@8": 0.75,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02480210000067018
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.25,
+          "recall@5": 0.5,
+          "recall@8": 0.75,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0010138000070583075
+      }
+    },
+    {
+      "ticket_id": "INC-00168",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 3,
+      "sop_in_gold": true,
+      "query_embed_s": 0.01944579998962581,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.8,
+          "recall@8": 1.0,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.05199430001084693
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "recall@8": 0.6,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.031093400000827387
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0015369000029750168
+      }
+    },
+    {
+      "ticket_id": "INC-00170",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 2,
+      "sop_in_gold": true,
+      "query_embed_s": 0.015673200017772615,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.2,
+          "recall@5": 0.6,
+          "recall@8": 0.6,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02145349999773316
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.6,
+          "recall@8": 0.8,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.06770679997862317
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.6,
+          "recall@8": 0.6,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.001746199995977804
+      }
+    },
+    {
+      "ticket_id": "INC-00173",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 3,
+      "sop_in_gold": false,
+      "query_embed_s": 0.015544699999736622,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.01755570000386797
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "recall@8": 0.6,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.024174499994842336
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "recall@8": 0.6,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0010030000121332705
+      }
+    },
+    {
+      "ticket_id": "INC-00179",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 3,
+      "sop_in_gold": false,
+      "query_embed_s": 0.04515029999311082,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.037131500022951514
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.029825500008882955
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.6,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0018570999964140356
+      }
+    },
+    {
+      "ticket_id": "INC-00188",
+      "pilot": false,
+      "gold_count": 7,
+      "runbook_gold": 5,
+      "sop_in_gold": false,
+      "query_embed_s": 0.015900999977020547,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.2857142857142857,
+          "recall@5": 0.42857142857142855,
+          "recall@8": 0.5714285714285714,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.011484999995445833
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.2857142857142857,
+          "recall@5": 0.42857142857142855,
+          "recall@8": 0.5714285714285714,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.029137800011085346
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.42857142857142855,
+          "recall@5": 0.42857142857142855,
+          "recall@8": 0.5714285714285714,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.002224800002295524
+      }
+    },
+    {
+      "ticket_id": "INC-00193",
+      "pilot": false,
+      "gold_count": 6,
+      "runbook_gold": 3,
+      "sop_in_gold": true,
+      "query_embed_s": 0.024693300016224384,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@8": 0.5,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.04592350000166334
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@8": 0.5,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.031984300003387034
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@8": 0.5,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.001542700018035248
+      }
+    },
+    {
+      "ticket_id": "INC-00202",
+      "pilot": false,
+      "gold_count": 6,
+      "runbook_gold": 3,
+      "sop_in_gold": false,
+      "query_embed_s": 0.017204799980390817,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@8": 0.16666666666666666,
+          "precision@5": 0.0,
+          "MRR": 0.16666666666666666,
+          "hit@3": 0
+        },
+        "runbook_hit@3": 0,
+        "search_s": 0.007862099999329075
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.16666666666666666,
+          "recall@5": 0.16666666666666666,
+          "recall@8": 0.3333333333333333,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.0284144000033848
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.16666666666666666,
+          "recall@5": 0.16666666666666666,
+          "recall@8": 0.16666666666666666,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0011475000064820051
+      }
+    },
+    {
+      "ticket_id": "INC-00204",
+      "pilot": false,
+      "gold_count": 6,
+      "runbook_gold": 3,
+      "sop_in_gold": false,
+      "query_embed_s": 0.015282100008334965,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.16666666666666666,
+          "recall@5": 0.3333333333333333,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 0.3333333333333333,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.010339100001147017
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.16666666666666666,
+          "recall@5": 0.16666666666666666,
+          "recall@8": 0.3333333333333333,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.027888799988431856
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.16666666666666666,
+          "recall@5": 0.16666666666666666,
+          "recall@8": 0.3333333333333333,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0010910000128205866
+      }
+    },
+    {
+      "ticket_id": "INC-00216",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 1,
+      "sop_in_gold": false,
+      "query_embed_s": 0.0160813000111375,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@8": 0.3333333333333333,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.009004599996842444
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.028221199987456203
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 1.0,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0010999999940395355
+      }
+    },
+    {
+      "ticket_id": "INC-00221",
+      "pilot": true,
+      "gold_count": 4,
+      "runbook_gold": 2,
+      "sop_in_gold": false,
+      "query_embed_s": 0.012837900023441762,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.75,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.008738200005609542
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.75,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.028626799990888685
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.75,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0012494999973569065
+      }
+    },
+    {
+      "ticket_id": "INC-00226",
+      "pilot": true,
+      "gold_count": 4,
+      "runbook_gold": 2,
+      "sop_in_gold": false,
+      "query_embed_s": 0.013000500010093674,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@8": 1.0,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.007080399984261021
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.75,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.022669500001939014
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@8": 1.0,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0011556000099517405
+      }
+    },
+    {
+      "ticket_id": "INC-00229",
+      "pilot": false,
+      "gold_count": 4,
+      "runbook_gold": 2,
+      "sop_in_gold": true,
+      "query_embed_s": 0.013355000002775341,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@8": 0.5,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.01807709998684004
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@8": 0.5,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02484510000795126
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@8": 0.5,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.001366899989079684
+      }
+    },
+    {
+      "ticket_id": "INC-00230",
+      "pilot": true,
+      "gold_count": 4,
+      "runbook_gold": 2,
+      "sop_in_gold": false,
+      "query_embed_s": 0.01305729997693561,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.75,
+          "recall@5": 0.75,
+          "recall@8": 0.75,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.009621300006983802
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.75,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02365250000730157
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.75,
+          "recall@5": 0.75,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0016123999957926571
+      }
+    },
+    {
+      "ticket_id": "INC-00236",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 3,
+      "sop_in_gold": false,
+      "query_embed_s": 0.018087899981765077,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.6,
+          "recall@8": 0.8,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.04823670000769198
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.6,
+          "recall@8": 0.6,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.03279140000813641
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6,
+          "recall@5": 0.8,
+          "recall@8": 0.8,
+          "precision@5": 0.8,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.002392199996393174
+      }
+    },
+    {
+      "ticket_id": "INC-00241",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 1,
+      "sop_in_gold": true,
+      "query_embed_s": 0.02119890000903979,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.04978450000635348
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02755060000345111
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0013045000087004155
+      }
+    },
+    {
+      "ticket_id": "INC-00245",
+      "pilot": false,
+      "gold_count": 6,
+      "runbook_gold": 3,
+      "sop_in_gold": true,
+      "query_embed_s": 0.012375499994959682,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.0,
+          "recall@5": 0.16666666666666666,
+          "recall@8": 0.3333333333333333,
+          "precision@5": 0.2,
+          "MRR": 0.25,
+          "hit@3": 0
+        },
+        "runbook_hit@3": 0,
+        "search_s": 0.008112100011203438
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.16666666666666666,
+          "recall@5": 0.16666666666666666,
+          "recall@8": 0.16666666666666666,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.030816199985565618
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.16666666666666666,
+          "recall@5": 0.16666666666666666,
+          "recall@8": 0.16666666666666666,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0012086000060662627
+      }
+    },
+    {
+      "ticket_id": "INC-00262",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 2,
+      "sop_in_gold": false,
+      "query_embed_s": 0.013898700010031462,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.013780800014501438
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.025330700009362772
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0009366000012960285
+      }
+    },
+    {
+      "ticket_id": "INC-00272",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 2,
+      "sop_in_gold": true,
+      "query_embed_s": 0.01396560002467595,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.6666666666666666,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 0.3333333333333333,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.009902000019792467
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@8": 0.3333333333333333,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.027820600022096187
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0014123999862931669
+      }
+    },
+    {
+      "ticket_id": "INC-00275",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 2,
+      "sop_in_gold": true,
+      "query_embed_s": 0.019714800000656396,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.4,
+          "recall@8": 0.6,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.04532939998898655
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.2,
+          "recall@5": 0.4,
+          "recall@8": 0.4,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 0,
+        "search_s": 0.030201999994460493
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.4,
+          "recall@8": 0.4,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0018310000014025718
+      }
+    },
+    {
+      "ticket_id": "INC-00278",
+      "pilot": true,
+      "gold_count": 6,
+      "runbook_gold": 3,
+      "sop_in_gold": true,
+      "query_embed_s": 0.015154499997152016,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.3333333333333333,
+          "recall@5": 0.3333333333333333,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.039949099998921156
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@8": 0.8333333333333334,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.027013599989004433
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@8": 0.8333333333333334,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0015295000048354268
+      }
+    },
+    {
+      "ticket_id": "INC-00280",
+      "pilot": false,
+      "gold_count": 6,
+      "runbook_gold": 3,
+      "sop_in_gold": true,
+      "query_embed_s": 0.01614819999667816,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.16666666666666666,
+          "recall@5": 0.5,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.03524619998643175
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.16666666666666666,
+          "recall@5": 0.3333333333333333,
+          "recall@8": 0.5,
+          "precision@5": 0.4,
+          "MRR": 0.3333333333333333,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 0,
+        "search_s": 0.03255510001326911
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.16666666666666666,
+          "recall@5": 0.5,
+          "recall@8": 0.6666666666666666,
+          "precision@5": 0.6,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0010147000139113516
+      }
+    },
+    {
+      "ticket_id": "INC-00286",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 3,
+      "sop_in_gold": true,
+      "query_embed_s": 0.012986099987756461,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.0,
+          "recall@5": 0.4,
+          "recall@8": 0.4,
+          "precision@5": 0.4,
+          "MRR": 0.25,
+          "hit@3": 0
+        },
+        "runbook_hit@3": 0,
+        "search_s": 0.020719399995869026
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.2,
+          "recall@5": 0.2,
+          "recall@8": 0.2,
+          "precision@5": 0.2,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.0252434000140056
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.2,
+          "recall@5": 0.2,
+          "recall@8": 0.2,
+          "precision@5": 0.2,
+          "MRR": 0.5,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0010291999788023531
+      }
+    },
+    {
+      "ticket_id": "INC-00291",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 1,
+      "sop_in_gold": false,
+      "query_embed_s": 0.012898599990876392,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.020842500001890585
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02784670001710765
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0015649999841116369
+      }
+    },
+    {
+      "ticket_id": "INC-00292",
+      "pilot": false,
+      "gold_count": 3,
+      "runbook_gold": 1,
+      "sop_in_gold": false,
+      "query_embed_s": 0.018452799995429814,
+      "bm25": {
+        "metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.033268700004555285
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.02491760000702925
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@8": 1.0,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.0013937999901827425
+      }
+    },
+    {
+      "ticket_id": "INC-00295",
+      "pilot": false,
+      "gold_count": 4,
+      "runbook_gold": 2,
+      "sop_in_gold": true,
+      "query_embed_s": 0.014883399999234825,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.25,
+          "recall@5": 0.5,
+          "recall@8": 0.75,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.033022499992512167
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.75,
+          "recall@8": 0.75,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.025088899972615764
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "recall@8": 0.75,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.001028099999530241
+      }
+    },
+    {
+      "ticket_id": "INC-00314",
+      "pilot": false,
+      "gold_count": 5,
+      "runbook_gold": 2,
+      "sop_in_gold": true,
+      "query_embed_s": 0.01658080000197515,
+      "bm25": {
+        "metrics": {
+          "recall@3": 0.2,
+          "recall@5": 0.4,
+          "recall@8": 0.8,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.0450291000015568
+      },
+      "dense": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.6,
+          "recall@8": 0.6,
+          "precision@5": 0.6,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "search_s": 0.03121429999009706
+      },
+      "hybrid": {
+        "metrics": {
+          "recall@3": 0.4,
+          "recall@5": 0.4,
+          "recall@8": 0.4,
+          "precision@5": 0.4,
+          "MRR": 1.0,
+          "hit@3": 1
+        },
+        "runbook_hit@3": 1,
+        "rrf_s": 0.001451199990697205
+      }
+    }
+  ]
+}

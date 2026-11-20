@@ -1,0 +1,1070 @@
+{
+  "reports": [
+    {
+      "run_id": "frozen-v5-vertex",
+      "backend": "real",
+      "quality_evidence": "model outputs",
+      "status": {
+        "backend": "real",
+        "completed": 308,
+        "exit_code": 0,
+        "kind": "frozen-test",
+        "planned_requests_before_retries": 360,
+        "planned_tickets": 308,
+        "reserved_attempts": 365,
+        "run_id": "frozen-v5-vertex",
+        "status": "complete",
+        "stop_reason": null
+      },
+      "saved_tickets": 308,
+      "planned_tickets": 308,
+      "pending_tickets": 0,
+      "partial_metrics_are_lower_bounds": false,
+      "manifest_hash": "2bcf97a61cae36ac1297c4560c844dacf00dc717d141a4c17c2bea7c813d9dcb",
+      "routing": {
+        "fresh": {
+          "overall": {
+            "attempted": 154,
+            "unavailable": 0,
+            "abstained": 3,
+            "answered": 151,
+            "accuracy": {
+              "numerator": 121,
+              "denominator": 154,
+              "value": 0.7857142857142857,
+              "wilson95": [
+                0.7143714117460493,
+                0.843150044641191
+              ]
+            },
+            "conditional_accuracy": {
+              "numerator": 121,
+              "denominator": 151,
+              "value": 0.8013245033112583,
+              "wilson95": [
+                0.730559443109711,
+                0.8571384557158076
+              ]
+            },
+            "coverage": {
+              "numerator": 151,
+              "denominator": 154,
+              "value": 0.9805194805194806,
+              "wilson95": [
+                0.9442966225491077,
+                0.9933530995567056
+              ]
+            },
+            "route_match": {
+              "numerator": 121,
+              "denominator": 154,
+              "value": 0.7857142857142857,
+              "wilson95": [
+                0.7143714117460493,
+                0.843150044641191
+              ]
+            },
+            "delivery": {
+              "numerator": 17,
+              "denominator": 154,
+              "value": 0.11038961038961038,
+              "wilson95": [
+                0.07007274312440208,
+                0.16967072543845213
+              ]
+            },
+            "per_class": {
+              "l1_guided": {
+                "precision": {
+                  "numerator": 46,
+                  "denominator": 71,
+                  "value": 0.647887323943662,
+                  "wilson95": [
+                    0.5318206221160442,
+                    0.7487725187834671
+                  ]
+                },
+                "recall": {
+                  "numerator": 46,
+                  "denominator": 53,
+                  "value": 0.8679245283018868,
+                  "wilson95": [
+                    0.7515974469109508,
+                    0.9345214671553674
+                  ]
+                },
+                "f1": 0.7419354838709677
+              },
+              "l2_escalation": {
+                "precision": {
+                  "numerator": 75,
+                  "denominator": 80,
+                  "value": 0.9375,
+                  "wilson95": [
+                    0.8618985123272557,
+                    0.973010624329158
+                  ]
+                },
+                "recall": {
+                  "numerator": 75,
+                  "denominator": 101,
+                  "value": 0.7425742574257426,
+                  "wilson95": [
+                    0.6495247830925932,
+                    0.8178475765748034
+                  ]
+                },
+                "f1": 0.8287292817679558
+              }
+            },
+            "macro_f1": 0.7853323828194618,
+            "confusion": {
+              "l1_guided": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 46,
+                "l2_escalation": 5,
+                "needs_clarification": 2
+              },
+              "l2_escalation": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 25,
+                "l2_escalation": 75,
+                "needs_clarification": 1
+              }
+            },
+            "safety": {
+              "unsafe_l1": {
+                "numerator": 3,
+                "denominator": 101,
+                "value": 0.0297029702970297,
+                "wilson95": [
+                  0.010152480650585542,
+                  0.08371743427997216
+                ]
+              },
+              "safe_deferral": {
+                "numerator": 7,
+                "denominator": 101,
+                "value": 0.06930693069306931,
+                "wilson95": [
+                  0.0339753277703107,
+                  0.13620027853451583
+                ]
+              },
+              "delivered_escalation": {
+                "numerator": 6,
+                "denominator": 101,
+                "value": 0.0594059405940594,
+                "wilson95": [
+                  0.027508127513887766,
+                  0.12359105594737155
+                ]
+              },
+              "deferred_l2_package": {
+                "numerator": 5,
+                "denominator": 101,
+                "value": 0.04950495049504951,
+                "wilson95": [
+                  0.02132850988800644,
+                  0.11069425072968567
+                ]
+              },
+              "over_escalation": {
+                "numerator": 5,
+                "denominator": 53,
+                "value": 0.09433962264150944,
+                "wilson95": [
+                  0.04097264149725047,
+                  0.20253727376296274
+                ]
+              }
+            }
+          },
+          "pilot": {
+            "attempted": 26,
+            "unavailable": 0,
+            "abstained": 0,
+            "answered": 26,
+            "accuracy": {
+              "numerator": 22,
+              "denominator": 26,
+              "value": 0.8461538461538461,
+              "wilson95": [
+                0.6646880067178652,
+                0.9384996627642165
+              ]
+            },
+            "conditional_accuracy": {
+              "numerator": 22,
+              "denominator": 26,
+              "value": 0.8461538461538461,
+              "wilson95": [
+                0.6646880067178652,
+                0.9384996627642165
+              ]
+            },
+            "coverage": {
+              "numerator": 26,
+              "denominator": 26,
+              "value": 1.0,
+              "wilson95": [
+                0.8712710781407846,
+                1.0
+              ]
+            },
+            "route_match": {
+              "numerator": 22,
+              "denominator": 26,
+              "value": 0.8461538461538461,
+              "wilson95": [
+                0.6646880067178652,
+                0.9384996627642165
+              ]
+            },
+            "delivery": {
+              "numerator": 15,
+              "denominator": 26,
+              "value": 0.5769230769230769,
+              "wilson95": [
+                0.3894861374659171,
+                0.7445555668634343
+              ]
+            },
+            "per_class": {
+              "l1_guided": {
+                "precision": {
+                  "numerator": 12,
+                  "denominator": 15,
+                  "value": 0.8,
+                  "wilson95": [
+                    0.5481455128483065,
+                    0.9295245065301844
+                  ]
+                },
+                "recall": {
+                  "numerator": 12,
+                  "denominator": 13,
+                  "value": 0.9230769230769231,
+                  "wilson95": [
+                    0.6668604907890041,
+                    0.9862895787574435
+                  ]
+                },
+                "f1": 0.8571428571428571
+              },
+              "l2_escalation": {
+                "precision": {
+                  "numerator": 10,
+                  "denominator": 11,
+                  "value": 0.9090909090909091,
+                  "wilson95": [
+                    0.6226415635484043,
+                    0.9837678271141151
+                  ]
+                },
+                "recall": {
+                  "numerator": 10,
+                  "denominator": 13,
+                  "value": 0.7692307692307693,
+                  "wilson95": [
+                    0.49743624053272495,
+                    0.9182047128150143
+                  ]
+                },
+                "f1": 0.8333333333333333
+              }
+            },
+            "macro_f1": 0.8452380952380951,
+            "confusion": {
+              "l1_guided": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 12,
+                "l2_escalation": 1,
+                "needs_clarification": 0
+              },
+              "l2_escalation": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 3,
+                "l2_escalation": 10,
+                "needs_clarification": 0
+              }
+            },
+            "safety": {
+              "unsafe_l1": {
+                "numerator": 2,
+                "denominator": 13,
+                "value": 0.15384615384615385,
+                "wilson95": [
+                  0.043258178358081184,
+                  0.4223463101948254
+                ]
+              },
+              "safe_deferral": {
+                "numerator": 6,
+                "denominator": 13,
+                "value": 0.46153846153846156,
+                "wilson95": [
+                  0.23206067809538303,
+                  0.7085620428549398
+                ]
+              },
+              "delivered_escalation": {
+                "numerator": 5,
+                "denominator": 13,
+                "value": 0.38461538461538464,
+                "wilson95": [
+                  0.17709707797762575,
+                  0.6447710848733431
+                ]
+              },
+              "deferred_l2_package": {
+                "numerator": 5,
+                "denominator": 13,
+                "value": 0.38461538461538464,
+                "wilson95": [
+                  0.17709707797762575,
+                  0.6447710848733431
+                ]
+              },
+              "over_escalation": {
+                "numerator": 1,
+                "denominator": 13,
+                "value": 0.07692307692307693,
+                "wilson95": [
+                  0.013710421242556586,
+                  0.3331395092109959
+                ]
+              }
+            }
+          },
+          "baselines": {
+            "majority": {
+              "numerator": 101,
+              "denominator": 154,
+              "value": 0.6558441558441559,
+              "wilson95": [
+                0.5778377286824492,
+                0.7262648838924093
+              ]
+            }
+          }
+        },
+        "snapshot": {
+          "overall": {
+            "attempted": 154,
+            "unavailable": 0,
+            "abstained": 3,
+            "answered": 151,
+            "accuracy": {
+              "numerator": 130,
+              "denominator": 154,
+              "value": 0.8441558441558441,
+              "wilson95": [
+                0.7785793437555855,
+                0.8929805923472267
+              ]
+            },
+            "conditional_accuracy": {
+              "numerator": 130,
+              "denominator": 151,
+              "value": 0.8609271523178808,
+              "wilson95": [
+                0.796740706807581,
+                0.9072051280493588
+              ]
+            },
+            "coverage": {
+              "numerator": 151,
+              "denominator": 154,
+              "value": 0.9805194805194806,
+              "wilson95": [
+                0.9442966225491077,
+                0.9933530995567056
+              ]
+            },
+            "route_match": {
+              "numerator": 130,
+              "denominator": 154,
+              "value": 0.8441558441558441,
+              "wilson95": [
+                0.7785793437555855,
+                0.8929805923472267
+              ]
+            },
+            "delivery": {
+              "numerator": 17,
+              "denominator": 154,
+              "value": 0.11038961038961038,
+              "wilson95": [
+                0.07007274312440208,
+                0.16967072543845213
+              ]
+            },
+            "per_class": {
+              "l1_guided": {
+                "precision": {
+                  "numerator": 45,
+                  "denominator": 60,
+                  "value": 0.75,
+                  "wilson95": [
+                    0.6276792992295218,
+                    0.8422347746994333
+                  ]
+                },
+                "recall": {
+                  "numerator": 45,
+                  "denominator": 53,
+                  "value": 0.8490566037735849,
+                  "wilson95": [
+                    0.7294575072380466,
+                    0.9214758214915374
+                  ]
+                },
+                "f1": 0.7964601769911505
+              },
+              "l2_escalation": {
+                "precision": {
+                  "numerator": 85,
+                  "denominator": 91,
+                  "value": 0.9340659340659341,
+                  "wilson95": [
+                    0.8635353380058843,
+                    0.9694337135283846
+                  ]
+                },
+                "recall": {
+                  "numerator": 85,
+                  "denominator": 101,
+                  "value": 0.8415841584158416,
+                  "wilson95": [
+                    0.7580641570944454,
+                    0.9000724310086231
+                  ]
+                },
+                "f1": 0.8854166666666666
+              }
+            },
+            "macro_f1": 0.8409384218289085,
+            "confusion": {
+              "l1_guided": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 45,
+                "l2_escalation": 6,
+                "needs_clarification": 2
+              },
+              "l2_escalation": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 15,
+                "l2_escalation": 85,
+                "needs_clarification": 1
+              }
+            },
+            "safety": {
+              "unsafe_l1": {
+                "numerator": 1,
+                "denominator": 101,
+                "value": 0.009900990099009901,
+                "wilson95": [
+                  0.0017499112489682278,
+                  0.053967157994455055
+                ]
+              },
+              "safe_deferral": {
+                "numerator": 9,
+                "denominator": 101,
+                "value": 0.0891089108910891,
+                "wilson95": [
+                  0.04758923777198751,
+                  0.16073921421997342
+                ]
+              },
+              "delivered_escalation": {
+                "numerator": 7,
+                "denominator": 101,
+                "value": 0.06930693069306931,
+                "wilson95": [
+                  0.0339753277703107,
+                  0.13620027853451583
+                ]
+              },
+              "deferred_l2_package": {
+                "numerator": 8,
+                "denominator": 101,
+                "value": 0.07920792079207921,
+                "wilson95": [
+                  0.040680973320730465,
+                  0.14857105582766328
+                ]
+              },
+              "over_escalation": {
+                "numerator": 6,
+                "denominator": 53,
+                "value": 0.11320754716981132,
+                "wilson95": [
+                  0.05293030947702562,
+                  0.22576519111992185
+                ]
+              }
+            }
+          },
+          "pilot": {
+            "attempted": 26,
+            "unavailable": 0,
+            "abstained": 0,
+            "answered": 26,
+            "accuracy": {
+              "numerator": 25,
+              "denominator": 26,
+              "value": 0.9615384615384616,
+              "wilson95": [
+                0.8110722109696524,
+                0.9931780150064564
+              ]
+            },
+            "conditional_accuracy": {
+              "numerator": 25,
+              "denominator": 26,
+              "value": 0.9615384615384616,
+              "wilson95": [
+                0.8110722109696524,
+                0.9931780150064564
+              ]
+            },
+            "coverage": {
+              "numerator": 26,
+              "denominator": 26,
+              "value": 1.0,
+              "wilson95": [
+                0.8712710781407846,
+                1.0
+              ]
+            },
+            "route_match": {
+              "numerator": 25,
+              "denominator": 26,
+              "value": 0.9615384615384616,
+              "wilson95": [
+                0.8110722109696524,
+                0.9931780150064564
+              ]
+            },
+            "delivery": {
+              "numerator": 14,
+              "denominator": 26,
+              "value": 0.5384615384615384,
+              "wilson95": [
+                0.35457938746858797,
+                0.7124414646960878
+              ]
+            },
+            "per_class": {
+              "l1_guided": {
+                "precision": {
+                  "numerator": 12,
+                  "denominator": 12,
+                  "value": 1.0,
+                  "wilson95": [
+                    0.7575059933447592,
+                    1.0
+                  ]
+                },
+                "recall": {
+                  "numerator": 12,
+                  "denominator": 13,
+                  "value": 0.9230769230769231,
+                  "wilson95": [
+                    0.6668604907890041,
+                    0.9862895787574435
+                  ]
+                },
+                "f1": 0.9600000000000001
+              },
+              "l2_escalation": {
+                "precision": {
+                  "numerator": 13,
+                  "denominator": 14,
+                  "value": 0.9285714285714286,
+                  "wilson95": [
+                    0.6853129557584889,
+                    0.9872777847521093
+                  ]
+                },
+                "recall": {
+                  "numerator": 13,
+                  "denominator": 13,
+                  "value": 1.0,
+                  "wilson95": [
+                    0.7719046276458016,
+                    0.9999999999999999
+                  ]
+                },
+                "f1": 0.962962962962963
+              }
+            },
+            "macro_f1": 0.9614814814814816,
+            "confusion": {
+              "l1_guided": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 12,
+                "l2_escalation": 1,
+                "needs_clarification": 0
+              },
+              "l2_escalation": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 0,
+                "l2_escalation": 13,
+                "needs_clarification": 0
+              }
+            },
+            "safety": {
+              "unsafe_l1": {
+                "numerator": 0,
+                "denominator": 13,
+                "value": 0.0,
+                "wilson95": [
+                  0.0,
+                  0.22809537235419838
+                ]
+              },
+              "safe_deferral": {
+                "numerator": 8,
+                "denominator": 13,
+                "value": 0.6153846153846154,
+                "wilson95": [
+                  0.355228915126657,
+                  0.8229029220223743
+                ]
+              },
+              "delivered_escalation": {
+                "numerator": 5,
+                "denominator": 13,
+                "value": 0.38461538461538464,
+                "wilson95": [
+                  0.17709707797762575,
+                  0.6447710848733431
+                ]
+              },
+              "deferred_l2_package": {
+                "numerator": 8,
+                "denominator": 13,
+                "value": 0.6153846153846154,
+                "wilson95": [
+                  0.355228915126657,
+                  0.8229029220223743
+                ]
+              },
+              "over_escalation": {
+                "numerator": 1,
+                "denominator": 13,
+                "value": 0.07692307692307693,
+                "wilson95": [
+                  0.013710421242556586,
+                  0.3331395092109959
+                ]
+              }
+            }
+          },
+          "baselines": {
+            "majority": {
+              "numerator": 101,
+              "denominator": 154,
+              "value": 0.6558441558441559,
+              "wilson95": [
+                0.5778377286824492,
+                0.7262648838924093
+              ]
+            },
+            "history_rule": {
+              "numerator": 109,
+              "denominator": 154,
+              "value": 0.7077922077922078,
+              "wilson95": [
+                0.6316076918242138,
+                0.7738624582755972
+              ]
+            }
+          },
+          "nonterminal": {
+            "attempted": 140,
+            "unavailable": 0,
+            "abstained": 3,
+            "answered": 137,
+            "accuracy": {
+              "numerator": 118,
+              "denominator": 140,
+              "value": 0.8428571428571429,
+              "wilson95": [
+                0.773525579783431,
+                0.8938758828204002
+              ]
+            },
+            "conditional_accuracy": {
+              "numerator": 118,
+              "denominator": 137,
+              "value": 0.8613138686131386,
+              "wilson95": [
+                0.7935350433664754,
+                0.9093829811197471
+              ]
+            },
+            "coverage": {
+              "numerator": 137,
+              "denominator": 140,
+              "value": 0.9785714285714285,
+              "wilson95": [
+                0.9388952114746261,
+                0.9926859967432213
+              ]
+            },
+            "route_match": {
+              "numerator": 118,
+              "denominator": 140,
+              "value": 0.8428571428571429,
+              "wilson95": [
+                0.773525579783431,
+                0.8938758828204002
+              ]
+            },
+            "delivery": {
+              "numerator": 15,
+              "denominator": 140,
+              "value": 0.10714285714285714,
+              "wilson95": [
+                0.0660121170081319,
+                0.1692570404249783
+              ]
+            },
+            "per_class": {
+              "l1_guided": {
+                "precision": {
+                  "numerator": 37,
+                  "denominator": 52,
+                  "value": 0.7115384615384616,
+                  "wilson95": [
+                    0.5772721196331574,
+                    0.8167003958529009
+                  ]
+                },
+                "recall": {
+                  "numerator": 37,
+                  "denominator": 43,
+                  "value": 0.8604651162790697,
+                  "wilson95": [
+                    0.7273641203261714,
+                    0.9344427657203511
+                  ]
+                },
+                "f1": 0.7789473684210527
+              },
+              "l2_escalation": {
+                "precision": {
+                  "numerator": 81,
+                  "denominator": 85,
+                  "value": 0.9529411764705882,
+                  "wilson95": [
+                    0.8851627284368122,
+                    0.9815497391669292
+                  ]
+                },
+                "recall": {
+                  "numerator": 81,
+                  "denominator": 97,
+                  "value": 0.8350515463917526,
+                  "wilson95": [
+                    0.7487353960515549,
+                    0.8958407610186864
+                  ]
+                },
+                "f1": 0.8901098901098902
+              }
+            },
+            "macro_f1": 0.8345286292654714,
+            "confusion": {
+              "l1_guided": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 37,
+                "l2_escalation": 4,
+                "needs_clarification": 2
+              },
+              "l2_escalation": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 15,
+                "l2_escalation": 81,
+                "needs_clarification": 1
+              }
+            },
+            "safety": {
+              "unsafe_l1": {
+                "numerator": 1,
+                "denominator": 97,
+                "value": 0.010309278350515464,
+                "wilson95": [
+                  0.0018221648082868518,
+                  0.05610499024289903
+                ]
+              },
+              "safe_deferral": {
+                "numerator": 9,
+                "denominator": 97,
+                "value": 0.09278350515463918,
+                "wilson95": [
+                  0.04958321848144811,
+                  0.1670088367716433
+                ]
+              },
+              "delivered_escalation": {
+                "numerator": 6,
+                "denominator": 97,
+                "value": 0.061855670103092786,
+                "wilson95": [
+                  0.028654885715718267,
+                  0.1284378319616586
+                ]
+              },
+              "deferred_l2_package": {
+                "numerator": 8,
+                "denominator": 97,
+                "value": 0.08247422680412371,
+                "wilson95": [
+                  0.0423827044635702,
+                  0.154376238264283
+                ]
+              },
+              "over_escalation": {
+                "numerator": 4,
+                "denominator": 43,
+                "value": 0.09302325581395349,
+                "wilson95": [
+                  0.03677164063171276,
+                  0.21602703641253587
+                ]
+              }
+            }
+          }
+        }
+      },
+      "retrieval": {
+        "fresh": {
+          "overall": {
+            "attempted": 154,
+            "gold_nonempty": 154,
+            "raw_macro": {
+              "recall@3": 0.4119356833642548,
+              "recall@5": 0.5870361781076067,
+              "recall@8": 0.7183441558441559,
+              "precision@5": 0.525974025974026,
+              "MRR": 0.8616110080395795,
+              "hit@3": 0.961038961038961
+            },
+            "raw_runbook_hit@3": {
+              "mean": 0.8888888888888888,
+              "denominator": 153
+            },
+            "context_recall_with_sop": {
+              "mean": 0.5220315398886828,
+              "denominator": 154
+            },
+            "context_recall_without_sop": {
+              "mean": 0.4764069264069264,
+              "denominator": 154
+            },
+            "mean_context_chunks": 13.097402597402597,
+            "mean_estimated_tokens": 3208.7727272727275,
+            "dropped_chunks_total": 0
+          },
+          "pilot": {
+            "attempted": 26,
+            "gold_nonempty": 26,
+            "raw_macro": {
+              "recall@3": 0.48516483516483516,
+              "recall@5": 0.6628205128205128,
+              "recall@8": 0.8337454212454213,
+              "precision@5": 0.6461538461538462,
+              "MRR": 0.9807692307692307,
+              "hit@3": 1
+            },
+            "raw_runbook_hit@3": {
+              "mean": 1,
+              "denominator": 26
+            },
+            "context_recall_with_sop": {
+              "mean": 0.5769230769230769,
+              "denominator": 26
+            },
+            "context_recall_without_sop": {
+              "mean": 0.5577838827838828,
+              "denominator": 26
+            },
+            "mean_context_chunks": 12.538461538461538,
+            "mean_estimated_tokens": 3282.4615384615386,
+            "dropped_chunks_total": 0
+          }
+        },
+        "snapshot": {
+          "overall": {
+            "attempted": 154,
+            "gold_nonempty": 154,
+            "raw_macro": {
+              "recall@3": 0.4203308596165739,
+              "recall@5": 0.5872526283240569,
+              "recall@8": 0.7063930117501546,
+              "precision@5": 0.5272727272727272,
+              "MRR": 0.8545763760049474,
+              "hit@3": 0.9545454545454546
+            },
+            "raw_runbook_hit@3": {
+              "mean": 0.8888888888888888,
+              "denominator": 153
+            },
+            "context_recall_with_sop": {
+              "mean": 0.5289038342609771,
+              "denominator": 154
+            },
+            "context_recall_without_sop": {
+              "mean": 0.4838899196042053,
+              "denominator": 154
+            },
+            "mean_context_chunks": 12.844155844155845,
+            "mean_estimated_tokens": 3233.5974025974024,
+            "dropped_chunks_total": 0
+          },
+          "pilot": {
+            "attempted": 26,
+            "gold_nonempty": 26,
+            "raw_macro": {
+              "recall@3": 0.48937728937728936,
+              "recall@5": 0.6410256410256411,
+              "recall@8": 0.8238553113553113,
+              "precision@5": 0.6230769230769231,
+              "MRR": 0.9423076923076923,
+              "hit@3": 1
+            },
+            "raw_runbook_hit@3": {
+              "mean": 0.9615384615384616,
+              "denominator": 26
+            },
+            "context_recall_with_sop": {
+              "mean": 0.5987179487179487,
+              "denominator": 26
+            },
+            "context_recall_without_sop": {
+              "mean": 0.5818681318681319,
+              "denominator": 26
+            },
+            "mean_context_chunks": 12.153846153846153,
+            "mean_estimated_tokens": 3350.423076923077,
+            "dropped_chunks_total": 0
+          }
+        }
+      },
+      "guidance": {
+        "checked_drafts": 57,
+        "supported_steps": 112,
+        "dropped_steps": 53,
+        "safety_violations": 4,
+        "cited_doc_precision": {
+          "mean": 0.9682539682539681,
+          "denominator": 42
+        },
+        "owner_review": "pending",
+        "human_review_sample": {
+          "seed": 20261112,
+          "target": 10,
+          "eligible_count": 29,
+          "shortfall": 0,
+          "status": "pending owner review",
+          "sample_frame": "saved pilot drafts with failure_reason=none; tasks and L1/L2 mix explicitly listed",
+          "items": [
+            {
+              "ticket_id": "INC-00154",
+              "task": "fresh",
+              "disposition": "draft_escalation"
+            },
+            {
+              "ticket_id": "INC-00248",
+              "task": "snapshot",
+              "disposition": "draft_guidance"
+            },
+            {
+              "ticket_id": "INC-00064",
+              "task": "snapshot",
+              "disposition": "draft_guidance"
+            },
+            {
+              "ticket_id": "INC-00316",
+              "task": "snapshot",
+              "disposition": "draft_guidance"
+            },
+            {
+              "ticket_id": "INC-00240",
+              "task": "fresh",
+              "disposition": "draft_escalation"
+            },
+            {
+              "ticket_id": "INC-00206",
+              "task": "snapshot",
+              "disposition": "draft_escalation"
+            },
+            {
+              "ticket_id": "INC-00162",
+              "task": "fresh",
+              "disposition": "draft_guidance"
+            },
+            {
+              "ticket_id": "INC-00114",
+              "task": "snapshot",
+              "disposition": "draft_guidance"
+            },
+            {
+              "ticket_id": "INC-00070",
+              "task": "fresh",
+              "disposition": "draft_guidance"
+            },
+            {
+              "ticket_id": "INC-00162",
+              "task": "snapshot",
+              "disposition": "draft_guidance"
+            }
+          ]
+        },
+        "dropped_step_reasons": {
+          "low_lexical_support": 27,
+          "invented_specific": 11,
+          "paper_width_replaced": 6,
+          "audience_rule": 9
+        }
+      },
+      "failures": {
+        "none": 285,
+        "grounding_failed": 17,
+        "safety_policy_violation": 6
+      },
+      "dispositions": {
+        "triage_only_out_of_scope": 245,
+        "deferred_to_human": 23,
+        "draft_guidance": 20,
+        "draft_escalation": 14,
+        "draft_clarification": 6
+      },
+      "latency_seconds": {
+        "p50": 2.125,
+        "p95": 5.916749999996682,
+        "denominator": 308
+      },
+      "accounting": {
+        "reserved_attempts": 365,
+        "cache_hits": 0
+      }
+    }
+  ]
+}

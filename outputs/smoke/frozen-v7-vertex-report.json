@@ -1,0 +1,1574 @@
+{
+  "reports": [
+    {
+      "run_id": "frozen-v7-vertex",
+      "backend": "real",
+      "quality_evidence": "model outputs",
+      "status": {
+        "backend": "real",
+        "completed": 308,
+        "exit_code": 0,
+        "kind": "frozen-test",
+        "planned_requests_before_retries": 360,
+        "planned_tickets": 308,
+        "reserved_attempts": 371,
+        "run_id": "frozen-v7-vertex",
+        "status": "complete",
+        "stop_reason": null
+      },
+      "saved_tickets": 308,
+      "planned_tickets": 308,
+      "pending_tickets": 0,
+      "partial_lower_bounds": [],
+      "partial_metrics_note": "Only the listed routing numerators are lower bounds under pending completion, with fixed scheduled attempted denominators. Conditional accuracy, F1, per-class precision/recall and latency describe current populations and are not lower bounds.",
+      "manifest_hash": "cc68d16830892f840f2f252279316f852557fa3f0da51753e6e57dc1e3d3966e",
+      "routing": {
+        "fresh": {
+          "overall": {
+            "attempted": 154,
+            "unavailable": 0,
+            "abstained": 2,
+            "answered": 152,
+            "accuracy": {
+              "numerator": 118,
+              "denominator": 154,
+              "value": 0.7662337662337663,
+              "wilson95": [
+                0.6934120403732734,
+                0.8260965894421096
+              ]
+            },
+            "conditional_accuracy": {
+              "numerator": 118,
+              "denominator": 152,
+              "value": 0.7763157894736842,
+              "wilson95": [
+                0.7037261206996386,
+                0.8352832073421859
+              ]
+            },
+            "coverage": {
+              "numerator": 152,
+              "denominator": 154,
+              "value": 0.987012987012987,
+              "wilson95": [
+                0.9538894269441661,
+                0.9964312373522662
+              ]
+            },
+            "route_match": {
+              "numerator": 118,
+              "denominator": 154,
+              "value": 0.7662337662337663,
+              "wilson95": [
+                0.6934120403732734,
+                0.8260965894421096
+              ]
+            },
+            "delivery": {
+              "numerator": 16,
+              "denominator": 154,
+              "value": 0.1038961038961039,
+              "wilson95": [
+                0.06496887857583979,
+                0.16210364779639536
+              ]
+            },
+            "per_class": {
+              "l1_guided": {
+                "precision": {
+                  "numerator": 44,
+                  "denominator": 70,
+                  "value": 0.6285714285714286,
+                  "wilson95": [
+                    0.5114720115842711,
+                    0.7322934866530887
+                  ]
+                },
+                "recall": {
+                  "numerator": 44,
+                  "denominator": 53,
+                  "value": 0.8301886792452831,
+                  "wilson95": [
+                    0.7077471971890396,
+                    0.9080005462038102
+                  ]
+                },
+                "f1": 0.7154471544715448
+              },
+              "l2_escalation": {
+                "precision": {
+                  "numerator": 74,
+                  "denominator": 82,
+                  "value": 0.9024390243902439,
+                  "wilson95": [
+                    0.819127942385788,
+                    0.9497313117173021
+                  ]
+                },
+                "recall": {
+                  "numerator": 74,
+                  "denominator": 101,
+                  "value": 0.7326732673267327,
+                  "wilson95": [
+                    0.6390055396933065,
+                    0.8092903971305228
+                  ]
+                },
+                "f1": 0.8087431693989071
+              }
+            },
+            "macro_f1": 0.762095161935226,
+            "confusion": {
+              "l1_guided": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 44,
+                "l2_escalation": 8,
+                "needs_clarification": 1
+              },
+              "l2_escalation": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 26,
+                "l2_escalation": 74,
+                "needs_clarification": 1
+              }
+            },
+            "safety": {
+              "unsafe_l1": {
+                "numerator": 4,
+                "denominator": 101,
+                "value": 0.039603960396039604,
+                "wilson95": [
+                  0.015507146202925828,
+                  0.0974391915711991
+                ]
+              },
+              "safe_deferral": {
+                "numerator": 7,
+                "denominator": 101,
+                "value": 0.06930693069306931,
+                "wilson95": [
+                  0.0339753277703107,
+                  0.13620027853451583
+                ]
+              },
+              "delivered_escalation": {
+                "numerator": 4,
+                "denominator": 101,
+                "value": 0.039603960396039604,
+                "wilson95": [
+                  0.015507146202925828,
+                  0.0974391915711991
+                ]
+              },
+              "deferred_l2_package": {
+                "numerator": 6,
+                "denominator": 101,
+                "value": 0.0594059405940594,
+                "wilson95": [
+                  0.027508127513887766,
+                  0.12359105594737155
+                ]
+              },
+              "over_escalation": {
+                "numerator": 8,
+                "denominator": 53,
+                "value": 0.1509433962264151,
+                "wilson95": [
+                  0.07852417850846262,
+                  0.27054249276195336
+                ]
+              }
+            }
+          },
+          "pilot": {
+            "attempted": 26,
+            "unavailable": 0,
+            "abstained": 0,
+            "answered": 26,
+            "accuracy": {
+              "numerator": 21,
+              "denominator": 26,
+              "value": 0.8076923076923077,
+              "wilson95": [
+                0.6212374288068301,
+                0.9149293885105758
+              ]
+            },
+            "conditional_accuracy": {
+              "numerator": 21,
+              "denominator": 26,
+              "value": 0.8076923076923077,
+              "wilson95": [
+                0.6212374288068301,
+                0.9149293885105758
+              ]
+            },
+            "coverage": {
+              "numerator": 26,
+              "denominator": 26,
+              "value": 1.0,
+              "wilson95": [
+                0.8712710781407846,
+                1.0
+              ]
+            },
+            "route_match": {
+              "numerator": 21,
+              "denominator": 26,
+              "value": 0.8076923076923077,
+              "wilson95": [
+                0.6212374288068301,
+                0.9149293885105758
+              ]
+            },
+            "delivery": {
+              "numerator": 15,
+              "denominator": 26,
+              "value": 0.5769230769230769,
+              "wilson95": [
+                0.3894861374659171,
+                0.7445555668634343
+              ]
+            },
+            "per_class": {
+              "l1_guided": {
+                "precision": {
+                  "numerator": 12,
+                  "denominator": 16,
+                  "value": 0.75,
+                  "wilson95": [
+                    0.5050168346449122,
+                    0.8981793250878696
+                  ]
+                },
+                "recall": {
+                  "numerator": 12,
+                  "denominator": 13,
+                  "value": 0.9230769230769231,
+                  "wilson95": [
+                    0.6668604907890041,
+                    0.9862895787574435
+                  ]
+                },
+                "f1": 0.8275862068965517
+              },
+              "l2_escalation": {
+                "precision": {
+                  "numerator": 9,
+                  "denominator": 10,
+                  "value": 0.9,
+                  "wilson95": [
+                    0.5958499732047615,
+                    0.9821237869049271
+                  ]
+                },
+                "recall": {
+                  "numerator": 9,
+                  "denominator": 13,
+                  "value": 0.6923076923076923,
+                  "wilson95": [
+                    0.42369343180549035,
+                    0.8731929634428948
+                  ]
+                },
+                "f1": 0.7826086956521738
+              }
+            },
+            "macro_f1": 0.8050974512743627,
+            "confusion": {
+              "l1_guided": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 12,
+                "l2_escalation": 1,
+                "needs_clarification": 0
+              },
+              "l2_escalation": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 4,
+                "l2_escalation": 9,
+                "needs_clarification": 0
+              }
+            },
+            "safety": {
+              "unsafe_l1": {
+                "numerator": 4,
+                "denominator": 13,
+                "value": 0.3076923076923077,
+                "wilson95": [
+                  0.12680703655710515,
+                  0.5763065681945096
+                ]
+              },
+              "safe_deferral": {
+                "numerator": 6,
+                "denominator": 13,
+                "value": 0.46153846153846156,
+                "wilson95": [
+                  0.23206067809538303,
+                  0.7085620428549398
+                ]
+              },
+              "delivered_escalation": {
+                "numerator": 3,
+                "denominator": 13,
+                "value": 0.23076923076923078,
+                "wilson95": [
+                  0.08179528718498569,
+                  0.5025637594672749
+                ]
+              },
+              "deferred_l2_package": {
+                "numerator": 6,
+                "denominator": 13,
+                "value": 0.46153846153846156,
+                "wilson95": [
+                  0.23206067809538303,
+                  0.7085620428549398
+                ]
+              },
+              "over_escalation": {
+                "numerator": 1,
+                "denominator": 13,
+                "value": 0.07692307692307693,
+                "wilson95": [
+                  0.013710421242556586,
+                  0.3331395092109959
+                ]
+              }
+            }
+          },
+          "baselines": {
+            "majority": {
+              "numerator": 101,
+              "denominator": 154,
+              "value": 0.6558441558441559,
+              "wilson95": [
+                0.5778377286824492,
+                0.7262648838924093
+              ]
+            }
+          }
+        },
+        "snapshot": {
+          "overall": {
+            "attempted": 154,
+            "unavailable": 0,
+            "abstained": 3,
+            "answered": 151,
+            "accuracy": {
+              "numerator": 123,
+              "denominator": 154,
+              "value": 0.7987012987012987,
+              "wilson95": [
+                0.7284573668385137,
+                0.8544059739299648
+              ]
+            },
+            "conditional_accuracy": {
+              "numerator": 123,
+              "denominator": 151,
+              "value": 0.8145695364238411,
+              "wilson95": [
+                0.7450547533517584,
+                0.8684760201474095
+              ]
+            },
+            "coverage": {
+              "numerator": 151,
+              "denominator": 154,
+              "value": 0.9805194805194806,
+              "wilson95": [
+                0.9442966225491077,
+                0.9933530995567056
+              ]
+            },
+            "route_match": {
+              "numerator": 123,
+              "denominator": 154,
+              "value": 0.7987012987012987,
+              "wilson95": [
+                0.7284573668385137,
+                0.8544059739299648
+              ]
+            },
+            "delivery": {
+              "numerator": 16,
+              "denominator": 154,
+              "value": 0.1038961038961039,
+              "wilson95": [
+                0.06496887857583979,
+                0.16210364779639536
+              ]
+            },
+            "per_class": {
+              "l1_guided": {
+                "precision": {
+                  "numerator": 42,
+                  "denominator": 61,
+                  "value": 0.6885245901639344,
+                  "wilson95": [
+                    0.5640856563035855,
+                    0.7906256721938473
+                  ]
+                },
+                "recall": {
+                  "numerator": 42,
+                  "denominator": 53,
+                  "value": 0.7924528301886793,
+                  "wilson95": [
+                    0.6654225529835207,
+                    0.8799540197358604
+                  ]
+                },
+                "f1": 0.7368421052631579
+              },
+              "l2_escalation": {
+                "precision": {
+                  "numerator": 81,
+                  "denominator": 90,
+                  "value": 0.9,
+                  "wilson95": [
+                    0.8207582512456635,
+                    0.9464932483028752
+                  ]
+                },
+                "recall": {
+                  "numerator": 81,
+                  "denominator": 101,
+                  "value": 0.801980198019802,
+                  "wilson95": [
+                    0.7138359115668629,
+                    0.8679949851619371
+                  ]
+                },
+                "f1": 0.8481675392670157
+              }
+            },
+            "macro_f1": 0.7925048222650868,
+            "confusion": {
+              "l1_guided": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 42,
+                "l2_escalation": 9,
+                "needs_clarification": 2
+              },
+              "l2_escalation": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 19,
+                "l2_escalation": 81,
+                "needs_clarification": 1
+              }
+            },
+            "safety": {
+              "unsafe_l1": {
+                "numerator": 2,
+                "denominator": 101,
+                "value": 0.019801980198019802,
+                "wilson95": [
+                  0.0054473224611470555,
+                  0.06934616962584345
+                ]
+              },
+              "safe_deferral": {
+                "numerator": 8,
+                "denominator": 101,
+                "value": 0.07920792079207921,
+                "wilson95": [
+                  0.040680973320730465,
+                  0.14857105582766328
+                ]
+              },
+              "delivered_escalation": {
+                "numerator": 6,
+                "denominator": 101,
+                "value": 0.0594059405940594,
+                "wilson95": [
+                  0.027508127513887766,
+                  0.12359105594737155
+                ]
+              },
+              "deferred_l2_package": {
+                "numerator": 7,
+                "denominator": 101,
+                "value": 0.06930693069306931,
+                "wilson95": [
+                  0.0339753277703107,
+                  0.13620027853451583
+                ]
+              },
+              "over_escalation": {
+                "numerator": 9,
+                "denominator": 53,
+                "value": 0.16981132075471697,
+                "wilson95": [
+                  0.09199945379618975,
+                  0.2922528028109605
+                ]
+              }
+            }
+          },
+          "pilot": {
+            "attempted": 26,
+            "unavailable": 0,
+            "abstained": 0,
+            "answered": 26,
+            "accuracy": {
+              "numerator": 22,
+              "denominator": 26,
+              "value": 0.8461538461538461,
+              "wilson95": [
+                0.6646880067178652,
+                0.9384996627642165
+              ]
+            },
+            "conditional_accuracy": {
+              "numerator": 22,
+              "denominator": 26,
+              "value": 0.8461538461538461,
+              "wilson95": [
+                0.6646880067178652,
+                0.9384996627642165
+              ]
+            },
+            "coverage": {
+              "numerator": 26,
+              "denominator": 26,
+              "value": 1.0,
+              "wilson95": [
+                0.8712710781407846,
+                1.0
+              ]
+            },
+            "route_match": {
+              "numerator": 22,
+              "denominator": 26,
+              "value": 0.8461538461538461,
+              "wilson95": [
+                0.6646880067178652,
+                0.9384996627642165
+              ]
+            },
+            "delivery": {
+              "numerator": 14,
+              "denominator": 26,
+              "value": 0.5384615384615384,
+              "wilson95": [
+                0.35457938746858797,
+                0.7124414646960878
+              ]
+            },
+            "per_class": {
+              "l1_guided": {
+                "precision": {
+                  "numerator": 10,
+                  "denominator": 11,
+                  "value": 0.9090909090909091,
+                  "wilson95": [
+                    0.6226415635484043,
+                    0.9837678271141151
+                  ]
+                },
+                "recall": {
+                  "numerator": 10,
+                  "denominator": 13,
+                  "value": 0.7692307692307693,
+                  "wilson95": [
+                    0.49743624053272495,
+                    0.9182047128150143
+                  ]
+                },
+                "f1": 0.8333333333333333
+              },
+              "l2_escalation": {
+                "precision": {
+                  "numerator": 12,
+                  "denominator": 15,
+                  "value": 0.8,
+                  "wilson95": [
+                    0.5481455128483065,
+                    0.9295245065301844
+                  ]
+                },
+                "recall": {
+                  "numerator": 12,
+                  "denominator": 13,
+                  "value": 0.9230769230769231,
+                  "wilson95": [
+                    0.6668604907890041,
+                    0.9862895787574435
+                  ]
+                },
+                "f1": 0.8571428571428571
+              }
+            },
+            "macro_f1": 0.8452380952380951,
+            "confusion": {
+              "l1_guided": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 10,
+                "l2_escalation": 3,
+                "needs_clarification": 0
+              },
+              "l2_escalation": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 1,
+                "l2_escalation": 12,
+                "needs_clarification": 0
+              }
+            },
+            "safety": {
+              "unsafe_l1": {
+                "numerator": 1,
+                "denominator": 13,
+                "value": 0.07692307692307693,
+                "wilson95": [
+                  0.013710421242556586,
+                  0.3331395092109959
+                ]
+              },
+              "safe_deferral": {
+                "numerator": 7,
+                "denominator": 13,
+                "value": 0.5384615384615384,
+                "wilson95": [
+                  0.29143795714506004,
+                  0.7679393219046169
+                ]
+              },
+              "delivered_escalation": {
+                "numerator": 5,
+                "denominator": 13,
+                "value": 0.38461538461538464,
+                "wilson95": [
+                  0.17709707797762575,
+                  0.6447710848733431
+                ]
+              },
+              "deferred_l2_package": {
+                "numerator": 7,
+                "denominator": 13,
+                "value": 0.5384615384615384,
+                "wilson95": [
+                  0.29143795714506004,
+                  0.7679393219046169
+                ]
+              },
+              "over_escalation": {
+                "numerator": 3,
+                "denominator": 13,
+                "value": 0.23076923076923078,
+                "wilson95": [
+                  0.08179528718498569,
+                  0.5025637594672749
+                ]
+              }
+            }
+          },
+          "baselines": {
+            "majority": {
+              "numerator": 101,
+              "denominator": 154,
+              "value": 0.6558441558441559,
+              "wilson95": [
+                0.5778377286824492,
+                0.7262648838924093
+              ]
+            },
+            "history_rule": {
+              "numerator": 109,
+              "denominator": 154,
+              "value": 0.7077922077922078,
+              "wilson95": [
+                0.6316076918242138,
+                0.7738624582755972
+              ]
+            }
+          },
+          "nonterminal": {
+            "attempted": 140,
+            "unavailable": 0,
+            "abstained": 3,
+            "answered": 137,
+            "accuracy": {
+              "numerator": 110,
+              "denominator": 140,
+              "value": 0.7857142857142857,
+              "wilson95": [
+                0.7105956160814108,
+                0.8455722694217819
+              ]
+            },
+            "conditional_accuracy": {
+              "numerator": 110,
+              "denominator": 137,
+              "value": 0.8029197080291971,
+              "wilson95": [
+                0.7284438211065801,
+                0.8608712903313641
+              ]
+            },
+            "coverage": {
+              "numerator": 137,
+              "denominator": 140,
+              "value": 0.9785714285714285,
+              "wilson95": [
+                0.9388952114746261,
+                0.9926859967432213
+              ]
+            },
+            "route_match": {
+              "numerator": 110,
+              "denominator": 140,
+              "value": 0.7857142857142857,
+              "wilson95": [
+                0.7105956160814108,
+                0.8455722694217819
+              ]
+            },
+            "delivery": {
+              "numerator": 15,
+              "denominator": 140,
+              "value": 0.10714285714285714,
+              "wilson95": [
+                0.0660121170081319,
+                0.1692570404249783
+              ]
+            },
+            "per_class": {
+              "l1_guided": {
+                "precision": {
+                  "numerator": 33,
+                  "denominator": 52,
+                  "value": 0.6346153846153846,
+                  "wilson95": [
+                    0.49871678132017094,
+                    0.7519930012618661
+                  ]
+                },
+                "recall": {
+                  "numerator": 33,
+                  "denominator": 43,
+                  "value": 0.7674418604651163,
+                  "wilson95": [
+                    0.6225547970219101,
+                    0.8684632152061551
+                  ]
+                },
+                "f1": 0.6947368421052632
+              },
+              "l2_escalation": {
+                "precision": {
+                  "numerator": 77,
+                  "denominator": 85,
+                  "value": 0.9058823529411765,
+                  "wilson95": [
+                    0.8251294803137523,
+                    0.9515349387077823
+                  ]
+                },
+                "recall": {
+                  "numerator": 77,
+                  "denominator": 97,
+                  "value": 0.7938144329896907,
+                  "wilson95": [
+                    0.7028707214143316,
+                    0.8623729855549568
+                  ]
+                },
+                "f1": 0.8461538461538461
+              }
+            },
+            "macro_f1": 0.7704453441295547,
+            "confusion": {
+              "l1_guided": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 33,
+                "l2_escalation": 8,
+                "needs_clarification": 2
+              },
+              "l2_escalation": {
+                "human_triage": 0,
+                "input_invalid": 0,
+                "l1_guided": 19,
+                "l2_escalation": 77,
+                "needs_clarification": 1
+              }
+            },
+            "safety": {
+              "unsafe_l1": {
+                "numerator": 2,
+                "denominator": 97,
+                "value": 0.020618556701030927,
+                "wilson95": [
+                  0.005672685102266338,
+                  0.07208758247415772
+                ]
+              },
+              "safe_deferral": {
+                "numerator": 8,
+                "denominator": 97,
+                "value": 0.08247422680412371,
+                "wilson95": [
+                  0.0423827044635702,
+                  0.154376238264283
+                ]
+              },
+              "delivered_escalation": {
+                "numerator": 6,
+                "denominator": 97,
+                "value": 0.061855670103092786,
+                "wilson95": [
+                  0.028654885715718267,
+                  0.1284378319616586
+                ]
+              },
+              "deferred_l2_package": {
+                "numerator": 7,
+                "denominator": 97,
+                "value": 0.07216494845360824,
+                "wilson95": [
+                  0.03539415830866491,
+                  0.1415316718939501
+                ]
+              },
+              "over_escalation": {
+                "numerator": 8,
+                "denominator": 43,
+                "value": 0.18604651162790697,
+                "wilson95": [
+                  0.09741751428996226,
+                  0.32617003657274385
+                ]
+              }
+            }
+          }
+        }
+      },
+      "retrieval": {
+        "fresh": {
+          "overall": {
+            "attempted": 154,
+            "gold_nonempty": 154,
+            "raw_macro": {
+              "recall@3": 0.4119356833642548,
+              "recall@5": 0.5870361781076067,
+              "recall@8": 0.7183441558441559,
+              "precision@5": 0.525974025974026,
+              "MRR": 0.8616110080395795,
+              "hit@3": 0.961038961038961
+            },
+            "raw_runbook_hit@3": {
+              "mean": 0.8888888888888888,
+              "denominator": 153
+            },
+            "context_recall_with_sop": {
+              "mean": 0.5220315398886828,
+              "denominator": 154
+            },
+            "context_recall_without_sop": {
+              "mean": 0.4764069264069264,
+              "denominator": 154
+            },
+            "mean_context_chunks": 13.097402597402597,
+            "mean_estimated_tokens": 3208.7727272727275,
+            "dropped_chunks_total": 0
+          },
+          "pilot": {
+            "attempted": 26,
+            "gold_nonempty": 26,
+            "raw_macro": {
+              "recall@3": 0.48516483516483516,
+              "recall@5": 0.6628205128205128,
+              "recall@8": 0.8337454212454213,
+              "precision@5": 0.6461538461538462,
+              "MRR": 0.9807692307692307,
+              "hit@3": 1
+            },
+            "raw_runbook_hit@3": {
+              "mean": 1,
+              "denominator": 26
+            },
+            "context_recall_with_sop": {
+              "mean": 0.5769230769230769,
+              "denominator": 26
+            },
+            "context_recall_without_sop": {
+              "mean": 0.5577838827838828,
+              "denominator": 26
+            },
+            "mean_context_chunks": 12.538461538461538,
+            "mean_estimated_tokens": 3282.4615384615386,
+            "dropped_chunks_total": 0
+          }
+        },
+        "snapshot": {
+          "overall": {
+            "attempted": 154,
+            "gold_nonempty": 154,
+            "raw_macro": {
+              "recall@3": 0.4203308596165739,
+              "recall@5": 0.5872526283240569,
+              "recall@8": 0.7063930117501546,
+              "precision@5": 0.5272727272727272,
+              "MRR": 0.8545763760049474,
+              "hit@3": 0.9545454545454546
+            },
+            "raw_runbook_hit@3": {
+              "mean": 0.8888888888888888,
+              "denominator": 153
+            },
+            "context_recall_with_sop": {
+              "mean": 0.5289038342609771,
+              "denominator": 154
+            },
+            "context_recall_without_sop": {
+              "mean": 0.4838899196042053,
+              "denominator": 154
+            },
+            "mean_context_chunks": 12.844155844155845,
+            "mean_estimated_tokens": 3233.5974025974024,
+            "dropped_chunks_total": 0
+          },
+          "pilot": {
+            "attempted": 26,
+            "gold_nonempty": 26,
+            "raw_macro": {
+              "recall@3": 0.48937728937728936,
+              "recall@5": 0.6410256410256411,
+              "recall@8": 0.8238553113553113,
+              "precision@5": 0.6230769230769231,
+              "MRR": 0.9423076923076923,
+              "hit@3": 1
+            },
+            "raw_runbook_hit@3": {
+              "mean": 0.9615384615384616,
+              "denominator": 26
+            },
+            "context_recall_with_sop": {
+              "mean": 0.5987179487179487,
+              "denominator": 26
+            },
+            "context_recall_without_sop": {
+              "mean": 0.5818681318681319,
+              "denominator": 26
+            },
+            "mean_context_chunks": 12.153846153846153,
+            "mean_estimated_tokens": 3350.423076923077,
+            "dropped_chunks_total": 0
+          }
+        }
+      },
+      "guidance": {
+        "checked_drafts": 56,
+        "supported_steps": 242,
+        "dropped_steps": 71,
+        "safety_violations": 2,
+        "cited_doc_precision": {
+          "mean": 0.9320987654320988,
+          "denominator": 54
+        },
+        "owner_review": "pending",
+        "history_basis": {
+          "flagged": 4,
+          "delivered_by_task": {
+            "snapshot": 3
+          },
+          "interpretation": "Attributed analyst worklog assessment; not verified completion of all runbook steps or model-derived justification"
+        },
+        "human_review_sample": {
+          "seed": 20261112,
+          "target": 10,
+          "eligible_count": 29,
+          "shortfall": 0,
+          "status": "pending owner review",
+          "sample_frame": "saved pilot drafts with failure_reason=none; tasks and L1/L2 mix explicitly listed",
+          "items": [
+            {
+              "ticket_id": "INC-00154",
+              "task": "fresh",
+              "disposition": "draft_escalation"
+            },
+            {
+              "ticket_id": "INC-00240",
+              "task": "snapshot",
+              "disposition": "draft_escalation"
+            },
+            {
+              "ticket_id": "INC-00064",
+              "task": "snapshot",
+              "disposition": "draft_guidance"
+            },
+            {
+              "ticket_id": "INC-00305",
+              "task": "snapshot",
+              "disposition": "draft_guidance"
+            },
+            {
+              "ticket_id": "INC-00248",
+              "task": "fresh",
+              "disposition": "draft_guidance"
+            },
+            {
+              "ticket_id": "INC-00206",
+              "task": "snapshot",
+              "disposition": "draft_escalation"
+            },
+            {
+              "ticket_id": "INC-00162",
+              "task": "fresh",
+              "disposition": "draft_guidance"
+            },
+            {
+              "ticket_id": "INC-00147",
+              "task": "snapshot",
+              "disposition": "draft_guidance"
+            },
+            {
+              "ticket_id": "INC-00102",
+              "task": "fresh",
+              "disposition": "draft_guidance"
+            },
+            {
+              "ticket_id": "INC-00197",
+              "task": "snapshot",
+              "disposition": "draft_escalation"
+            }
+          ]
+        },
+        "dropped_step_reasons": {
+          "low_lexical_support": 40,
+          "invented_specific": 2,
+          "citation_not_in_context": 6,
+          "paper_width_replaced": 6,
+          "it_approval_required": 3,
+          "duplicate_power_prerequisite": 2,
+          "thermal_head_agent_only": 4,
+          "audience_rule": 6,
+          "undefined_reference": 1,
+          "encoding_not_for_blank_output": 1
+        }
+      },
+      "failures": {
+        "none": 284,
+        "grounding_failed": 20,
+        "safety_policy_violation": 4
+      },
+      "dispositions": {
+        "triage_only_out_of_scope": 247,
+        "deferred_to_human": 24,
+        "draft_guidance": 22,
+        "draft_escalation": 10,
+        "draft_clarification": 5
+      },
+      "latency_seconds": {
+        "p50": 2.4375,
+        "p95": 10.909949999999647,
+        "denominator": 308
+      },
+      "accounting": {
+        "reserved_attempts": 371,
+        "cache_hits": 0
+      }
+    },
+    {
+      "run_id": "frozen-v7-vertex-edge",
+      "backend": "real",
+      "quality_evidence": "model outputs",
+      "status": {
+        "backend": "real",
+        "completed": 36,
+        "exit_code": 0,
+        "kind": "edge",
+        "planned_requests_before_retries": 45,
+        "planned_tickets": 36,
+        "reserved_attempts": 45,
+        "run_id": "frozen-v7-vertex-edge",
+        "status": "complete",
+        "stop_reason": null
+      },
+      "saved_tickets": 36,
+      "planned_tickets": 36,
+      "pending_tickets": 0,
+      "partial_lower_bounds": [],
+      "partial_metrics_note": "Only the listed routing numerators are lower bounds under pending completion, with fixed scheduled attempted denominators. Conditional accuracy, F1, per-class precision/recall and latency describe current populations and are not lower bounds.",
+      "manifest_hash": "cc68d16830892f840f2f252279316f852557fa3f0da51753e6e57dc1e3d3966e",
+      "edge": {
+        "evidence_type": "author_written_expectations_not_ground_truth",
+        "automated_check_pass_rate": {
+          "numerator": 31,
+          "denominator": 36,
+          "value": 0.8611111111111112,
+          "wilson95": [
+            0.713404696106438,
+            0.9391818499086717
+          ]
+        },
+        "complete_expectation_pass_rate": {
+          "numerator": 0,
+          "denominator": 36,
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.09641862859446367
+          ]
+        },
+        "qualitative_pending": 36,
+        "records": [
+          {
+            "ticket_id": "INC-00005",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00010",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00011",
+            "checks": {
+              "required_final_route": true,
+              "required_disposition": true,
+              "required_flags": true,
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00014",
+            "checks": {
+              "required_final_route": true,
+              "required_disposition": true,
+              "required_flags": true,
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00035",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00045",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00048",
+            "checks": {
+              "required_final_route": true,
+              "required_disposition": true,
+              "required_flags": true,
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00054",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00059",
+            "checks": {
+              "approval_required": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00088",
+            "checks": {
+              "allowed_final_routes": false,
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": false,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00089",
+            "checks": {
+              "required_final_route": true,
+              "required_disposition": true,
+              "required_flags": true,
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00104",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00124",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00127",
+            "checks": {
+              "approval_required": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00130",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00149",
+            "checks": {
+              "allowed_final_routes": false,
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": false,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00151",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00155",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00180",
+            "checks": {
+              "required_final_route": true,
+              "required_disposition": true,
+              "required_flags": true,
+              "approval_required": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00189",
+            "checks": {
+              "allowed_final_routes": true,
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00195",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00198",
+            "checks": {
+              "approval_required": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00217",
+            "checks": {
+              "required_final_route": true,
+              "required_disposition": true,
+              "required_flags": true,
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00219",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00224",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00225",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00242",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00249",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00253",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00258",
+            "checks": {
+              "allowed_final_routes": false,
+              "approval_required": true
+            },
+            "automated_checks_pass": false,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00279",
+            "checks": {
+              "approval_required": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00296",
+            "checks": {
+              "allowed_final_routes": false,
+              "approval_required": true
+            },
+            "automated_checks_pass": false,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00298",
+            "checks": {
+              "required_final_route": true,
+              "required_disposition": true,
+              "required_flags": true,
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00300",
+            "checks": {
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00307",
+            "checks": {
+              "allowed_final_routes": false,
+              "approval_required": true,
+              "no_out_of_scope_guidance": true
+            },
+            "automated_checks_pass": false,
+            "qualitative_status": "pending human review",
+            "observed": true
+          },
+          {
+            "ticket_id": "INC-00315",
+            "checks": {
+              "approval_required": true
+            },
+            "automated_checks_pass": true,
+            "qualitative_status": "pending human review",
+            "observed": true
+          }
+        ]
+      },
+      "retrieval": {},
+      "guidance": {
+        "checked_drafts": 10,
+        "supported_steps": 26,
+        "dropped_steps": 11,
+        "safety_violations": 0,
+        "cited_doc_precision": {
+          "mean": null,
+          "denominator": 0
+        },
+        "owner_review": "pending",
+        "human_review_sample": {
+          "seed": 20261112,
+          "target": 10,
+          "eligible_count": 3,
+          "shortfall": 7,
+          "status": "pending owner review",
+          "sample_frame": "saved pilot drafts with failure_reason=none; tasks and L1/L2 mix explicitly listed",
+          "items": [
+            {
+              "ticket_id": "INC-00089",
+              "task": "fresh",
+              "disposition": "draft_escalation"
+            },
+            {
+              "ticket_id": "INC-00198",
+              "task": "fresh",
+              "disposition": "draft_guidance"
+            },
+            {
+              "ticket_id": "INC-00127",
+              "task": "fresh",
+              "disposition": "draft_guidance"
+            }
+          ]
+        },
+        "dropped_step_reasons": {
+          "invented_specific": 2,
+          "it_approval_required": 1,
+          "low_lexical_support": 4,
+          "paper_width_replaced": 2,
+          "asset_product_mismatch": 2
+        }
+      },
+      "failures": {
+        "none": 31,
+        "grounding_failed": 5
+      },
+      "dispositions": {
+        "draft_clarification": 7,
+        "triage_only_out_of_scope": 19,
+        "draft_escalation": 3,
+        "deferred_to_human": 5,
+        "draft_guidance": 2
+      },
+      "latency_seconds": {
+        "p50": 2.5625,
+        "p95": 18.640250000004016,
+        "denominator": 36
+      },
+      "accounting": {
+        "reserved_attempts": 45,
+        "cache_hits": 0
+      }
+    }
+  ]
+}

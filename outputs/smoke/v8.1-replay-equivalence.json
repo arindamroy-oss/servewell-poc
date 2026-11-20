@@ -1,0 +1,43 @@
+{
+  "ticket_runs_compared": 344,
+  "identical": 344,
+  "different": 0,
+  "http_requests": 0,
+  "cache_hits": 407,
+  "cache_misses": 0,
+  "source_hash": "d25b6e11aa90599864e7f422f3dd6681406f5aa6a68d119133ab7a9dd60a7699",
+  "manifest": "frozen-v8.1-replay",
+  "fingerprint_sample": {
+    "ticket_runs": 6,
+    "requests": 12,
+    "identical": 12
+  },
+  "request_identity": "original frozen-v8 manifest, pinned only for replay",
+  "excluded_result_fields": [
+    "run_id",
+    "manifest_hash",
+    "trace",
+    "latency_seconds",
+    "proposed_actions[*].action_id"
+  ],
+  "splits": {
+    "frozen-v8.1-replay": {
+      "ticket_runs_compared": 308,
+      "identical": 308,
+      "different": 0,
+      "cache_hits": 364,
+      "http_requests": 0,
+      "cache_misses": 0
+    },
+    "frozen-v8.1-replay-edge": {
+      "ticket_runs_compared": 36,
+      "identical": 36,
+      "different": 0,
+      "cache_hits": 43,
+      "http_requests": 0,
+      "cache_misses": 0
+    }
+  },
+  "differences": [],
+  "protected_inputs_unchanged": true
+}
