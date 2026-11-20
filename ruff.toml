@@ -1,0 +1,11 @@
+# The demo console has an unused import and is maintained in a separate live track.
+extend-exclude = ["tools/demo_ui"]
+
+[lint]
+select = ["E4", "E7", "E9", "F"]
+
+[lint.per-file-ignores]
+# Keep the frozen v8 source hash while still checking its correctness rules.
+"src/servewell/**/*.py" = ["E701", "E702"]
+"src/servewell/guardrails.py" = ["E402"]
+"src/servewell/requester.py" = ["E402"]

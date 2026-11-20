@@ -1,0 +1,27 @@
+[project]
+name = "servewell"
+version = "0.1.0"
+description = "Draft-only ServeWell IT support proof of concept"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "google-genai==3.2.0",
+    "pydantic>=2.14.3",
+    "python-dotenv>=1.2.4",
+    "rank-bm25>=0.2.2",
+    "rich>=15.0.0",
+]
+
+[project.scripts]
+servewell = "servewell.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.10.5,<0.11.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+markers = ["live: explicit opt-in real model acceptance check"]

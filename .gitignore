@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.code-review-graph/
+outputs/
+artifacts/
+/eval/readiness*.json
+/eval/manifests/
