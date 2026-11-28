@@ -1,4 +1,4 @@
-# ADR 08: durable attempts, Vertex throttles and spend stops
+# ADR 08: durable attempts, Vertex throttles and spend accounting
 
 ## Context
 
@@ -10,7 +10,7 @@ Fsync every attempt before transport, disable hidden SDK retries and distinguish
 
 **Vertex transient 429:** backoff 2/4/8/16/32 s in evaluation, 2/4 s live; honor a longer Retry-After. These attempts carry throttled=true, are excluded from the per-ticket ceiling, but every reservation counts toward --max-calls and any spend hold. Any per-day evidence, including mixed daily+minute payloads, stops immediately (exit 3), with no throttle backoff. This is not an unbounded loop; request caps remain effective. Legacy Developer API live quota defers and evaluation minute quota uses its bounded wait policy.
 
-Run-wide request cap checkpoints exit 4; paid spend refusal exit 5 happens before transport/attempt consumption. Evaluation preserves pending work for matching-identity resume. Terminal non-throttled per-ticket exhaustion writes an immutable unavailable output with its last factual reason so later jobs can progress. Ordinary run returns an outcome (including safe deferral), not evaluation's checkpoint exit convention.
+Run-wide request limit checkpoints exit 4. Evaluation preserves pending work for matching-identity resume. Terminal non-throttled per-ticket exhaustion writes an immutable unavailable output with its last factual reason so later jobs can progress. An ordinary ticket run returns a ticket outcome, including safe deferral. Exit 5 recorded monetary cap refusals before the cap was removed on 2026-11-27.
 
 ## Billing policy and implementation boundary
 
@@ -26,8 +26,8 @@ Invisible/unbounded retries; count capacity throttles as ordinary ticket failure
 
 ## Tradeoffs
 
-Crashes leave uncertain reservations held. Cache needs matching identity. Changed source/config requires a new run; corrupt ledgers fail closed. Local spend is not a provider-wide cap or billing receipt. No unconditional refund or exactly-once HTTP promise.
+Crashes leave uncertain reservations unsettled. Cache needs matching identity. Changed source or configuration requires a new run. Corrupt ledgers fail closed. Spend accounting covers attempts sent through this application. Provider billing and quotas apply independently.
 
 ## Revisit-when
 
-A production queue provides deadlines, cancellation and provider-specific policy; preserve explicit caps and auditable idempotency.
+A production queue provides deadlines, cancellation and provider-specific policy. Preserve request limits and auditable idempotency.

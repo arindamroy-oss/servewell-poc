@@ -13,7 +13,6 @@ from servewell.config import DATASET, ROOT, Settings, platform
 from servewell.intake import IncomingTicket, accept_json
 from servewell.itsm import ITSM
 from servewell.manifest import build_manifest, readiness
-from servewell.spend import SpendLedger
 from servewell.storage import fingerprint, read_events
 
 MODES = {"practice", "saved", "live"}
@@ -156,12 +155,6 @@ def new_run(state_parent: Path, mode: str):
         raise RequestError("The UI state path redirects outside its designated run directory.", 500)
     path.mkdir(parents=True, exist_ok=False)
     return run_id, path
-
-
-def spend_data(root=ROOT):
-    ledger = SpendLedger(root, readiness(root))
-    report = ledger.report()
-    return {k: report[k] for k in ("remaining_usd", "spend_cap_usd")}
 
 
 def _live_configuration(root):

@@ -75,7 +75,7 @@ uv run servewell eval report frozen-v8-vertex frozen-v8-vertex-edge
 
 ## Run live
 
-Use the [browser demo](docs/demo-ui-walkthrough.md) for the live presentation or the [PowerShell walkthrough](docs/walkthrough.md#separately-authorized-live-rehearsal) as the fallback. Both use the [live setup](docs/run-guide.md#live-vertex) with authorized Vertex credentials and matching readiness. Check the current ledger with `uv run servewell spend` before sending a fresh ticket. [Paid operations](docs/paid-runtime.md)
+Use the browser demo for Live or the PowerShell walkthrough as the fallback. Both require authorized Vertex credentials and matching readiness. ServeWell applies no monetary cap. `uv run servewell spend` reports local paid usage. Provider quotas and request limits still apply. [Browser demo](docs/demo-ui-walkthrough.md), [PowerShell walkthrough](docs/walkthrough.md#separately-authorized-live-rehearsal), [live setup](docs/run-guide.md#live-vertex), [paid operations](docs/paid-runtime.md)
 
 ## Evidence and navigation
 

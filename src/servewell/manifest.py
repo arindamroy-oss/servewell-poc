@@ -14,6 +14,7 @@ from .kb import CHUNKER_VERSION, kb_fingerprint
 from .outcome import OUTCOME_VERSION
 from .printer_policy import POLICY_VERSION
 from .prompts import PROMPT_VERSION, Resolution, SYSTEM_RESOLUTION, SYSTEM_TRIAGE, Triage
+from .spend import PAID_BILLING_FIELDS, validate_paid
 from .storage import atomic_json, fingerprint, safe_name
 
 
@@ -47,7 +48,6 @@ def readiness(root: Path = ROOT) -> dict:
     if "platform" in value and (not isinstance(value["platform"], dict) or value["platform"].get("name") not in {"gemini-api", "vertex"}):
         raise ValueError("Readiness platform must name gemini-api or vertex")
     if value["tier"] == "paid":
-        from .spend import validate_paid
         validate_paid(value)
     rpm = value["limits_measured"]["rpm"]
     if value["pacing_seconds"] < 1.25*60/rpm:
@@ -112,7 +112,7 @@ def build_manifest(settings: Settings | None = None, *, backend=None) -> dict:
     if "platform" in ready:  # absent on Gemini Developer API readiness, keeping older identities unchanged
         result["platform"] = ready["platform"]
     if ready["tier"] == "paid":
-        result["billing"] = {key: ready[key] for key in ("tier", "spend_cap_usd", "price_per_million", "pricing_source", "pricing_checked_at")}
+        result["billing"] = {key: ready[key] for key in PAID_BILLING_FIELDS}
     return result
 
 

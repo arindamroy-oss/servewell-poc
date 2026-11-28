@@ -1,7 +1,7 @@
 # Phase 2 runtime — fake-backend verification
 
 
-Dispatch 07 adds [paid readiness and cumulative spend accounting](paid-runtime.md). Exit 5 means spend_cap_reached before a paid attempt, with pending/resumable evaluation. Free manifests omit paid fields and unset thinking budget; historical records are preserved. The coordinator must measure the new model/readiness separately and account for any shared-project traffic outside this CLI.
+Dispatch 07 added paid readiness and cumulative spend accounting. Historical exit 5 recorded `spend_cap_reached` before a paid attempt. ServeWell removed the application monetary cap on 2026-11-27 and continues to account for each paid attempt. [Current paid operations](paid-runtime.md)
 
 Current configuration: timeout **60000 ms**, prompt **servewell-v3**, floor 1.0 and confidence 0.7. Official v8 runs on paid Vertex/global. Prior Phase 2 commands/defaults below are historical; read [evaluation](evaluation.md), [walkthrough](walkthrough.md) and current readiness instructions before copying generation commands. R13 sample gate passes; the timed rehearsal remains pending.
 

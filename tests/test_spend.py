@@ -1,5 +1,6 @@
 """Paid accounting with synthetic credentials, prices, transports and state only."""
 import json
+import sys
 from copy import deepcopy
 from types import SimpleNamespace
 
@@ -17,7 +18,7 @@ def paid(settings, monkeypatch):
     monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", "test-project")
     path = settings.root / "eval/readiness.json"
     record = json.loads(path.read_text())
-    record.update(tier="paid", model="gemini-3.6-flash", spend_cap_usd=10,
+    record.update(tier="paid", model="gemini-3.6-flash",
                   price_per_million={"input": .75, "output": 3.75},
                   pricing_source="https://aistudio.google.com/docs/pricing", pricing_checked_at="2026-11-13",
                   thinking_budget=1024)
@@ -49,8 +50,7 @@ def test_spend_ledger_rejects_events_for_another_project(paid):
     assert ledger.path.read_bytes() == before
 
 
-@pytest.mark.parametrize("field,value", [("spend_cap_usd", None), ("spend_cap_usd", 0), ("spend_cap_usd", 11),
-    ("spend_cap_usd", float("nan")), ("price_per_million", None), ("price_per_million", {"input": 1}),
+@pytest.mark.parametrize("field,value", [("price_per_million", None), ("price_per_million", {"input": 1}),
     ("price_per_million", {"input": -1, "output": 1}), ("pricing_source", ""),
     ("pricing_source", "not-a-url"), ("pricing_checked_at", "not-a-date"),
     ("thinking_budget", -1), ("thinking_budget", True)])
@@ -65,7 +65,7 @@ def test_paid_readiness_refuses_invalid(paid, field, value):
 def test_paid_identity_and_free_shape(paid):
     settings, ready = paid
     spec = build_manifest(settings)
-    assert spec["billing"]["tier"] == "paid" and spec["billing"]["spend_cap_usd"] == 10
+    assert spec["billing"] == {key: ready[key] for key in ("tier", "price_per_million", "pricing_source", "pricing_checked_at")}
     assert spec["generation"]["thinking_budget"] == 1024
     assert spec["generation"]["triage_max_output_tokens"] == 2048 + 1024
     free = deepcopy(ready)
@@ -78,22 +78,29 @@ def test_paid_identity_and_free_shape(paid):
     assert free_spec["generation"]["triage_max_output_tokens"] == 2048
 
 
+@pytest.mark.parametrize("legacy_cap", [None, 0, .00001, 100, "retired"])
+def test_legacy_cap_does_not_affect_billing_identity(paid, legacy_cap):
+    settings, ready = paid
+    spec = build_manifest(settings)
+    atomic_json(settings.root / "eval/readiness.json", {**ready, "spend_cap_usd": legacy_cap})
+    assert build_manifest(settings) == spec
+
+
 def test_shared_reservations_settlement_and_resume(paid):
-    from servewell.spend import SpendCapReached, SpendLedger
     settings, ready = paid
     ready["spend_cap_usd"] = .01
     ledger = SpendLedger(settings.root, ready)
     first = ledger.reserve(model=ready["model"], run_id="one", stage="triage", system="", content="", max_output_tokens=2000)
-    with pytest.raises(SpendCapReached):
-        SpendLedger(settings.root, ready).reserve(model=ready["model"], run_id="two", stage="triage", system="", content="", max_output_tokens=2000)
-    assert ledger.report()["reserved_uncompleted_usd"] == pytest.approx(.0075)
+    second = SpendLedger(settings.root, ready).reserve(model=ready["model"], run_id="two", stage="triage",
+        system="", content="", max_output_tokens=2000)
+    assert ledger.report()["reserved_uncompleted_usd"] == pytest.approx(.015)
     ledger.complete(first, usage={"prompt_token_count": 1000, "candidates_token_count": 100, "thoughts_token_count": 100}, http_status=200)
     ledger.complete(first, usage={}, http_status=200)  # settlement is idempotent
     report = SpendLedger(settings.root, ready).report()
-    assert report["charged_usd"] == pytest.approx(.0015) and report["reserved_uncompleted_usd"] == 0
-    assert report["request_count"] == report["completed_request_count"] == 1
-    second = ledger.reserve(model=ready["model"], run_id="two", stage="resolution", system="", content="", max_output_tokens=2000)
-    assert second != first and ledger.report()["request_count"] == 2
+    assert report["charged_usd"] == pytest.approx(.0015)
+    assert report["reserved_uncompleted_usd"] == pytest.approx(.0075)
+    assert report["request_count"] == 2 and report["completed_request_count"] == 1
+    assert second != first and report["per_run"]["two"]["reserved_uncompleted_usd"] == pytest.approx(.0075)
 
 
 @pytest.mark.parametrize("status,expected,assumption", [(200, .00375, "reserved_worst_case"),
@@ -109,10 +116,11 @@ def test_missing_usage_failsafe_and_explicit_5xx_assumption(paid, status, expect
     assert read_events(ledger.path)[-1]["billing_basis"] == assumption
 
 
-def install_fake_sdk(paid, monkeypatch, usage=None):
+def install_fake_sdk(paid, monkeypatch, usage=None, respond=answer):
     import servewell.llm as boundary
     _settings, ready = paid
     monkeypatch.setenv("SERVEWELL_LLM_BACKEND", "real")
+    monkeypatch.setenv("GOOGLE_GENAI_USE_VERTEXAI", "false")
     monkeypatch.setattr(boundary, "resolve_key", lambda root: SecretStr("synthetic"))
     monkeypatch.setattr(boundary, "key_fingerprint", lambda key: ready["key_fingerprint"])
     calls = []
@@ -121,13 +129,13 @@ def install_fake_sdk(paid, monkeypatch, usage=None):
         def close(self): pass
         def generate_content(self, **kwargs):
             calls.append(kwargs)
-            return SimpleNamespace(text=json.dumps(answer()), usage_metadata=SimpleNamespace(model_dump=lambda **kw: usage) if usage is not None else None)
+            return SimpleNamespace(text=json.dumps(respond()), usage_metadata=SimpleNamespace(model_dump=lambda **kw: usage) if usage is not None else None)
     monkeypatch.setattr(boundary.genai, "Client", Client)
     return boundary, calls
 
 
-def test_cap_refuses_before_transport_and_sdk_thinking_reaches_boundary(paid, monkeypatch):
-    from servewell.llm import LLM, ModelFailure
+def test_sdk_thinking_reaches_boundary(paid, monkeypatch):
+    from servewell.llm import LLM
     settings, ready = paid
     _boundary, calls = install_fake_sdk(paid, monkeypatch, {"prompt_token_count": 100, "candidates_token_count": 10, "thoughts_token_count": 30})
     spec = build_manifest(settings)
@@ -136,15 +144,6 @@ def test_cap_refuses_before_transport_and_sdk_thinking_reaches_boundary(paid, mo
         llm.request("X", "triage", {})
     assert calls[0]["config"].thinking_config.thinking_budget == 1024
     assert calls[0]["config"].max_output_tokens == 3072
-    ready["spend_cap_usd"] = .00001
-    atomic_json(settings.root / "eval/readiness.json", ready)
-    spec = build_manifest(settings)
-    manifest = {"name": "capped", "spec": spec, "hash": fingerprint(spec)}
-    with LLM(settings.root / "outputs/runs/capped", manifest, root=settings.root, max_calls=10) as llm:
-        with pytest.raises(ModelFailure) as error:
-            llm.request("Y", "triage", {})
-        assert error.value.reason == "spend_cap_reached" and error.value.exit_code == 5
-        assert llm.reserved == []
     assert len(calls) == 1
 
 
@@ -153,6 +152,9 @@ def test_probe_reserves_and_settles_same_ledger(paid, monkeypatch):
     from servewell.probe import probe_models
     from servewell.spend import SpendLedger
     settings, ready = paid
+    ready["spend_cap_usd"] = .00001
+    atomic_json(settings.root / "eval/readiness.json", ready)
+    monkeypatch.setenv("GOOGLE_GENAI_USE_VERTEXAI", "false")
     monkeypatch.setattr(probe, "resolve_key", lambda *a: SecretStr("synthetic"))
     monkeypatch.setattr(probe, "key_fingerprint", lambda key: ready["key_fingerprint"])
     class Client:
@@ -203,7 +205,7 @@ def test_frozen_v4_free_identity_only_source_hash_changes(settings, monkeypatch)
         manifest.load_frozen("v4", settings)  # matching source alone cannot bypass new guard/schema identity
 
 
-def test_paid_lock_and_interrupted_attempt_conserve_budget(paid, monkeypatch):
+def test_paid_lock_and_interrupted_attempt_preserve_accounting(paid, monkeypatch):
     from servewell.llm import LLM
     from servewell.spend import SpendLedger
     from servewell.storage import FileLock
@@ -238,29 +240,7 @@ def test_5xx_with_usage_is_charged_and_corruption_fails_closed(paid):
         ledger.report()
 
 
-def test_probe_cap_refusal_closes_client_and_calls_no_generation(paid, monkeypatch):
-    import servewell.probe as probe
-    from servewell.spend import SpendCapReached
-    settings, ready = paid
-    ready["spend_cap_usd"] = .00001
-    atomic_json(settings.root / "eval/readiness.json", ready)
-    monkeypatch.setattr(probe, "resolve_key", lambda *a: SecretStr("synthetic"))
-    monkeypatch.setattr(probe, "key_fingerprint", lambda k: ready["key_fingerprint"])
-    calls = []
-    class Client:
-        def __init__(self, **kw): self.models = self
-        def __enter__(self): return self
-        def __exit__(self, *a): calls.append("closed")
-        def list(self): return []
-        def generate_content(self, **kw): calls.append("HTTP forbidden")
-    with pytest.raises(SpendCapReached):
-        probe.probe_models(Client, models=[ready["model"]], root=settings.root)
-    assert calls == ["closed"]
-
-
 def test_estimate_and_spend_cli_offline(paid, monkeypatch, capsys):
-    import sys
-
     import servewell.runtime_cli  # noqa: F401 - preload before replacing Settings
     from servewell.cli import main
     settings, ready = paid
@@ -273,13 +253,13 @@ def test_estimate_and_spend_cli_offline(paid, monkeypatch, capsys):
         report = json.loads(capsys.readouterr().out)
         if "stage_counts" in report:
             assert report["stage_counts"] == {"triage": 308, "resolution": 52}
+            assert "scenario_fits_remaining_cap" not in report
         else:
-            assert report["charged_usd"] == 0 and report["remaining_usd"] == 10
+            assert report["charged_usd"] == 0 and report["application_spend_policy"] == "uncapped"
+        assert "remaining_usd" not in report and "spend_cap_usd" not in report
 
 
 def test_spend_cli_without_readiness_is_unavailable(settings, monkeypatch, capsys):
-    import sys
-
     import servewell.runtime_cli  # noqa: F401 - preload before replacing Settings
     from servewell.cli import main
     (settings.root / "eval/readiness.json").unlink()
@@ -290,26 +270,35 @@ def test_spend_cli_without_readiness_is_unavailable(settings, monkeypatch, capsy
     assert not (settings.root / "outputs/spend").exists()
 
 
-def test_spend_stop_is_resumable_unavailable(paid, monkeypatch):
-    from servewell.evaluation.report import recompute
-    from servewell.evaluation.runner import execute
-    from servewell.spend import SpendLedger
+def test_unseen_cli_reaches_provider_with_exhausted_legacy_cap(paid, seed_legacy_spend, monkeypatch, capsys):
+    from servewell.cli import main
+
     settings, ready = paid
-    ready["spend_cap_usd"] = .05
+    ready["spend_cap_usd"] = 9
     atomic_json(settings.root / "eval/readiness.json", ready)
-    install_fake_sdk(paid, monkeypatch, {"prompt_token_count": 100, "candidates_token_count": 10, "thoughts_token_count": 0})
-    spec = build_manifest(settings)
-    manifest = {"name": "resume-spend", "spec": spec, "hash": fingerprint(spec)}
+    original = seed_legacy_spend(ready, project="test-project", platform="gemini-api")
+    usage = {"prompt_token_count": 100, "candidates_token_count": 10, "thoughts_token_count": 30}
+    _, calls = install_fake_sdk(paid, monkeypatch, usage,
+        respond=lambda: {**answer(), "printer_issue": False, "inferred_category": "POS"})
+    monkeypatch.setattr("servewell.runtime_cli.Settings", lambda: settings)
+    description = "The POS froze while closing the first order at the west counter."
+    monkeypatch.setattr(sys, "argv", ["servewell", "run", "--text", description,
+        "--store", "SW-0007", "--category", "POS", "--priority", "P2", "--run-id", "uncapped-cli"])
+    main()
+    result = json.loads(capsys.readouterr().out)
+    assert result["ticket_id"].startswith("NEW-") and result["exit_code"] == 0
+    assert result["outcome"]["disposition"] == "triage_only_out_of_scope"
+    assert len(calls) == 1 and description in calls[0]["contents"]
+
     ledger = SpendLedger(settings.root, ready)
-    rid = ledger.reserve(model=ready["model"], run_id="in-flight", stage="triage", system="", content="", max_output_tokens=13000)
-    jobs = [{"ticket_id": "INC-00001", "task": "fresh", "gold": "l1_guided", "gold_docs": [], "baseline_history_route": "l1_guided", "pilot": False, "terminal_status": False}]
-    first = execute(jobs, manifest, run_id="resume-spend", max_calls=10, settings=settings, kind="routing-dev")
-    assert first["exit_code"] == 5 and first["completed"] == first["reserved_attempts"] == 0
-    report = recompute("resume-spend", settings.root)
-    assert report["pending_tickets"] == 1
-    ledger.complete(rid, usage={"prompt_token_count": 0, "candidates_token_count": 0}, http_status=200)
-    second = execute(jobs, manifest, run_id="resume-spend", max_calls=10, settings=settings, kind="routing-dev")
-    assert second["completed"] == 1 and second["exit_code"] == 0
+    assert ledger.path.read_bytes().startswith(original)
+    report = ledger.report()
+    assert report["request_count"] == 3 and report["completed_request_count"] == 2
+    assert report["reserved_uncompleted_usd"] == pytest.approx(.01)
+    actual = (100*.75 + 40*3.75)/1e6
+    assert report["actual_spend_usd"] == report["per_run"]["uncapped-cli"]["actual_spend_usd"] == pytest.approx(actual)
+    assert report["charged_usd"] == pytest.approx(12 + actual)
+    assert "spend_cap_usd" not in read_events(ledger.path)[-2]
 
 
 def test_paid_runs_accumulate_and_cache_adds_no_charge(paid, monkeypatch):
@@ -328,20 +317,6 @@ def test_paid_runs_accumulate_and_cache_adds_no_charge(paid, monkeypatch):
     assert report["actual_spend_usd"] == pytest.approx(2*(100*.75+40*3.75)/1e6)
 
 
-def test_probe_cap_exit_code_is_not_redacted_as_generic_failure(monkeypatch, capsys):
-    import sys
-
-    import servewell.probe
-    from servewell.cli import main
-    from servewell.spend import SpendCapReached
-    monkeypatch.setattr(servewell.probe, "probe_models", lambda **kw: (_ for _ in ()).throw(SpendCapReached()))
-    monkeypatch.setattr(sys, "argv", ["servewell", "probe-model", "--model", "synthetic"])
-    with pytest.raises(SystemExit) as error:
-        main()
-    assert error.value.code == 5
-    assert json.loads(capsys.readouterr().out) == {"exit_code": 5, "stop_reason": "spend_cap_reached"}
-
-
 def test_estimate_worst_case_arithmetic(paid):
     from servewell.evaluation.spend_estimate import estimate
     from servewell.storage import append_event
@@ -356,19 +331,40 @@ def test_estimate_worst_case_arithmetic(paid):
     assert report["worst_case_usd"] == pytest.approx(expected)
 
 
-def test_atomic_contenders_never_exceed_cap(paid):
+def test_concurrent_writer_can_retry_without_losing_reservations(paid, monkeypatch):
     from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
 
-    from servewell.spend import SpendCapReached, SpendLedger
+    import servewell.spend as spend
+
     settings, ready = paid
     ready["spend_cap_usd"] = .0075
-    def reserve(index):
+    ledger = SpendLedger(settings.root, ready)
+    entered, release = Event(), Event()
+
+    def pause_first_append(path, event):
+        if event.get("run_id") == "one":
+            entered.set()
+            assert release.wait(5)
+        append_event(path, event)
+
+    def reserve(run_id):
+        return SpendLedger(settings.root, ready).reserve(model=ready["model"], run_id=run_id,
+            stage="triage", system="", content="", max_output_tokens=2000)
+
+    monkeypatch.setattr(spend, "append_event", pause_first_append)
+    with ThreadPoolExecutor() as pool:
+        first = pool.submit(reserve, "one")
         try:
-            return SpendLedger(settings.root, ready).reserve(model=ready["model"], run_id=str(index), stage="triage", system="", content="", max_output_tokens=2000)
-        except (SpendCapReached, ValueError):
-            return None  # a live writer lock also refuses safely
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        results = list(pool.map(reserve, (1, 2)))
-    assert sum(r is not None for r in results) == 1
+            assert entered.wait(5)
+            with pytest.raises(ValueError, match="held by a live process"):
+                reserve("two")
+        finally:
+            release.set()
+        first_id = first.result()
+    second_id = reserve("two")
+    assert first_id != second_id and not ledger.lock_path.exists()
     report = SpendLedger(settings.root, ready).report()
-    assert report["remaining_usd"] == 0 and report["request_count"] == 1
+    assert report["reserved_uncompleted_usd"] == pytest.approx(.015)
+    assert report["request_count"] == 2 and report["completed_request_count"] == 0
+    assert set(report["per_run"]) == {"one", "two"}

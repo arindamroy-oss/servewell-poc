@@ -6,7 +6,7 @@ Open PowerShell in the folder containing `pyproject.toml` and the unpacked `repo
 |---|---|---|
 | **Practice** | Set `$env:SERVEWELL_LLM_BACKEND = 'fake:ok'` and follow the walkthrough | Fake inference, supplied dataset, and local approval state |
 | **Saved evidence** | Run `uv run servewell eval report frozen-v8-vertex frozen-v8-vertex-edge` with the inputs below | Saved Vertex outputs, replayed locally |
-| **Live Vertex** | Check paid readiness and budget, then set `$env:SERVEWELL_LLM_BACKEND = 'real'` | Authorized Vertex inference and local approval state |
+| **Live Vertex** | Verify paid readiness, then set `$env:SERVEWELL_LLM_BACKEND = 'real'` | Authorized Vertex inference and local approval state |
 
 ## Practice
 
@@ -40,14 +40,14 @@ The root [Ruff configuration](../ruff.toml) selects `E4`, `E7`, `E9` and `F`. Fr
 
 ## Live Vertex
 
-Use an existing authorized setup. In the private `.env` or process environment, set `GOOGLE_GENAI_USE_VERTEXAI=true`, `GOOGLE_CLOUD_PROJECT=<your-gcp-project-id>` using the authorized project, `GOOGLE_CLOUD_LOCATION=global` and `GOOGLE_API_KEY` to its private service-account-bound key. Keep the key out of console transcripts. The platform, model, key fingerprint and paid limits must match `eval/readiness.json`. The pinned SDK selects the global Vertex endpoint and charges the key’s project. [Paid readiness and operations](paid-runtime.md)
+Use an existing authorized setup. In the private `.env` or process environment, set `GOOGLE_GENAI_USE_VERTEXAI=true`, `GOOGLE_CLOUD_PROJECT=<your-gcp-project-id>` using the authorized project, `GOOGLE_CLOUD_LOCATION=global` and `GOOGLE_API_KEY` to its private service-account-bound key. Keep the key out of console transcripts. The platform, model and key fingerprint must match `eval/readiness.json`, which also supplies pricing and pacing. The pinned SDK selects the global Vertex endpoint and charges the key’s project. [Paid readiness and operations](paid-runtime.md)
 
 ```powershell
 uv run servewell budget
 uv run servewell spend
 ```
 
-`budget` shows planned request ceilings. `spend` reads the local ledger under a lock. Both are local checks. To send an authorized live ticket, set `$env:SERVEWELL_LLM_BACKEND = 'real'` in that PowerShell and use the [unseen-ticket command](walkthrough.md#1-4-min-unseen-printer-ticket) with a fresh run ID and the actual incident text. Return to `fake:ok` for practice.
+`budget` shows planned request ceilings. `spend` reads accumulated local charges and unfinished reservations under a lock. ServeWell applies no monetary cap. To send an authorized live ticket, set `$env:SERVEWELL_LLM_BACKEND = 'real'` in that PowerShell and use a fresh run ID and the actual incident text. Return to `fake:ok` for practice. [Unseen-ticket command](walkthrough.md#1-4-min-unseen-printer-ticket)
 
 ## Troubleshooting
 

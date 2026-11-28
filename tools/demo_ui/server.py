@@ -171,11 +171,6 @@ class Handler(BaseHTTPRequestHandler):
             return console.evidence.edge_result(ticket_id)
         if url.path == "/api/results":
             return console.evidence.results()
-        if url.path == "/api/spend":
-            try:
-                return runtime.spend_data()
-            except (ValueError, OSError, TypeError, KeyError):
-                raise RequestError("Readiness or the local spend ledger is unavailable.", 503) from None
         raise RequestError("This page does not exist.", 404)
 
     def _post(self):

@@ -18,7 +18,7 @@
       </fieldset>
     </div>
     <div id="mode-band" class="mode-band" data-mode="practice">
-      <div><strong id="mode-label">PRACTICE · offline</strong><span id="mode-description">simulated model; not a real prediction</span><span id="spend" hidden></span></div>
+      <div><strong id="mode-label">PRACTICE · offline</strong><span id="mode-description">simulated model; not a real prediction</span></div>
     </div>
     <nav class="navigation" aria-label="Console sections">
       <button type="button" data-view="run" aria-current="page">Run a ticket</button>
@@ -99,7 +99,7 @@
         <dl class="glossary">
           <dt>Practice</dt><dd>Run the full pipeline with a simulated model. Zero cost.</dd>
           <dt>Saved v8 result</dt><dd>Open a recorded model result with its original run ID. Zero cost. Approval updates a new local simulation.</dd>
-          <dt>Live Vertex</dt><dd>Run the current ticket through Gemini 3.1 Flash-Lite on paid Vertex. Review remaining spend and confirm before every run.</dd>
+          <dt>Live Vertex</dt><dd>Run the current ticket through Gemini 3.1 Flash-Lite on paid Vertex. Confirm before every run.</dd>
         </dl>
       </section>
       <section class="panel panel-body guide-block">
@@ -129,7 +129,7 @@ uv run --no-sync servewell show-ticket $result.ticket_id
 # Replace the placeholder with the exact action ID you chose above.
 uv run --no-sync servewell approve '&lt;action-id&gt;'
 uv run --no-sync servewell show-ticket $result.ticket_id</code></pre>
-        <p>For an authorized paid CLI run, confirm readiness and remaining spend, then set <code>$env:SERVEWELL_LLM_BACKEND = 'real'</code> and use a new run ID.</p>
+        <p>For an authorized paid CLI run, verify readiness, set <code>$env:SERVEWELL_LLM_BACKEND = 'real'</code> and use a new run ID. The spend command reports local paid usage.</p>
       </section>
     </section>
   </main>
@@ -137,8 +137,7 @@ uv run --no-sync servewell show-ticket $result.ticket_id</code></pre>
   <dialog id="live-confirm" aria-labelledby="live-title">
     <h2 id="live-title">Confirm paid Live run</h2>
     <p id="confirm-ticket"></p>
-    <p>Vertex may make up to three model requests for this ticket. It uses the shared spend cap.</p>
-    <p id="confirm-spend" class="muted"></p>
+    <p>This paid run may send up to three model requests for this ticket. ServeWell applies no monetary cap.</p>
     <div class="dialog-actions"><button id="live-cancel" class="secondary" type="button" autofocus>Cancel</button><button id="live-submit" class="danger" type="button">Confirm Live run</button></div>
   </dialog>
   <dialog id="edge-dialog" aria-labelledby="edge-title">

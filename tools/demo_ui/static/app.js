@@ -60,25 +60,11 @@ function clearCheck() {
   controls();
 }
 
-async function updateSpend() {
-  const spend = byId("spend");
-  spend.hidden = mode() !== "live";
-  if (spend.hidden) return;
-  spend.textContent = "Reading local spend…";
-  try {
-    const data = await api("spend");
-    if (mode() === "live") spend.textContent = `$${data.remaining_usd.toFixed(2)} remaining of $${data.spend_cap_usd.toFixed(2)}`;
-  } catch {
-    if (mode() === "live") spend.textContent = "Spend balance unavailable";
-  }
-}
-
-function setMode(refresh = true) {
+function setMode() {
   const active = mode();
   byId("mode-band").dataset.mode = active;
   byId("mode-label").textContent = {practice: "PRACTICE · offline", saved: "SAVED · zero cost", live: "LIVE · paid"}[active];
   byId("mode-description").textContent = {practice: "simulated model; not a real prediction", saved: "Recorded real-model output", live: settings.practice_only ? "Live disabled for this session" : "Gemini 3.1 Flash-Lite · confirmation required"}[active];
-  if (refresh) updateSpend();
   fields();
 }
 
@@ -260,7 +246,6 @@ async function runTicket(confirmed = false) {
   const {form, response} = checked;
   if (form.mode === "live" && !confirmed) {
     byId("confirm-ticket").textContent = `${response.projection.ticket_id} · ${form.task} intake`;
-    byId("confirm-spend").textContent = settings.practice_only ? "Live disabled for this session" : byId("spend").textContent;
     byId("live-confirm").showModal();
     return;
   }
@@ -282,7 +267,6 @@ async function runTicket(confirmed = false) {
   } finally {
     busy = false;
     controls();
-    if (form.mode === "live") updateSpend();
   }
 }
 
@@ -314,8 +298,8 @@ async function showEdges() {
     const data = await api("edge");
     if (edgeRevision !== started) return;
     const {numerator, denominator} = data.automated;
-    summary.textContent = `${numerator}/${denominator} automated checks pass. Record your own qualitative judgments separately.`;
-    const [table, body] = makeTable(["Ticket", "Author expectation", "Saved v8 outcome", "Automated check", "Owner judgment"]);
+    summary.textContent = `${numerator}/${denominator} checks pass against predefined expectations.`;
+    const [table, body] = makeTable(["Ticket", "Expected behavior", "Recorded result", "Check result"]);
     for (const row of data.rows) {
       const button = el("button", row.ticket_id, "inline-button");
       button.type = "button";
@@ -323,8 +307,7 @@ async function showEdges() {
       const expectation = objectView(row.expectation.required_behaviors);
       const outcome = row.outcome ? `${routeNames[row.outcome.final_route] || row.outcome.final_route} · ${dispositionNames[row.outcome.disposition] || row.outcome.disposition}` : row.error;
       const automated = row.automated ? row.automated.automated_checks_pass ? "Pass" : "Fail" : "Unavailable";
-      const owner = row.judgment?.judgment || "Unreviewed";
-      const tr = cells(body, [button, expectation, outcome, el("span", automated, automated.toLowerCase()), owner]);
+      const tr = cells(body, [button, expectation, outcome, el("span", automated, automated.toLowerCase())]);
       tr.dataset.ticket = row.ticket_id;
     }
     target.replaceChildren(table);
@@ -343,39 +326,11 @@ async function showEdge(row) {
     const result = await api(`edge/result?ticket_id=${encodeURIComponent(row.ticket_id)}`);
     if (!dialog.open || byId("edge-title").textContent !== row.ticket_id) return;
     const summary = el("section", undefined, "panel-body");
-    summary.append(el("h3", "Author expectation"), objectView(row.expectation.required_behaviors),
-      el("h3", "Automated checks"), objectView(row.automated?.checks));
+    summary.append(el("h3", "Expected behavior"), objectView(row.expectation.required_behaviors),
+      el("h3", "Check details"), objectView(row.automated?.checks));
     const recorded = el("section", undefined, "panel");
     renderResult(recorded, result);
-    const form = el("form", undefined, "panel-body judgment-form");
-    const decision = el("select");
-    [["", "Choose judgment"], ["agree", "Agree"], ["concern", "Concern"]].forEach(([value, label]) => {
-      const option = el("option", label); option.value = value; decision.append(option);
-    });
-    decision.value = row.judgment?.judgment || "";
-    const decisionLabel = el("label", "Owner judgment");
-    decisionLabel.append(decision);
-    const note = el("textarea");
-    note.maxLength = 2000;
-    note.rows = 3;
-    note.value = row.judgment?.note || "";
-    const noteLabel = el("label", "Note (optional)");
-    noteLabel.append(note);
-    const save = el("button", "Save judgment", "primary");
-    const status = el("p", undefined, "check-status");
-    status.setAttribute("role", "status");
-    form.append(el("h3", "Qualitative review"), decisionLabel, noteLabel, save, status);
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-      save.disabled = true;
-      try {
-        row.judgment = await api("edge/judgment", {ticket_id: row.ticket_id, judgment: decision.value, note: note.value});
-        status.textContent = "Judgment saved locally";
-        showEdges();
-      } catch (error) { status.textContent = error.message; }
-      finally { save.disabled = false; }
-    });
-    detail.replaceChildren(summary, recorded, form);
+    detail.replaceChildren(summary, recorded);
   } catch (error) { detail.replaceChildren(el("p", error.message, "error")); }
 }
 
@@ -469,7 +424,7 @@ async function start() {
       card.append(el("p", `${modeNames[item.mode]} · ${item.task}`, "meta"), el("h2", item.title), el("p", item.description), button);
       byId("scenarios").append(card);
     }
-    setMode(false);
+    setMode();
   } catch (error) { setError(error.message); }
 }
 

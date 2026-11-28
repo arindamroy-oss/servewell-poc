@@ -34,7 +34,7 @@ Source paths below are relative to [src/servewell/](../src/servewell/).
 
 - **Intake and retrieval.** `intake.py` projects allowed fields. `history.py` bounds cross-ticket lookups by time. `retrieval.py` caps assembled KB context at an estimated 6,000 tokens. `outcome.py` applies scope, missing-asset and low-retrieval-support rules before resolution. Low model confidence adds a review flag.
 - **Grounding and audience.** `guardrails.py` checks citations, technical claims and package completeness. `facts.py`, `impact.py` and `escalation_criteria.py` verify attempts, quoted impact and escalation basis. `printer_policy.py`, `paper_sequence.py`, `power_sequence.py` and `requester.py` enforce printer policy, sequencing and staff-facing rendering.
-- **Execution and audit.** `manifest.py`, `llm.py`, `quota.py` and `spend.py` bind model identity, classify failures and bound attempts and cost. `itsm.py` applies an approved action once to the local ticket state and recovers approved work after interruption. `audit.clean` excludes named secret and label fields, so free-text traces still require private handling.
+- **Execution and audit.** `manifest.py`, `llm.py`, `quota.py` and `spend.py` bind model identity, classify failures, bound attempts and record paid cost. `itsm.py` applies an approved action once to the local ticket state and recovers approved work after interruption. `audit.clean` excludes named secret and label fields, so free-text traces still require private handling.
 
 Keep responsibilities focused and route/action decisions in code. Ticket inference enters through `LLM.request`. The workflow never sends actions to a real ITSM system.
 

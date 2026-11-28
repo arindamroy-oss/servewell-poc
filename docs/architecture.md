@@ -42,9 +42,9 @@ flowchart LR
 
 [`agent.py`](../src/servewell/agent.py) loads resources once per Runtime instance. [`retrieval.py`](../src/servewell/retrieval.py) ranks immutable sections and adds escalation/SOP context separately from raw ranking. [`llm.py`](../src/servewell/llm.py) owns pacing, durable attempts and cache. [`citations.py`](../src/servewell/citations.py) maps request-local labels to stable chunk IDs. No service, watcher or vector database runs here.
 
-The answering boundary is Vertex AI at the projectless global aiplatform.googleapis.com endpoint (SDK enterprise=True, pinned against ambient endpoint switches). The restricted service-account-bound key determines the billing project. Readiness and manifest record platform={name: vertex, project: <your-gcp-project-id>, location: global}, model/key fingerprint and billing cap/prices. Both probe and LLM reject a platform mismatch. Only global is supported; there is no endpoint fallback. The fake backend never sends generation traffic. [ADR 04](decisions/04-model.md) explains the switch; [ADR 08](decisions/08-failure-handling.md) covers throttles and spend.
+The answering boundary is Vertex AI at the projectless global aiplatform.googleapis.com endpoint (SDK enterprise=True, pinned against ambient endpoint switches). The restricted service-account-bound key determines the billing project. Readiness and manifest record platform={name: vertex, project: <your-gcp-project-id>, location: global}, model, key fingerprint and pricing. Both probe and LLM reject a platform mismatch. Only global is supported. The fake backend sends no generation traffic. [Model decision](decisions/04-model.md), [throttles and spend](decisions/08-failure-handling.md)
 
-Resources/SDK client are owned per Runtime invocation, not per ticket. Per attempt, the request and paid-spend ledgers reserve before send; spend holds persist across runs and crashes. The official manifest fixes the identity; docs/report replay cannot change it.
+Each Runtime invocation owns its resources and SDK client. The request and paid-spend ledgers reserve before each paid attempt. The spend ledger tracks unsettled costs across runs and crashes. ServeWell applies no cumulative monetary cap. The official manifest fixes the identity for frozen runs and report replay.
 
 ## One ticket
 

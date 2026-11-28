@@ -3,6 +3,7 @@ import shutil
 import pytest
 
 from servewell.config import ROOT, Settings
+from servewell.storage import append_event
 
 
 def pytest_addoption(parser):
@@ -35,3 +36,18 @@ def state_root(tmp_path, monkeypatch):
 @pytest.fixture
 def settings(state_root):
     return Settings(root=state_root)
+
+
+@pytest.fixture
+def seed_legacy_spend(state_root):
+    def seed(ready, *, project, platform):
+        path = state_root / "outputs/spend/ledger.jsonl"
+        for reservation_id, amount in (("settled", "12"), ("unfinished", "0.01")):
+            append_event(path, {"event": "spend_reserved", "reservation_id": reservation_id,
+                "project_id": project, "platform": platform, "model": ready["model"],
+                "run_id": "historical", "stage": "resolution", "prices": ready["price_per_million"],
+                "reserved_usd": amount, "spend_cap_usd": "9"})
+        append_event(path, {"event": "spend_completed", "reservation_id": "settled", "project_id": project,
+            "charged_usd": "12", "billing_basis": "reserved_worst_case", "http_status": None, "usage": {}})
+        return path.read_bytes()
+    return seed

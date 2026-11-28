@@ -22,12 +22,12 @@ The mode switch stays visible in every section. **Practice** uses the real workf
 2. Run it in Practice. Read the actual route and draft, then show the completed and skipped stages. Open **Sources and citations** or **SLA deadlines** if asked. Click **Approve · Requester reply** and show the simulated ticket's version increase.
 3. Load **Blank receipts · INC-00248**. Open the Saved v8 snapshot and show the original `frozen-v8-vertex` run. The Fresh record for the same ID deferred. Use the task and source shown in the console when describing the result.
 4. Load **Undocumented system · INC-00089** and **False asset · INC-00180** for the fixed handoff and clarification paths. Use **Simulated provider quota** for a safe deferral. Diagnostics and the draft remain available in the result. Approve only the exact action you intend to demonstrate.
-5. Open **Edge cases** to show the 36 author expectations and the saved automated score of 31/36. Click a ticket to see its full output, then optionally choose **Agree** or **Concern**, add a note and save. Owner judgments persist separately under `outputs/ui-practice/edge-judgments/`. **Results** shows routing baselines, confidence intervals, unsafe L1, delivery, independent draft reviews and the matched model trial. **Guide** provides the plain-language flow and PowerShell fallback.
+5. Open **Edge cases** to inspect the saved checks. Each row shows Ticket, Expected behavior, Recorded result and Check result. Click a ticket to inspect its expected behavior, check details and saved output. Personal review controls are omitted from the presentation screen. **Results** shows the saved evaluation summaries. **Guide** provides the plain-language flow and PowerShell fallback.
 
 ## Present a new panel ticket
 
-1. Use the primary launch command. Choose **Live Vertex** and confirm the paid mode and spend balance at the top before pasting the panel's ticket as free text or one JSON object. Include only metadata the panel supplied. Paste uses Fresh intake.
-2. Click **Check ticket**, show the submitted facts, then click **Run ticket** and read the paid confirmation. Confirm once. The current ticket can spend up to three runtime attempts within the existing cap.
+1. Use the primary launch command. Choose **Live Vertex** and check the paid mode at the top before pasting the panel's ticket as free text or one JSON object. Include only metadata the panel supplied. Paste uses Fresh intake.
+2. Click **Check ticket**, show the submitted facts, then click **Run ticket** and read the paid confirmation. Confirm once. The console allows up to three model requests for the ticket. ServeWell applies no monetary cap.
 3. Show the actual route, disposition and draft or handoff. If useful, open the source citations, SLA deadlines and raw result. Point to the simulated action and its version change after explicit approval.
 4. If the ticket defers, say what made the draft unavailable, then state what human support should check next. For example, when a guard removes an unsupported escalation claim, show the missing evidence and explain that human support will take the case. A provider or quota failure stays visible in Live mode. Use a labelled Saved scenario if you need to show a recorded example afterward.
 
@@ -45,4 +45,4 @@ Headed Chrome exercised Practice, Saved v8, Live and the five console sections o
 | `ui-l-e3abbb6738c14e33bb4f` | INC-00089. L2 fixed-template specialist handoff. | 1 | 2.453 s | 0.00173775 |
 | `ui-l-01c096dda41249faa3cf` | New POS ticket. Final route `l1_guided` with disposition `triage_only_out_of_scope`. | 1 | 2.578 s | 0.00198700 |
 
-The `servewell spend` reports recorded $0.008922 in charges across the three runs. The remaining balance went from $2.61253430 to $2.60361230. These are three observed outcomes. A timed rehearsal and panel-supplied tickets still need presenter verification. Provider auth and quota errors and cap refusal were verified offline with stubs.
+The `servewell spend` reports recorded $0.008922 in charges across the three runs. Under the policy in use on 2026-11-20, the remaining balance went from $2.61253430 to $2.60361230. A timed rehearsal and panel-supplied tickets still need presenter verification. The 2026-11-27 uncapped runtime was exercised offline with provider stubs for success, auth refusal, quota and server failure.

@@ -12,7 +12,7 @@ from .fake_backend import FakeBackend
 from .manifest import backend_name, bind_run, generation_readiness
 from .prompts import Resolution, Triage, render
 from .quota import classify_quota
-from .spend import SpendLedger, SpendCapReached
+from .spend import PAID_BILLING_FIELDS, SpendLedger
 from .storage import FileLock, append_event, atomic_json, fingerprint, read_events
 
 
@@ -56,7 +56,7 @@ class LLM:
         self.ready = generation_readiness(root, self.backend)
         if manifest["spec"]["backend"] != self.backend:
             raise ValueError("Backend differs from manifest")
-        expected_billing = {key: self.ready[key] for key in ("tier", "spend_cap_usd", "price_per_million", "pricing_source", "pricing_checked_at")} if self.ready["tier"] == "paid" else None
+        expected_billing = {key: self.ready[key] for key in PAID_BILLING_FIELDS} if self.ready["tier"] == "paid" else None
         if manifest["spec"].get("billing") != expected_billing:
             raise ValueError("Paid/free readiness differs from frozen billing identity")
         self.vertex = self.ready.get("platform", {}).get("name") == "vertex"
@@ -169,13 +169,8 @@ class LLM:
             attempt = len(all_ticket_attempts)+1
             spend_id = None
             if self.spend:
-                try:
-                    spend_id = self.spend.reserve(model=self.ready["model"], run_id=self.run_dir.name, stage=stage,
-                        system=system, content=content, max_output_tokens=max_tokens)
-                except SpendCapReached:
-                    append_event(self.ledger, {"event": "spend_cap_reached", "ticket_id": ticket_id,
-                        "stage": stage, "http_request": False, "backend": self.backend})
-                    raise ModelFailure("spend_cap_reached", exit_code=5) from None
+                spend_id = self.spend.reserve(model=self.ready["model"], run_id=self.run_dir.name, stage=stage,
+                    system=system, content=content, max_output_tokens=max_tokens)
             reservation = {"event": "attempt_reserved", "fingerprint": key, "ticket_id": ticket_id,
                            "stage": stage, "attempt": attempt, "retry": retry, "at": self.clock(),
                            "backend": self.backend, "http_request_planned": self.backend == "real",

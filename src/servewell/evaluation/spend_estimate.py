@@ -3,7 +3,7 @@ from collections import defaultdict
 from decimal import Decimal
 from math import ceil
 
-from ..spend import SpendLedger, cost_usd, prices_for
+from ..spend import cost_usd, prices_for
 from ..storage import read_events, safe_name
 
 
@@ -50,11 +50,9 @@ def estimate(settings, *, run_kind, model, thinking, from_runs):
     # Nonpilot: at most one triage retry. Pilot: one retry in the costlier stage.
     nonpilot = counts["triage"]-counts["resolution"]
     worst += ceilings["triage"]*nonpilot + max(ceilings.values())*counts["resolution"]
-    current = SpendLedger(settings.root, ready).report()
     return {"run_kind": run_kind, "model": model, "thinking_budget": thinking, "prices_per_million": prices,
         "from_runs": list(from_runs), "stage_counts": counts, "stage_usage": stage_details,
         "expected_usd": float(expected), "worst_case_usd": float(max(expected, worst)),
         "pricing_source": ready.get("pricing_source", "https://aistudio.google.com/docs/pricing"),
         "pricing_checked_at": ready.get("pricing_checked_at", "2026-11-13"),
-        "remaining_usd": current["remaining_usd"], "scenario_fits_remaining_cap": max(expected, worst) <= Decimal(str(current["remaining_usd"])),
         "assumptions": "Expected: measured mean input/visible output plus full requested thinking budget; worst scenario: observed input peak +20%, configured total-output limits, and one retry per ticket. Not a bound on unseen input lengths or a billing quote; each actual paid attempt is separately reserved."}

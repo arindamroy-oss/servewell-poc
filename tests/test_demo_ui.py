@@ -5,14 +5,16 @@ import json
 import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
+from types import SimpleNamespace
 
 import pytest
-from google.genai.errors import ClientError
+from google.genai.errors import ClientError, ServerError
 from pydantic import SecretStr
 
 from servewell.config import ROOT, key_fingerprint
 from servewell.fake_backend import FakeBackend
 from servewell.itsm import ITSM
+from servewell.spend import SpendLedger
 from servewell.storage import atomic_json, read_events
 
 sys.path.insert(0, str(ROOT))
@@ -205,40 +207,99 @@ def live_setup(state_root, monkeypatch):
     return llm, path, data
 
 
-@pytest.mark.parametrize("provider_code,expected", [(401, "llm_server_error"), (429, "llm_quota")])
-def test_live_uses_shared_reservation_and_reports_provider_failure(live_setup, state_root, monkeypatch, provider_code, expected):
-    llm, _, data = live_setup
-    calls = []
-
-    def fail(client, **kwargs):
-        calls.append(kwargs)
-        if provider_code == 429:
-            return FakeBackend("quota").generate("triage", {}, None)
-        raise ClientError(provider_code, {"error": {"code": provider_code, "message": "synthetic access refusal"}})
-
-    monkeypatch.setattr(llm, "generate_content", fail)
-    checked = runtime.check_input(form(mode="live"), Evidence())
-    run_id, run_root = runtime.new_run(state_root / "ui", "live")
-    result = runtime._generate(checked.ticket, checked.task, run_id, run_root, config_root=state_root)
-    assert calls and result["result"]["outcome"]["failure_reason"] == expected
-    assert result["auth_status"] == (401 if provider_code == 401 else None)
-    ledger = runtime.SpendLedger(state_root, data)
-    assert run_id in ledger.report()["per_run"]
-    assert not (run_root / "outputs/spend").exists()
-    assert not (state_root / "outputs/llm_cache").exists()
-    assert (run_root / "outputs/runs" / run_id / "requests.jsonl").is_file()
-
-
-def test_live_cap_key_and_readiness_fail_closed(live_setup, state_root, monkeypatch):
+@pytest.mark.parametrize("provider_code,expected,attempts", [
+    (200, "none", 1), (401, "llm_server_error", 1), (429, "llm_quota", 1), (503, "llm_server_error", 2),
+])
+def test_live_http_reaches_provider_with_exhausted_legacy_cap(
+    ui, live_setup, state_root, seed_legacy_spend, monkeypatch, provider_code, expected, attempts,
+):
     llm, path, ready = live_setup
-    monkeypatch.setattr(llm, "generate_content", lambda *_a, **_k: pytest.fail("Provider must not be invoked"))
     ready["spend_cap_usd"] = .000001
     atomic_json(path, ready)
+    original = seed_legacy_spend(ready, project="synthetic", platform="vertex")
+    ledger = SpendLedger(state_root, ready)
+    description = "The POS screen froze when we tried to reopen the last order at the pickup counter."
+    calls = []
+
+    def provider(client, **kwargs):
+        assert description in kwargs["contents"]
+        assert read_events(ledger.path)[-1]["event"] == "spend_reserved"
+        calls.append(kwargs)
+        if provider_code == 200:
+            return SimpleNamespace(text=json.dumps({"inferred_category": "POS", "printer_issue": False,
+                "model_route": "l1_guided", "confidence": .8, "rationale": "Synthetic triage"}),
+                usage_metadata=SimpleNamespace(model_dump=lambda **kw: {
+                    "prompt_token_count": 100, "candidates_token_count": 10}))
+        if provider_code == 429:
+            return FakeBackend("quota").generate("triage", {}, None)
+        error = ServerError if provider_code == 503 else ClientError
+        raise error(provider_code, {"error": {"code": provider_code, "message": "synthetic provider failure"}})
+
+    # Run the same child pipeline against a temporary config root in-process so the fake SDK is shared.
+    monkeypatch.setattr(runtime, "run_pipeline", lambda checked, run_id, run_root:
+        runtime._generate(checked.ticket, checked.task, run_id, run_root, config_root=state_root))
+    monkeypatch.setattr(llm, "generate_content", provider)
+    request = form(mode="live", input=description, metadata={"store_id": "SW-0007", "category": "POS", "priority": "P2"})
+    with Server(ui, port=0) as server:
+        thread = threading.Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            origin = f"http://127.0.0.1:{server.server_port}"
+            conn = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=6)
+            headers = {"Content-Type": "application/json", "Origin": origin}
+            if provider_code == 200:
+                conn.request("GET", "/")
+                page = conn.getresponse()
+                assert page.status == 200
+                html = page.read().decode()
+                assert 'id="spend"' not in html and 'id="confirm-spend"' not in html
+                assert "ServeWell applies no monetary cap." in html
+                conn.request("GET", "/api/spend")
+                removed = conn.getresponse()
+                assert removed.status == 404
+                removed.read()
+            conn.request("POST", "/api/check", json.dumps(request), headers)
+            checked = conn.getresponse()
+            assert checked.status == 200 and not calls
+            preview = json.loads(checked.read())
+            assert preview["attempts"] == 0 and preview["confirmation"]
+            conn.request("POST", "/api/run", json.dumps({"form": request, "token": preview["token"],
+                "confirmation": preview["confirmation"]}), headers)
+            response = conn.getresponse()
+            result = json.loads(response.read())
+            assert response.status == 200, result
+            conn.close()
+        finally:
+            server.shutdown()
+            thread.join(5)
+
+    outcome = result["result"]["outcome"]
+    assert outcome["failure_reason"] == expected
+    assert outcome["disposition"] == ("triage_only_out_of_scope" if provider_code == 200 else "deferred_to_human")
+    assert len(calls) == result["attempts"] == attempts
+    assert result["result"]["ticket_id"].startswith("NEW-")
+    assert result["auth_status"] == (401 if provider_code == 401 else None)
+    run_id = result["run_id"]
+    assert ledger.path.read_bytes().startswith(original)
+    report = ledger.report()
+    run_spend = report["per_run"][run_id]
+    assert run_spend["request_count"] == run_spend["completed_request_count"] == attempts
+    assert report["request_count"] == attempts + 2 and report["completed_request_count"] == attempts + 1
+    assert report["reserved_uncompleted_usd"] == pytest.approx(.01)
+    assert run_spend["reserved_uncompleted_usd"] == 0
+    assert run_spend["actual_spend_usd"] == pytest.approx(.00004 if provider_code == 200 else 0)
+    assert (run_spend["charged_usd"] > 0) == (provider_code in (200, 401))
+    run_root = ui.state_parent / "ui-live/runs" / run_id
+    assert not (run_root / "outputs/spend").exists()
+    assert not (state_root / "outputs/llm_cache").exists()
+    events = read_events(run_root / "outputs/runs" / run_id / "requests.jsonl")
+    assert len([e for e in events if e["event"] == "attempt_completed" and e["http_status"] == provider_code]) == attempts
+
+
+def test_live_key_and_readiness_fail_closed(live_setup, state_root, monkeypatch):
+    llm, path, _ = live_setup
+    monkeypatch.setattr(llm, "generate_content", lambda *_a, **_k: pytest.fail("Provider must not be invoked"))
     checked = runtime.check_input(form(mode="live"), Evidence())
-    run_id, run_root = runtime.new_run(state_root / "ui", "live")
-    result = runtime._generate(checked.ticket, checked.task, run_id, run_root, config_root=state_root)
-    assert result["result"]["outcome"]["failure_reason"] == "spend_cap_reached"
-    assert not (state_root / "outputs/spend/ledger.jsonl").is_file()
     monkeypatch.setenv("GOOGLE_API_KEY", "other-synthetic-key")
     run_id, run_root = runtime.new_run(state_root / "ui", "live")
     with pytest.raises(runtime.RequestError, match="authentication unavailable"):
@@ -246,6 +307,7 @@ def test_live_cap_key_and_readiness_fail_closed(live_setup, state_root, monkeypa
     path.unlink()
     with pytest.raises(runtime.RequestError, match="readiness"):
         runtime._generate(checked.ticket, checked.task, run_id, run_root, config_root=state_root)
+    assert not (state_root / "outputs/spend/ledger.jsonl").is_file()
 
 
 def test_http_origin_and_body_limit(ui):

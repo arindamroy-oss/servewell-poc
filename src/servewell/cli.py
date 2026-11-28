@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from .evaluation.split import write_split
-from .spend import SpendCapReached, SpendUnavailable
+from .spend import SpendUnavailable
 
 
 def main() -> None:
@@ -85,9 +85,6 @@ def main() -> None:
             print(f"Error: {error}", file=sys.stderr)
             raise SystemExit(2) from None
         print(json.dumps({"status": "unavailable", "reason": str(error)}))
-    except SpendCapReached:
-        print(json.dumps({"stop_reason": "spend_cap_reached", "exit_code": 5}))
-        raise SystemExit(5) from None
     except (ValueError, FileExistsError, OSError) as error:
         message = f"model probe failed ({type(error).__name__}); details redacted" if args.command == "probe-model" else str(error)
         print(f"Error: {message}", file=sys.stderr)

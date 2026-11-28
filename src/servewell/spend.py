@@ -9,14 +9,9 @@ from urllib.parse import urlparse
 from .config import _setting
 from .storage import FileLock, append_event, read_events
 
-HARD_CAP_USD = Decimal("10")
+PAID_BILLING_FIELDS = ("tier", "price_per_million", "pricing_source", "pricing_checked_at")
 PRICES = {"gemini-3.6-flash": {"input": .75, "output": 3.75},
           "gemini-3.1-flash-lite": {"input": .25, "output": 1.50}}
-
-
-class SpendCapReached(Exception):
-    reason = "spend_cap_reached"
-    exit_code = 5
 
 
 class SpendUnavailable(ValueError):
@@ -34,8 +29,6 @@ def money(value):
 
 
 def validate_paid(ready):
-    cap = money(ready.get("spend_cap_usd"))
-    if not 0 < cap <= HARD_CAP_USD: raise ValueError("Paid spend_cap_usd must be >0 and <=10")
     prices = ready.get("price_per_million")
     if not isinstance(prices, dict) or set(prices) != {"input", "output"}:
         raise ValueError("Paid readiness requires input/output price_per_million")
@@ -75,7 +68,6 @@ class SpendLedger:
         if not isinstance(project, str) or not project.strip():
             raise SpendUnavailable("Spend unavailable: supply a project in Vertex readiness or local configuration")
         self.project_id = project
-        self.cap = min(money(ready.get("spend_cap_usd", 10)), HARD_CAP_USD)
         self.path = root / "outputs/spend/ledger.jsonl"
         self.lock_path = self.path.parent / ".lock"
 
@@ -99,17 +91,13 @@ class SpendLedger:
         estimated_input = math.ceil((len(system) + len(content))*Decimal("0.3"))
         worst = cost_usd(estimated_input, max_output_tokens, prices)
         with FileLock(self.lock_path):
-            reservations, completed = self._records()
-            committed = sum((money(completed[r]["charged_usd"] if r in completed else e["reserved_usd"])
-                             for r, e in reservations.items()), Decimal(0))
-            if committed + worst > self.cap:
-                raise SpendCapReached("spend_cap_reached: paid attempt refused before transport")
+            self._records()  # Validate the journal before appending a paid attempt.
             rid = uuid.uuid4().hex
             append_event(self.path, {"event": "spend_reserved", "reservation_id": rid, "project_id": self.project_id,
                 "platform": self.ready.get("platform", {"name": "gemini-api"})["name"],
                 "model": model, "run_id": run_id, "stage": stage, "estimated_input_tokens": estimated_input,
                 "max_output_tokens_including_thinking": max_output_tokens, "prices": prices,
-                "reserved_usd": str(worst), "spend_cap_usd": str(self.cap)})
+                "reserved_usd": str(worst)})
             return rid
 
     def complete(self, reservation_id, *, usage, http_status):
@@ -147,9 +135,7 @@ class SpendLedger:
             groups = defaultdict(list)
             for rid, event in reservations.items(): groups[event[key]].append((rid, event))
             result["per_" + ("run" if key == "run_id" else key)] = {name: aggregate(items) for name, items in groups.items()}
-        result.update(project_id=self.project_id, spend_cap_usd=float(self.cap),
-            remaining_usd=float(self.cap-sum((money(completed[r]["charged_usd"] if r in completed else e["reserved_usd"])
-                                            for r, e in reservations.items()), Decimal(0))),
+        result.update(project_id=self.project_id, application_spend_policy="uncapped",
             unbilled_assumed_requests=sum(e["billing_basis"] == "unbilled_assumed" for e in completed.values()))
         result["scope"] = "Local POC-dispatched paid attempts only; reconcile untracked shared-project clients separately"
         return result
