@@ -7,13 +7,14 @@ import subprocess
 import sys
 import uuid
 from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 
 from servewell.config import DATASET, ROOT, Settings, platform
 from servewell.intake import IncomingTicket, accept_json
 from servewell.itsm import ITSM
 from servewell.manifest import build_manifest, readiness
-from servewell.storage import fingerprint, read_events
+from servewell.storage import FileLock, fingerprint, read_events
 
 MODES = {"practice", "saved", "live"}
 MODEL = "gemini-3.1-flash-lite"
@@ -196,7 +197,28 @@ def _generate(ticket, task, run_id, run_root, *, config_root=ROOT):
     events = read_events(run_dir / "requests.jsonl")
     auth_status = next((e["http_status"] for e in reversed(events) if e.get("http_status") in (401, 403)), None)
     attempts = [e for e in events if e.get("event") == "attempt_reserved"]
-    return {"result": result, "attempts": len(attempts), "auth_status": auth_status}
+    return {"result": result, "attempts": len(attempts), "auth_status": auth_status,
+            "cost_usd": run_cost_usd(config_root, run_id) if live else None}
+
+
+def run_cost_usd(config_root, run_id):
+    """Return only this run's settled charges, without account or project fields."""
+    path = config_root / "outputs/spend/ledger.jsonl"
+    if not path.is_file():
+        return None
+    try:
+        with FileLock(path.parent / ".lock"):
+            events = read_events(path)
+        reservations = {event["reservation_id"] for event in events
+                        if event.get("event") == "spend_reserved" and event.get("run_id") == run_id}
+        settled = {event["reservation_id"]: event for event in events
+                   if event.get("event") == "spend_completed" and event.get("reservation_id") in reservations}
+        if not reservations or reservations != settled.keys():
+            return None
+        return float(sum((Decimal(event["charged_usd"]) for event in settled.values()), Decimal(0)))
+    except (OSError, ValueError, KeyError, ArithmeticError):
+        return None
+
 
 
 def run_pipeline(checked, run_id, run_root):

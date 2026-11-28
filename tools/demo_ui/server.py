@@ -98,7 +98,8 @@ class Console:
                 self.current = (run_id, root, ticket_id, scoped)
             return {"mode": checked.mode, "run_id": run_id, "result": result, "provenance": provenance,
                     "actions": list(scoped.values()), "stages": runtime.stages(result),
-                    "attempts": outcome["attempts"], "auth_status": outcome["auth_status"]}
+                    "attempts": outcome["attempts"], "auth_status": outcome["auth_status"],
+                    "cost_usd": outcome.get("cost_usd")}
         finally:
             with self.lock:
                 self.running = False

@@ -43,9 +43,9 @@
             <label id="text-field"><span id="text-label">Ticket description</span><textarea id="ticket-text" rows="6" placeholder="Paste the ticket as reported by the store."></textarea></label>
             <label id="dataset-field" hidden>Dataset ticket ID<input id="ticket-id" placeholder="INC-00248" autocomplete="off" maxlength="9"></label>
             <div id="metadata" class="fields">
-              <label>Store <span class="optional">optional</span><input id="store" placeholder="SW-0007" maxlength="120"></label>
-              <label>Asset <span class="optional">optional</span><input id="asset" placeholder="PRN-0007-P1" maxlength="120"></label>
-              <label>Priority<select id="priority"><option value="">Unspecified</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select></label>
+              <label>Store <span class="optional">optional</span><input id="store" placeholder="e.g. SW-0007" maxlength="120"></label>
+              <label>Asset <span class="optional">optional</span><input id="asset" placeholder="e.g. PRN-0007-P1" maxlength="120"></label>
+              <label>Priority<select id="priority"><option value="">Unspecified</option><option value="P1">P1 · Critical</option><option value="P2">P2 · High</option><option value="P3">P3 · Medium</option><option value="P4">P4 · Low</option></select></label>
               <label>Category<select id="category"><option value="">Unspecified</option><option>Printers</option><option>POS</option><option>Wi-Fi / Network</option><option>Online Orders</option><option>Soft Serve</option><option>Kiosks</option></select></label>
             </div>
             <label>Intake task<select id="task"><option value="fresh">Fresh · as first reported</option><option value="snapshot">Snapshot · includes historical context</option></select></label>
@@ -57,7 +57,7 @@
         <div class="run-output">
           <section class="panel" id="preview" aria-live="polite">
             <header class="panel-header"><h2>Check preview</h2></header>
-            <div id="preview-content" class="panel-body"><p class="muted">Check a ticket to preview what the runtime will receive.</p></div>
+            <div id="preview-content" class="panel-body"><p class="muted">Check a ticket to preview what the workflow will receive.</p></div>
           </section>
           <section id="run-result" class="panel result-panel" aria-live="polite" hidden></section>
           <section id="approval" class="panel" aria-live="polite" hidden></section>
@@ -83,7 +83,7 @@
     </section>
 
     <section id="view-guide" class="reading" hidden>
-      <h1>Presenter guide</h1>
+      <h1>How this console works</h1>
       <section class="panel panel-body guide-block">
         <h2>What happens to a ticket</h2>
         <ol class="pipeline">
@@ -99,22 +99,19 @@
         <dl class="glossary">
           <dt>Practice</dt><dd>Run the full pipeline with a simulated model. Zero cost.</dd>
           <dt>Saved v8 result</dt><dd>Open a recorded model result with its original run ID. Zero cost. Approval updates a new local simulation.</dd>
-          <dt>Live Vertex</dt><dd>Run the current ticket through Gemini 3.1 Flash-Lite on paid Vertex. Confirm before every run.</dd>
+          <dt>Live Vertex</dt><dd>Run the current ticket through Gemini on Vertex AI. Confirm before every run.</dd>
         </dl>
       </section>
-      <section class="panel panel-body guide-block">
+      <details class="panel panel-body guide-block"><summary>Presenter notes</summary>
+      <section>
         <h2>Present a panel ticket</h2>
         <ol class="walkthrough">
-          <li>Rehearse first in Practice with <strong>Printer offline</strong>, then open <strong>Blank receipts</strong> in Saved mode to compare with a recorded result.</li>
+          <li>Use Live Vertex for a panel ticket. Rehearse first in Practice with <strong>Printer offline</strong>, then open <strong>Blank receipts</strong> in Saved mode to compare with a recorded result.</li>
           <li>Choose <strong>Live Vertex</strong>, paste the panel's ticket as free text or JSON and include only metadata they supplied. Check the Fresh preview.</li>
           <li>Click <strong>Run ticket</strong>, read the paid confirmation and confirm once. Let the result finish and describe its route, draft and relevant evidence.</li>
           <li>For a useful draft or handoff, click the matching simulated action and show the ticket version change.</li>
           <li>For a deferral, explain which fact, source or provider response was missing and what human support should verify next. Use Demo scenarios to show a recorded result if helpful.</li>
         </ol>
-      </section>
-      <section class="panel panel-body guide-block">
-        <h2>Read the decision</h2>
-        <dl class="glossary"><dt>Draft guidance</dt><dd>Grounded steps for the requester, available for human review.</dd><dt>Specialist handoff</dt><dd>A package of facts and evidence for L2 support.</dd><dt>Clarification</dt><dd>A question for the requester about a missing or inconsistent detail.</dd><dt>Deferral</dt><dd>Human support picks up the case when the system cannot safely deliver a useful draft.</dd><dt>Triage only</dt><dd>The issue is routed, with no repair draft for an incident outside the pilot.</dd><dt>Non-IT redirect</dt><dd>A pointer to the appropriate team for a non-IT request or the non-IT part of a mixed request.</dd></dl>
       </section>
       <section class="panel panel-body guide-block">
         <h2>PowerShell fallback</h2>
@@ -129,7 +126,12 @@ uv run --no-sync servewell show-ticket $result.ticket_id
 # Replace the placeholder with the exact action ID you chose above.
 uv run --no-sync servewell approve '&lt;action-id&gt;'
 uv run --no-sync servewell show-ticket $result.ticket_id</code></pre>
-        <p>For an authorized paid CLI run, verify readiness, set <code>$env:SERVEWELL_LLM_BACKEND = 'real'</code> and use a new run ID. The spend command reports local paid usage.</p>
+        <p>For an authorized paid CLI run, verify readiness, set <code>$env:SERVEWELL_LLM_BACKEND = 'real'</code> and use a new run ID. The spend command reports local paid usage. ServeWell applies no monetary cap.</p>
+      </section>
+      </details>
+      <section class="panel panel-body guide-block">
+        <h2>Read the decision</h2>
+        <dl class="glossary"><dt>L1</dt><dd>First-line helpdesk support.</dd><dt>L2</dt><dd>Specialist support.</dd><dt>Priority</dt><dd>P1 · Critical, P2 · High, P3 · Medium, P4 · Low. Priority comes from the store or helpdesk. The console never guesses it, and support deadlines come from it.</dd><dt>Draft guidance</dt><dd>Grounded steps for the requester, available for human review.</dd><dt>Specialist handoff</dt><dd>A package of facts and evidence for L2 support.</dd><dt>Clarification</dt><dd>A question for the requester about a missing or inconsistent detail.</dd><dt>Deferral</dt><dd>Human support picks up the case when the system cannot safely deliver a useful draft.</dd><dt>Triage only</dt><dd>The issue is routed, with no repair draft for an incident outside the pilot.</dd><dt>Non-IT redirect</dt><dd>A pointer to the appropriate team for a non-IT request or the non-IT part of a mixed request.</dd></dl>
       </section>
     </section>
   </main>
@@ -137,7 +139,7 @@ uv run --no-sync servewell show-ticket $result.ticket_id</code></pre>
   <dialog id="live-confirm" aria-labelledby="live-title">
     <h2 id="live-title">Confirm paid Live run</h2>
     <p id="confirm-ticket"></p>
-    <p>This paid run may send up to three model requests for this ticket. ServeWell applies no monetary cap.</p>
+    <p id="confirm-details">Fresh intake · up to three model requests · typical cost under one US cent (test-run average $0.0026; rehearsal runs $0.0020–$0.0054).</p>
     <div class="dialog-actions"><button id="live-cancel" class="secondary" type="button" autofocus>Cancel</button><button id="live-submit" class="danger" type="button">Confirm Live run</button></div>
   </dialog>
   <dialog id="edge-dialog" aria-labelledby="edge-title">

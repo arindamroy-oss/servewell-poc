@@ -53,6 +53,25 @@ def test_input_validation(ui, case):
     assert not ui.state_parent.exists()
 
 
+def test_run_cost_filters_reservations_and_handles_missing_settlement(tmp_path):
+    path = tmp_path / "outputs/spend/ledger.jsonl"
+    assert runtime.run_cost_usd(tmp_path, "current") is None
+    path.parent.mkdir(parents=True)
+    events = [
+        {"event": "spend_reserved", "reservation_id": "a", "run_id": "current", "project_id": "private"},
+        {"event": "spend_reserved", "reservation_id": "b", "run_id": "other", "project_id": "private"},
+        {"event": "spend_completed", "reservation_id": "b", "charged_usd": "9.0", "project_id": "private"},
+    ]
+    path.write_text("\n".join(json.dumps(event) for event in events), encoding="utf-8")
+    assert runtime.run_cost_usd(tmp_path, "current") is None
+    events.append({"event": "spend_completed", "reservation_id": "a", "charged_usd": "0.0054", "project_id": "private"})
+    path.write_text("\n".join(json.dumps(event) for event in events), encoding="utf-8")
+    assert runtime.run_cost_usd(tmp_path, "current") == pytest.approx(.0054)
+    assert runtime.run_cost_usd(tmp_path, "missing") is None
+    with runtime.FileLock(path.parent / ".lock"):
+        assert runtime.run_cost_usd(tmp_path, "current") is None
+
+
 def test_check_is_pure_and_token_is_single_use(ui, monkeypatch):
     req = form()
     calls = []
@@ -283,6 +302,8 @@ def test_live_http_reaches_provider_with_exhausted_legacy_cap(
     assert ledger.path.read_bytes().startswith(original)
     report = ledger.report()
     run_spend = report["per_run"][run_id]
+    assert result["cost_usd"] == pytest.approx(run_spend["charged_usd"])
+    assert "project_id" not in result and "usage" not in result
     assert run_spend["request_count"] == run_spend["completed_request_count"] == attempts
     assert report["request_count"] == attempts + 2 and report["completed_request_count"] == attempts + 1
     assert report["reserved_uncompleted_usd"] == pytest.approx(.01)
