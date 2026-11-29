@@ -604,7 +604,7 @@ async function showResults() {
       el("p", "Review samples and pools differ. Guard changes and request fingerprints also differ across candidates. This comparison does not isolate a single cause.", "muted"),
       el("h2", "Gemini 3.1 vs 3.5 Flash-Lite"), wrap(trial),
       el("p", "Matched development trial on 66 tickets per task and the same code and prompt. The prompt was developed on 3.1.", "muted"),
-      el("p", "Edge expectations are predefined. Acceptance on panel-supplied tickets remains open.", "muted"),
+      el("p", "Edge expectations are predefined. Acceptance on client-supplied tickets remains open.", "muted"),
       ...data.errors.map(message => { const line = el("p", "Some saved evaluation evidence is unavailable.", "error"); line.title = message; return line; }));
     target.title = `Sources: ${data.comparison_source}; model-selection report and saved development reports`;
   } catch (error) {

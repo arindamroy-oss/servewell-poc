@@ -18,7 +18,7 @@ Run-wide request limit checkpoints exit 4. Evaluation preserves pending work for
 
 ## Evidence (measured)
 
-R05 tests/recheck cover mixed quota, reservation-platform settlement, pinned enterprise mode and reserve validation (the local execution record). Official v5 completed 308 runs with 365 attempts and zero throttled attempts; real throttle recovery is not demonstrated by that run. Saved fake:quota demonstration safely defers with no draft; this is an explicit synthetic failure. Frozen-v2's separately disclosed availability retries are historical supplementary evidence, not mutation of official outputs.
+Failure-handling tests and their recheck cover mixed quota, reservation-platform settlement, pinned enterprise mode and reserve validation (the local execution record). Official v5 completed 308 runs with 365 attempts and zero throttled attempts; real throttle recovery is not demonstrated by that run. Saved fake:quota demonstration safely defers with no draft; this is an explicit synthetic failure. Frozen-v2's separately disclosed availability retries are historical supplementary evidence, not mutation of official outputs.
 
 ## Alternatives
 

@@ -6,9 +6,9 @@ Ordinary runs persist a request ledger, cache, trace and pending proposals under
 
 ## Current candidate and evidence
 
-Official v8 routing is 128/154 snapshot, 117/154 fresh; pilot delivery 26/52 (14/26, 12/26). Independent R13 records 10/10 sample and 25/26 full-pool usable. One borderline unusable draft and six judged wrong deferrals remain. Earlier v7 R12 judged 9/10 sample and 27/29 pool usable. Saved v5 demo-live transcripts illustrate the command and approval workflow; they are historical examples, not v8 output guarantees.
+Official v8 routing is 128/154 snapshot, 117/154 fresh; pilot delivery 26/52 (14/26, 12/26). The final independent review records 10/10 sample and 25/26 full-pool usable. One borderline unusable draft and six judged wrong deferrals remain. The earlier v7 independent review judged 9/10 sample and 27/29 pool usable. Saved v5 demo-live transcripts illustrate the command and approval workflow; they are historical examples, not v8 output guarantees.
 
-Rehearsal sequence: inspect the actual ticket; read final route and disposition; read the requester reply or specialist package; inspect dropped steps and flags; show pending actions; approve only the selected local action; show the simulated ticket version change. Safe deferral is a valid demonstration outcome. Commands below are examples, not promised model text.
+Demo sequence: inspect the actual ticket; read final route and disposition; read the requester reply or specialist package; inspect dropped steps and flags; show pending actions; approve only the selected local action; show the simulated ticket version change. Safe deferral is a valid demonstration outcome. Commands below are examples, not promised model text.
 
 ## 0-1 min: scope and configuration
 
@@ -110,23 +110,23 @@ uv run servewell eval report frozen-v8-vertex frozen-v8-vertex-edge
 
 Requires the saved private run directories. Expected top-level shape is reports=[...], quality_evidence="model outputs", routing.snapshot or routing.fresh, retrieval, guidance, failures, latency_seconds and accounting. It replays saved outputs without generation, even when the backend variable says fake. This does not convert saved real evidence into a fake report.
 
-Show v8 routing 128/154 snapshot and 117/154 fresh; coverage 152/154 each; delivery 14/154 each. Baselines are majority 101/154 and snapshot-only history 109/154. Pilot relevant-runbook hit@3 is 25/26 and 26/26; recall@5 means 0.6410 and 0.6628. Latency p50 2.406 s / p95 7.87075 s is paid Vertex. Unsafe L1 is 1/101 overall and 1/13 pilot per task. R13 sample gate passes. Qualitative edges and timed rehearsal remain pending. Full request hashes differ across v6–v8 because of the experiment marker; do not claim byte-identical requests or causal guard improvements to routing.
+Show v8 routing 128/154 snapshot and 117/154 fresh; coverage 152/154 each; delivery 14/154 each. Baselines are majority 101/154 and snapshot-only history 109/154. Pilot relevant-runbook hit@3 is 25/26 and 26/26; recall@5 means 0.6410 and 0.6628. Latency p50 2.406 s / p95 7.87075 s is paid Vertex. Unsafe L1 is 1/101 overall and 1/13 pilot per task. The final independent review passes the sample gate. Qualitative edge judgments and a timed end-to-end run remain pending. Full request hashes differ across v6–v8 because of the experiment marker; do not claim byte-identical requests or causal guard improvements to routing.
 
 ## Captured v8 live smoke and suggested live order
 
-The coordinator's v8 smoke record contains real Vertex/3.1 Flash-Lite outputs, except the explicitly fake quota example. No new model call was made for these docs. These are captured examples, not guaranteed future responses or a completed timed rehearsal.
+The v8 smoke record contains real Vertex/3.1 Flash-Lite outputs, except the explicitly fake quota example. No new model call was made for these docs. These are captured examples, not guaranteed future responses or a completed timed end-to-end run.
 
-1. Start with the panel's unseen printer ticket. The saved offline-printer example uses the same text as the command above and delivered six steps in 6.8 s; the fresh jam example delivered a safety block and four steps in 7.1 s. Read the actual reply and flags. Minor wording and redundant power prerequisites remain.
+1. Start with the client's unseen printer ticket. The saved offline-printer example uses the same text as the command above and delivered six steps in 6.8 s; the fresh jam example delivered a safety block and four steps in 7.1 s. Read the actual reply and flags. Minor wording and redundant power prerequisites remain.
 2. Run the supplied INC-00089 undocumented-system case. Saved v8 example: row 3, fixed specialist template, no second model call.
 3. Show the out-of-scope POS example: routing and enrichment, no invented printer procedure.
 4. Switch explicitly to `fake:quota` for the failure demonstration, as in saved demo3. Label it simulated; it makes no real request.
 5. For a delivered draft, show pending approval and apply only its own local simulated action. The earlier approval transcript below illustrates this separate command flow; the v8 smoke files do not themselves prove an approval happened.
 
-If a panel ticket defers, use saved blank-output demo1 to explain: “The model claimed escalation conditions that the ticket did not establish. The guard removed that unsupported basis, so it produced no draft and handed the case to a human.” This is a grounded refusal, not a resolved incident or a polished handoff. The saved case is `l2_escalation / deferred_to_human`, `grounding_failed`, 5.7 s. Show the rejected criterion and say what the analyst must collect next; do not reroll the same ticket until it looks better.
+If a client ticket defers, use saved blank-output demo1 to explain: “The model claimed escalation conditions that the ticket did not establish. The guard removed that unsupported basis, so it produced no draft and handed the case to a human.” This is a grounded refusal, not a resolved incident or a polished handoff. The saved case is `l2_escalation / deferred_to_human`, `grounding_failed`, 5.7 s. Show the rejected criterion and say what the analyst must collect next; do not reroll the same ticket until it looks better.
 
 ## Historical v5 live evidence
 
-These were recorded by the coordinator on Vertex/Flash-Lite under v5 readiness; dispatch 09 made no live calls. 01 unseen-printer contains:
+These were recorded on Vertex/Flash-Lite under v5 readiness; change 09 made no live calls. 01 unseen-printer contains:
 
 ```json
 {"final_route":"l1_guided","disposition":"draft_guidance","failure_reason":"none","review_status":"needs_review","delivery_validated":true}
@@ -142,8 +142,8 @@ Requester excerpt (not the complete procedure): "You reported: Receipt printer o
 | 07b specific POS | l2_escalation / triage_only_out_of_scope |
 | 08 fake quota | human_triage / deferred_to_human / llm_quota; explicitly simulated, not a live provider failure |
 
-The saved live unseen path and simulated failure establish a bounded demo record. They do not satisfy panel-supplied unseen acceptance, owner usability or a timed rehearsal.
+The saved live unseen path and simulated failure establish a bounded demo record. They do not satisfy pilot acceptance with client-supplied tickets, owner usability or a timed end-to-end run.
 
-## Separately authorized live rehearsal
+## Separately authorized live run
 
-Follow the [live setup](run-guide.md#live-vertex), generate a fresh `$demo`, and substitute the owner’s or panel’s unseen ticket text and its actual metadata. Read the route and disposition together. If it defers, explain the reason and what the human should collect next. Inspect that run’s proposals and apply a selected local action only after review. Switch back to `fake:ok` after the live rehearsal. The timed rehearsal is pending.
+Follow the [live setup](run-guide.md#live-vertex), generate a fresh `$demo`, and substitute the new unseen ticket text and its actual metadata. Read the route and disposition together. If it defers, explain the reason and what the human should collect next. Inspect that run’s proposals and apply a selected local action only after review. Switch back to `fake:ok` after the live run. The timed end-to-end run is pending.

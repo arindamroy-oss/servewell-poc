@@ -10,7 +10,7 @@ Call 1 extracts structured triage; call 2 conditionally drafts in-scope guidance
 
 ## Evidence (measured)
 
-[`agent.py`](../../src/servewell/agent.py) implements the path; request accounting tests bound a ticket to three non-throttled attempts (Vertex throttle reservations still count in the run cap; see ADR 08). Dispatch-04 offline verification passed 230 tests with one live skip and one baseline deselection; coordinator later reran 231/1 skipped (the local execution record). Dev p3 used 84 attempts for 66 tickets; this is measured traffic, not the three-attempt maximum per ticket.
+[`agent.py`](../../src/servewell/agent.py) implements the path; request accounting tests bound a ticket to three non-throttled attempts (Vertex throttle reservations still count in the run cap; see ADR 08). Change 04's offline verification passed 230 tests with one live skip and one baseline deselection; a later rerun recorded 231/1 skipped (the local execution record). Dev p3 used 84 attempts for 66 tickets; this is measured traffic, not the three-attempt maximum per ticket.
 
 ## Alternatives
 

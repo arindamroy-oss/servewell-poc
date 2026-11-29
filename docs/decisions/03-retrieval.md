@@ -10,7 +10,7 @@ Section chunks, BM25 k1=1.5/b=0.75, subject weight 2, six raw chunks and a 6000 
 
 ## Evidence (measured)
 
-Initial dev snapshot pilot raw recall@5=63.54%, relevant-runbook hit@3=8/8; context recall excluding SOP=55.00% ([evaluation](../evaluation.md)). The coordinator observed short realistic query scores of 6–25, while dev ticket scores were >=31.4. A floor-20 experiment broke a short synthetic case and was reverted (the local execution record). Ollama availability was checked, but no embedding ablation ran.
+Initial dev snapshot pilot raw recall@5=63.54%, relevant-runbook hit@3=8/8; context recall excluding SOP=55.00% ([evaluation](../evaluation.md)). We observed short realistic query scores of 6–25, while dev ticket scores were >=31.4. A floor-20 experiment broke a short synthetic case and was reverted (the local execution record). Ollama availability was checked, but no embedding ablation ran.
 
 ## Alternatives
 

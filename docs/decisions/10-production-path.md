@@ -12,7 +12,7 @@ Keep production architecture a proposed path: shadow classification, assisted dr
 
 The synthetic corpus contains 256 tickets, 477 assets and 120 stores. Production load, ROI, user-study and reliability measurements remain open. [Evaluation](../evaluation.md)
 
-**Current v8, 2026-11-20.** Overall coverage is 152/154 and draft delivery is 14/154 in each task. Independent R13 judged 25/26 eligible pilot drafts usable. The full-population delivery figure reflects the narrow guidance pilot. [Evaluation](../evaluation.md)
+**Current v8, 2026-11-20.** Overall coverage is 152/154 and draft delivery is 14/154 in each task. The final independent review judged 25/26 eligible pilot drafts usable. The full-population delivery figure reflects the narrow guidance pilot. [Evaluation](../evaluation.md)
 
 **Historical v5.** Overall coverage was 151/154 and draft delivery was 17/154 for each task. [Historical v5 evaluation](../evaluation.md#historical-v5-evidence-and-earlier-analysis)
 

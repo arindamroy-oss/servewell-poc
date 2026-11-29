@@ -10,7 +10,7 @@ Open PowerShell in the folder containing `pyproject.toml` and the unpacked `repo
 
 ## Practice
 
-Use the [README approval round trip](../README.md#try-the-offline-demo) for a new printer ticket. The [PowerShell walkthrough](walkthrough.md) also exercises clarification, escalation, out-of-scope triage and simulated quota failure. Keep the same PowerShell window for variables such as `$demo` and `$result`. For presenter rehearsal, see [the browser walkthrough](demo-ui-walkthrough.md).
+Use the [README approval round trip](../README.md#try-the-offline-demo) for a new printer ticket. The [PowerShell walkthrough](walkthrough.md) also exercises clarification, escalation, out-of-scope triage and simulated quota failure. Keep the same PowerShell window for variables such as `$demo` and `$result`. For the browser demo, see [the browser walkthrough](demo-ui-walkthrough.md).
 
 ## Saved v8 report
 
@@ -55,5 +55,5 @@ uv run servewell spend
 |---|---|
 | `uv` is unavailable or Python is the wrong version | Reopen PowerShell after installing uv, then check `uv --version` and `uv run python --version`. |
 | Report cannot find `outputs/eval/…/manifest.json` | Check the two private run paths above. The clean copy can still run the fake demo and show the recorded results in [Evaluation](evaluation.md). |
-| Live readiness or key identity is rejected | Confirm the active project and key match the recorded setup with the coordinator. For an immediate local demo, select `fake:ok`. |
+| Live readiness or key identity is rejected | Confirm the active project and key match the recorded setup. For an immediate local demo, select `fake:ok`. |
 | Pending action is missing | Check the current run ID, ticket ID, route, disposition and proposal kind. Approval applies the selected action to the local simulator. |

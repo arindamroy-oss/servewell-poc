@@ -2,7 +2,7 @@
 
 The original decision records used evidence through 2026-11-13, when Vertex dev runs selected Flash-Lite and `frozen-v5-vertex` was the official candidate.
 
-**Current v8, 2026-11-20.** `frozen-v8-vertex` is the official candidate. Routing is 128/154 snapshot and 117/154 fresh, with 14/154 drafts delivered per task. Independent R13 judged 10/10 sampled and 25/26 eligible pilot drafts usable. The 36 qualitative edge judgments, owner timed rehearsal and panel unseen acceptance remain open. [Evaluation](../evaluation.md)
+**Current v8, 2026-11-20.** `frozen-v8-vertex` is the official candidate. Routing is 128/154 snapshot and 117/154 fresh, with 14/154 drafts delivered per task. The final independent review judged 10/10 sampled and 25/26 eligible pilot drafts usable. The 36 qualitative edge judgments, a timed end-to-end run and pilot acceptance with client-supplied tickets remain open. [Evaluation](../evaluation.md)
 
 1. [Receipt-printer pilot](01-pilot-scope.md)
 2. [Deterministic two-stage workflow](02-workflow.md)

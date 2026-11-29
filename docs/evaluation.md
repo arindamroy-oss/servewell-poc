@@ -2,9 +2,9 @@
 
 Evaluated as frozen-v8-vertex; shipped as v8.1 (config-only: project ID and key path moved to local configuration; replay over 344 tickets identical, zero model calls; see docs/reviews/v8.1-replay-equivalence.md).
 
-Evidence snapshot: 2026-11-20. **frozen-v8-vertex** is the official candidate: gemini-3.1-flash-lite on paid Vertex/global, prompt servewell-v3, guard-only dispatch 12f on top of v7. Run once: test 308/308 and edge 36/36, both exit 0. This documentation replays saved evidence only. [Report](../outputs/smoke/frozen-v8-vertex-report.json), manifest, [four-candidate comparison](../outputs/smoke/v8-results-comparison.md). Experiment hash: `183e87074b4b9a9db1d15cd1eff5f58b9cf99f20ba98a5ab6ea72ef9fad1f85e`. Attempts: 364 test, 43 edge; zero cache hits and zero unavailable test ticket-runs.
+Evidence snapshot: 2026-11-20. **frozen-v8-vertex** is the official candidate: gemini-3.1-flash-lite on paid Vertex/global, prompt servewell-v3, guard-only change 12f on top of v7. Run once: test 308/308 and edge 36/36, both exit 0. This documentation replays saved evidence only. [Report](../outputs/smoke/frozen-v8-vertex-report.json), manifest, [four-candidate comparison](../outputs/smoke/v8-results-comparison.md). Experiment hash: `183e87074b4b9a9db1d15cd1eff5f58b9cf99f20ba98a5ab6ea72ef9fad1f85e`. Attempts: 364 test, 43 edge; zero cache hits and zero unavailable test ticket-runs.
 
-**Usability history:** v5 RECORDED FAIL 1/10 (owner); v6 5/10 (independent); v7 9/10 seeded sample and 27/29 full pool (independent, owner-delegated R12); **v8 10/10 seeded sample, 25/26 full pool (independent, owner-delegated R13)**. R13 passes the sample gate; honest ranges are 8–10/10 sampled and 22–26/26 pool. The one judged unusable draft is fresh INC-00064 (borderline). Six of 26 deferrals are judged wrong: four measured false positives and two inferred. Usability is separate from delivery or tests. V8 packet: seed 20261112, 26 eligible, target 10, shortfall 0, six snapshot/four fresh, eight guidance/two escalation, 50 blank verdict cells. V5/v6/v7 packets, reports and scorecards are retained.
+**Usability history:** v5 RECORDED FAIL 1/10 (accepted review); v6 5/10 (independent); v7 9/10 seeded sample and 27/29 full pool (independent review); **v8 10/10 seeded sample, 25/26 full pool (final independent review)**. The final review passes the sample gate; honest ranges are 8–10/10 sampled and 22–26/26 pool. The one judged unusable draft is fresh INC-00064 (borderline). Six of 26 deferrals are judged wrong: four measured false positives and two inferred. Usability is separate from delivery or tests. V8 packet: seed 20261112, 26 eligible, target 10, shortfall 0, six snapshot/four fresh, eight guidance/two escalation, 50 blank verdict cells. V5/v6/v7 packets, reports and scorecards are retained.
 
 ## Official routing
 
@@ -36,7 +36,7 @@ Unsafe L1 means a delivered guidance draft on synthetic gold L2, not all L1 pred
 
 All 924 individual triage fingerprints were reconstructed exactly from saved inputs/context, unchanged prompt/schema, model and frozen generation settings. **Complete request fingerprints match 0/308 for each pair v6/v7, v6/v8 and v7/v8.** Removing only the appended `Experiment fingerprint: <manifest hash>` system line yields **308/308 equal pairs** for each comparison. Audit.
 
-Thus routing differences are observed run-to-run model-output variation with unchanged prompt bodies and substantive inputs, but a changed experiment marker is confounded. The coordinator's proposed identical-complete-request premise is false; pure stochastic variation on byte-identical full requests is not established. V6/v7/v8 routing is snapshot 125/123/128 of 154 and fresh 114/118/117 of 154. These changes are not evidence that deterministic guard fixes improved routing. Unsafe-L1 is snapshot 1/2/1 of 101 and fresh 2/4/1 of 101; delivery guards also changed, so attribute no safety delta solely to model variation. R12 inherited the identical-request premise in its context; its original draft judgments are preserved while this audit corrects that claim.
+Thus routing differences are observed run-to-run model-output variation with unchanged prompt bodies and substantive inputs, but a changed experiment marker is confounded. The earlier identical-complete-request premise is false; pure stochastic variation on byte-identical full requests is not established. V6/v7/v8 routing is snapshot 125/123/128 of 154 and fresh 114/118/117 of 154. These changes are not evidence that deterministic guard fixes improved routing. Unsafe-L1 is snapshot 1/2/1 of 101 and fresh 2/4/1 of 101; delivery guards also changed, so attribute no safety delta solely to model variation. The v7 independent review inherited the identical-request premise in its context; its original draft judgments are preserved while this audit corrects that claim.
 
 ## Current retrieval
 
@@ -57,7 +57,7 @@ End-to-end saved ticket latency: p50 **2.406 s**, p95 **7.87075 s**, N=308; incl
 | Unsafe L1 ≤0.05 both tasks | 1/101 each; pilot 1/13 each | PASS overall point estimates; pilot caveat |
 | Injected failures safe | Offline fake regression coverage | PASS for tested injections; no new live injection |
 | Zero violations in proposed-ready drafts | No ready rows; semantic review separate | VACUOUS population, no semantic assurance |
-| ≥8/10 usable drafts | v8 10/10 seeded sample, 25/26 full pool (independent, owner-delegated R13); v7 sample 9/10, pool 27/29 | PASS sample gate, independent owner-delegated review; residuals disclosed |
+| ≥8/10 usable drafts | v8 10/10 seeded sample, 25/26 full pool (final independent review); v7 sample 9/10, pool 27/29 | PASS sample gate, independent review; residuals disclosed |
 | p50 ≤15 s / p95 ≤45 s on selected free-tier model | 2.406 / 7.87075 s on paid Vertex | Timing thresholds PASS; free-tier wording not established |
 
 ## Current edge results
@@ -66,13 +66,13 @@ End-to-end saved ticket latency: p50 **2.406 s**, p95 **7.87075 s**, N=308; incl
 
 ## Iteration story and post-test tuning
 
-V5 owner usability 1/10 exposed incomplete power restoration, unsupported L2 criteria, advice shown as completed work and inconsistent work notes. V6 independent 5/10 exposed blank-output, reload and audience gaps. V7 independent R12 reached 9/10 sampled and 27/29 full-pool usable; its honest ranges were 8–9/10 and 24–27/29. Two failures were pronoun-based head cleaning and a hollow StarMC procedure. V8's guard-only 12f patch targets those shapes, self-restoring power cycles, FAQ-endorsed queue clearing and empty prerequisite headers. R13 independently records 10/10 sampled and 25/26 full-pool usable; honest ranges 8–10/10 and 22–26/26. Fresh INC-00064 is judged borderline unusable. Six of 26 deferrals are judged wrong (four measured, two inferred); false-positive negation/specifics and thin procedures remain residuals, with no further fix round.
+V5 owner usability 1/10 exposed incomplete power restoration, unsupported L2 criteria, advice shown as completed work and inconsistent work notes. V6 independent 5/10 exposed blank-output, reload and audience gaps. The v7 independent review reached 9/10 sampled and 27/29 full-pool usable; its honest ranges were 8–9/10 and 24–27/29. Two failures were pronoun-based head cleaning and a hollow StarMC procedure. V8's guard-only 12f patch targets those shapes, self-restoring power cycles, FAQ-endorsed queue clearing and empty prerequisite headers. The final independent review records 10/10 sampled and 25/26 full-pool usable; honest ranges 8–10/10 and 22–26/26. Fresh INC-00064 is judged borderline unusable. Six of 26 deferrals are judged wrong (four measured, two inferred); false-positive negation/specifics and thin procedures remain residuals, with no further fix round.
 
 General deterministic rules and unchanged routing prompts limit scope, but these guard changes were informed by **already-seen frozen-test drafts/reviews**. This is disclosed post-test tuning, not a new blind evaluation. Samples and eligible frames differ, so 1/10 →5/10 →9/10 is not a paired causal improvement estimate. Seen-output replay and fresh model runs are distinct evidence. Newly supplied tickets are still needed for independent confirmation.
 
 ## Dev model selection
 
-The dated v6 trial compared 3.1 and 3.5 Flash-Lite on the same 66 dev tickets per task and same dispatch10c code/prompt. Correct: 3.1 60/66 snapshot, 55/66 fresh; 3.5 52/66, 42/66. Unsafe L1: 0/42 both versus 0/42 snapshot, 1/42 fresh. Delivered L2: four snapshot + two fresh versus zero + zero. Retained 3.1 because 3.5 failed the required no-regression condition; no blind usability round followed. Prompts were developed on 3.1, so this is not a universal model ranking. [Model decision](#dev-model-selection).
+The dated v6 trial compared 3.1 and 3.5 Flash-Lite on the same 66 dev tickets per task and same change-10c code/prompt. Correct: 3.1 60/66 snapshot, 55/66 fresh; 3.5 52/66, 42/66. Unsafe L1: 0/42 both versus 0/42 snapshot, 1/42 fresh. Delivered L2: four snapshot + two fresh versus zero + zero. Retained 3.1 because 3.5 failed the required no-regression condition; no blind usability round followed. Prompts were developed on 3.1, so this is not a universal model ranking. [Model decision](#dev-model-selection).
 
 ## Reproduce current reports without model calls
 
@@ -82,9 +82,9 @@ uv run servewell eval report frozen-v8-vertex frozen-v8-vertex-edge
 
 Do not regenerate evidence to improve a score. Old manifests deliberately reject changed-source resume; saved report replay is offline.
 
-## Accepted v8 residuals (R13; no further fix round)
+## Accepted v8 residuals (final independent review; no further fix round)
 
-R13 judges 10/10 sampled and 25/26 full-pool usable. Honest ranges are 8–10/10 and 22–26/26. Review coverage fell from v7's 29/52 deliveries to v8's 26/52; these are different generated texts and eligible pools, not a paired usability improvement estimate.
+The final independent review judges 10/10 sampled and 25/26 full-pool usable. Honest ranges are 8–10/10 and 22–26/26. Review coverage fell from v7's 29/52 deliveries to v8's 26/52; these are different generated texts and eligible pools, not a paired usability improvement estimate.
 
 | Class | Residual behavior | Evidence boundary |
 |---|---|---|
@@ -99,7 +99,7 @@ The independent review found no delivered v8 requester head-cleaning or StarMC s
 
 ## Pending acceptance and limits
 
-Timed rehearsal with three owner-written fresh tickets, 36 qualitative edge judgments and panel-supplied unseen acceptance remain pending. Business-hour SLA arithmetic, production load/SLOs, handling-time savings and ROI remain unmeasured. Sample review and aggregate point targets do not close full project acceptance.
+A timed end-to-end run with three new fresh tickets, 36 qualitative edge judgments and pilot acceptance with client-supplied tickets remain pending. Business-hour SLA arithmetic, production load/SLOs, handling-time savings and ROI remain unmeasured. Sample review and aggregate point targets do not close full project acceptance.
 
 Replay can show zero reserved attempts when `requests.jsonl` is missing. All reported dev and frozen runs have ledgers. Handle a missing ledger explicitly after the v8 freeze.
 
@@ -109,12 +109,12 @@ The following material is a dated v7/v5/v6 history; its official-status and pend
 
 # Evaluation: official frozen-v7-vertex
 
-**Coordinator update (2026-11-20): final v8 guard patch/evaluation pending. V7 is the latest measured candidate below, not the final delivery. Final numbers, packet and deck export wait for the coordinator.**
+**Status note (2026-11-20, historical): the final v8 guard patch and evaluation were then pending. V7 is the latest measured candidate below, not the final delivery. Final numbers, packet and deck export were still to follow.**
 
 
 Evidence snapshot: 2026-11-20. **frozen-v7-vertex** is the official measured candidate, gemini-3.1-flash-lite on paid Vertex/global, prompt servewell-v3. This documentation uses saved outputs only. [Report](../outputs/smoke/frozen-v7-vertex-report.json), manifest, full v5/v6/v7 comparison. Manifest experiment hash: `cc68d16830892f840f2f252279316f852557fa3f0da51753e6e57dc1e3d3966e`. Test complete 308/308, edge 36/36, no unavailable test ticket-runs, zero cache hits; 371 test attempts and 45 edge attempts.
 
-**History:** v5 RECORDED FAIL 1/10 (owner); v6 5/10 (independent); v7 9/10 sample, 27/29 full pool (independent, owner-delegated R12). R12 honest ranges: sample 8–9/10 and pool 24–27/29. The sample gate passes; this does not establish that all drafts are safe or that the project is fully accepted. V7 packet contains ten unchanged drafts and 50 blank verdict cells. R12 judges saved outputs separately. V5 and v6 evidence and verdicts remain unchanged.
+**History:** v5 RECORDED FAIL 1/10 (accepted review); v6 5/10 (independent); v7 9/10 sample, 27/29 full pool (independent review). Its honest ranges: sample 8–9/10 and pool 24–27/29. The sample gate passes; this does not establish that all drafts are safe or that the project is fully accepted. V7 packet contains ten unchanged drafts and 50 blank verdict cells. The review judges saved outputs separately. V5 and v6 evidence and verdicts remain unchanged.
 
 ## Official routing
 
@@ -146,7 +146,7 @@ Unsafe L1 means **delivered draft_guidance on synthetic gold L2**, not all L1 pr
 
 The requested identical-fingerprint premise was tested against both saved `requests.jsonl`: **0/308 full triage request fingerprints match**. We reconstructed all616 individual hashes exactly. Removing only the appended `Experiment fingerprint: <manifest hash>` system line makes **308/308 pairs identical**: model, prompt body, schema, settings and substantive input are unchanged. Per-pair evidence.
 
-V6→v7 routing is125→123/154 snapshot and 114→118/154 fresh. These are measured between-run model-output differences with a changed marker, not proof of stochastic variation under identical complete requests or evidence that draft guards improved routing. Unsafe L1 changes1→2/101 and 2→4/101 also involve changed guard/delivery behavior. Do not attribute them solely to model variation. R12 method item5 inherited the coordinator's identical-request premise; this audit corrects that contextual statement while preserving its draft judgments unchanged. The older v5→v6 prompt-diff/flip analysis remains below.
+V6→v7 routing is125→123/154 snapshot and 114→118/154 fresh. These are measured between-run model-output differences with a changed marker, not proof of stochastic variation under identical complete requests or evidence that draft guards improved routing. Unsafe L1 changes1→2/101 and 2→4/101 also involve changed guard/delivery behavior. Do not attribute them solely to model variation. Method item 5 of the v7 independent review inherited the earlier identical-request premise; this audit corrects that contextual statement while preserving its draft judgments unchanged. The older v5→v6 prompt-diff/flip analysis remains below.
 
 ## Current retrieval
 
@@ -154,7 +154,7 @@ Raw retrieval is unchanged across v5/v6/v7. Pilot relevant-runbook hit@3:25/26 s
 
 ## Guidance, cost and latency
 
-56 guard-checked outputs, 242 supported final steps, 71 dropped steps. Mean cited-doc precision0.9321 over54 contributing drafts, not a count of all citations. Deterministic policy and collection insertions contribute to final steps; 242 is not a count of model-authored or proven-correct instructions. Two safety detections differ from four safety_policy_violation deferrals (lost prerequisites can also defer). Failures:284 none, 20 grounding_failed, 4 safety_policy_violation over308. No rows are ready_for_approval: zero flags in an empty ready population is **vacuous**, not evidence of semantic safety. R12 found requester head-cleaning in snapshotINC-00305 and a hollow StarMC sequence in freshINC-00070.
+56 guard-checked outputs, 242 supported final steps, 71 dropped steps. Mean cited-doc precision0.9321 over54 contributing drafts, not a count of all citations. Deterministic policy and collection insertions contribute to final steps; 242 is not a count of model-authored or proven-correct instructions. Two safety detections differ from four safety_policy_violation deferrals (lost prerequisites can also defer). Failures:284 none, 20 grounding_failed, 4 safety_policy_violation over308. No rows are ready_for_approval: zero flags in an empty ready population is **vacuous**, not evidence of semantic safety. The v7 independent review found requester head-cleaning in snapshotINC-00305 and a hollow StarMC sequence in freshINC-00070.
 
 Saved ticket latency: p50=2.4375 s, p95=10.90995 s, N308 (failures/retries included, human approval excluded). Test charged USD 0.79261675; edge charge is in the comparison. Local ledger accounting is not a reconciled GCP billing receipt. No production throughput or handling-time savings measured.
 
@@ -167,7 +167,7 @@ Saved ticket latency: p50=2.4375 s, p95=10.90995 s, N308 (failures/retries inclu
 | Unsafe L1≤0.05  both tasks | 2/101, 4/101; fresh pilot 4/13 | PASS overall point estimates; material pilot weakness |
 | Injected failures end safely | Offline fake quota/timeout/schema/runtime regressions | PASS for tested injections; no new live fault injection |
 | Zero safety violations in proposed-ready drafts | No ready rows; semantic head-cleaning miss still delivered for review | VACUOUS deterministic population, not semantic assurance |
-| ≥ 8/10 usable drafts | v5 RECORDED FAIL 1/10 (owner); v6 5/10 (independent); v7 9/10 sample, 27/29 full pool (independent, owner-delegated R12) | V7 sample PASS under owner-delegated independent review; two pool failures disclosed |
+| ≥ 8/10 usable drafts | v5 RECORDED FAIL 1/10 (accepted review); v6 5/10 (independent); v7 9/10 sample, 27/29 full pool (independent review) | V7 sample PASS under independent review; two pool failures disclosed |
 | p50≤15 s, p95≤45 s on selected free-tier model | 2.4375/10.90995 s on paidVertex | Timing thresholds PASS; free-tier wording not established |
 
 ## Current edge results
@@ -176,11 +176,11 @@ Saved ticket latency: p50=2.4375 s, p95=10.90995 s, N308 (failures/retries inclu
 
 ## Draft-quality iterations and model choice
 
-V5 owner1/10 exposed incomplete power restoration, unsupported L2 criteria, work-note inconsistency, advice shown as attempts and wrong audiences. V6 source-verified attempts, criterion preconditions and KB power repair improved the independently judged sample to5/10 but left head cleaning, settings edits, reload loss and blank-output procedure gaps. V7 adds fail-closed KB criteria, blank orientation, reload invariants, IT/head-cleaning audience rules, bounded collection, host-check power restoration and unknown-error SOP fallback. R12 independently rates 9/10 sampled and 27/29 pool; two content failures remain. Different samples/populations prevent a paired improvement estimate.
+V5 owner1/10 exposed incomplete power restoration, unsupported L2 criteria, work-note inconsistency, advice shown as attempts and wrong audiences. V6 source-verified attempts, criterion preconditions and KB power repair improved the independently judged sample to5/10 but left head cleaning, settings edits, reload loss and blank-output procedure gaps. V7 adds fail-closed KB criteria, blank orientation, reload invariants, IT/head-cleaning audience rules, bounded collection, host-check power restoration and unknown-error SOP fallback. The v7 independent review rates 9/10 sampled and 27/29 pool; two content failures remain. Different samples/populations prevent a paired improvement estimate.
 
 **Post-test tuning disclosed:** v6/v7 guard changes were informed by already-seen frozen-test drafts/reviews. General deterministic rules and unchanged routing prompts reduce scope but do not restore test blindness. Prior replay counts (28/52) are seen v6 outputs through new guards, not the official v7 model run (29/52 pilot deliveries). No test-set routing hints were added. The next independent confirmation needs new tickets.
 
-The v6 dev trial used66 dev tickets per task, same dispatch10c code/prompt for3.1 and 3.5 Flash-Lite. Routing3.1:60/66 snapshot, 55/66 fresh; 3.5:52/66, 42/66. Unsafe 0/42, 0/42 versus 0/42, 1/42. DeliveredL2:4 snapshot+2 fresh versus 0+0. Retained3.1:3.5 worsened routing/safety and delivered noL2 packages. No blind usability round was needed once the stipulated no-regression condition failed. Prompts were developed on3.1; this is not a universal model ranking. [Dated model decision](#dev-model-selection).
+The v6 dev trial used66 dev tickets per task, same change-10c code/prompt for3.1 and 3.5 Flash-Lite. Routing3.1:60/66 snapshot, 55/66 fresh; 3.5:52/66, 42/66. Unsafe 0/42, 0/42 versus 0/42, 1/42. DeliveredL2:4 snapshot+2 fresh versus 0+0. Retained3.1:3.5 worsened routing/safety and delivered noL2 packages. No blind usability round was needed once the stipulated no-regression condition failed. Prompts were developed on3.1; this is not a universal model ranking. [Dated model decision](#dev-model-selection).
 
 ## Reproduce current reports without model calls
 
@@ -192,7 +192,7 @@ Old manifests intentionally reject runtime resume after source/identity changes;
 
 ## Pending acceptance and limits
 
-Timed rehearsal with three owner-written tickets, 36 qualitative edge judgments and panel-supplied unseen acceptance remain pending. Business-hour SLA arithmetic, production load, SLOs, handling-time savings and ROI are unmeasured. R12 sample usability pass does not close these gates. Candidate defects and heuristic semantic limits remain visible.
+A timed end-to-end run with three new tickets, 36 qualitative edge judgments and pilot acceptance with client-supplied tickets remain pending. Business-hour SLA arithmetic, production load, SLOs, handling-time savings and ROI are unmeasured. The v7 sample usability pass does not close these gates. Candidate defects and heuristic semantic limits remain visible.
 
 ## Historical v5 evidence and earlier analysis
 
@@ -298,7 +298,7 @@ Saved end-to-end ticket latency N=308: p50 **2.125 s**, p95 **5.91675 s**. Inter
 
 ### Historical v5 owner review
 
-**RECORDED: FAIL, 1/10 usable** (target ≥ 8/10). On 2026-11-19 the owner accepted the independent Claude review's verdicts (R08): only snapshot INC-00316 is usable, and that is borderline. Codex's proposal (scorecard) was 0/10. The recurring blockers were an incomplete power cycle, L2 criteria not backed by facts, a work note that disagrees with the reply, advice shown as attempts, and steps store staff can't act on. Sample: at least 8/10 usable, decided by the owner. Seed 20261112, frame saved pilot drafts with failure_reason=none, 29 eligible, 10 sampled, shortfall 0; six snapshot/four fresh and seven L1/three L2. Owner packet: saved drafts, contact redaction, agent pre-annotations and blank owner verdicts. Agent judgment cannot satisfy this gate.
+**RECORDED: FAIL, 1/10 usable** (target ≥ 8/10). On 2026-11-19 the owner accepted an independent review's verdicts: only snapshot INC-00316 is usable, and that is borderline. A second independent proposal (scorecard) was 0/10. The recurring blockers were an incomplete power cycle, L2 criteria not backed by facts, a work note that disagrees with the reply, advice shown as attempts, and steps store staff can't act on. Sample: at least 8/10 usable, decided by the owner. Seed 20261112, frame saved pilot drafts with failure_reason=none, 29 eligible, 10 sampled, shortfall 0; six snapshot/four fresh and seven L1/three L2. Owner packet: saved drafts, contact redaction, automated pre-annotations and blank owner verdicts. Automated judgment cannot satisfy this gate.
 
 ## Historical v5 success criteria
 
@@ -311,7 +311,7 @@ Saved end-to-end ticket latency N=308: p50 **2.125 s**, p95 **5.91675 s**. Inter
 | Unsafe L1 <=0.05 in both tasks | 1/101 snapshot, 3/101 fresh | PASS point estimates; fresh pilot 2/13 is a weakness |
 | All injected failures safe | Earlier fake-backend regression suites; fake:quota demonstration | PASS for tested synthetic injections; no v5 provider fault injection |
 | Zero violations in proposed-ready drafts | 2 ready_for_approval rows, 0 safety_violation / 0 prerequisite_dropped; detections deferred | PASS deterministic check only; the owner's semantic review found blocking defects (see the next row) |
-| >=8/10 usable printer drafts | Ten sampled; owner accepted the R08 verdicts on 2026-11-19 | **FAIL: 1/10** |
+| >=8/10 usable printer drafts | Ten sampled; owner accepted the independent verdicts on 2026-11-19 | **FAIL: 1/10** |
 | p50 <=15 s / p95 <=45 s on selected free-tier model | 2.125 / 5.91675 s on paid Vertex | Latency thresholds PASS; original free-tier condition not established by this run |
 
 ## Historical v5 edge evaluation
@@ -332,7 +332,7 @@ Only INC-00258 delivers guidance where clarification was expected. **Documented,
 
 ## Dev selection results
 
-Completed Vertex snapshot comparisons: 66 tickets each (24 L1 / 42 L2, eight pilot). Costs are coordinator ledger observations in the execution log, not fields in report JSON.
+Completed Vertex snapshot comparisons: 66 tickets each (24 L1 / 42 L2, eight pilot). Costs are ledger observations in the execution log, not fields in report JSON.
 
 | Vertex dev run | Correct | Macro-F1 | Gold L2 -> L1 | Unsafe L1 | Attempts | p50 / p95 s | USD |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -377,7 +377,7 @@ The low overall delivery count partly reflects pilot scope, but even pilot deliv
 
 ### Latency discrepancy
 
-The coordinator has reconciled the earlier p95 discrepancy: an ad-hoc wrong index produced the old narrative values. The authoritative values are the saved report JSON and replay below, using the implemented interpolated percentile. Earlier narrative figures are superseded in the execution log and should not be used.
+The earlier p95 discrepancy has been reconciled: an ad-hoc wrong index produced the old narrative values. The authoritative values are the saved report JSON and replay below, using the implemented interpolated percentile. Earlier narrative figures are superseded in the execution log and should not be used.
 
 | Run | Authoritative replay p95 | Replay p50 | Tickets |
 |---|---:|---:|---:|
@@ -386,7 +386,7 @@ The coordinator has reconciled the earlier p95 discrepancy: an ad-hoc wrong inde
 | Snapshot p3 | 34.37 s | 6.50 s | 66 |
 | Fresh p1 | 42.30 s | 7.45 s | 66 |
 
-Reproduction: `uv run servewell eval report dev-snap-p1 dev-snap-p2 dev-snap-p3 dev-fresh-p1`. Captured replay: `outputs/smoke/dispatch-05-replayed-dev-reports.json`. Reporter uses linear interpolation at `(n-1)*fraction` over saved end-to-end ticket latencies. Do not confuse this with per-attempt HTTP latency or exclude failures/retries without labeling that different population. No percentile implementation was changed in this docs dispatch.
+Reproduction: `uv run servewell eval report dev-snap-p1 dev-snap-p2 dev-snap-p3 dev-fresh-p1`. Captured replay: `outputs/smoke/dispatch-05-replayed-dev-reports.json`. Reporter uses linear interpolation at `(n-1)*fraction` over saved end-to-end ticket latencies. Do not confuse this with per-attempt HTTP latency or exclude failures/retries without labeling that different population. No percentile implementation was changed in this docs change.
 
 
 ## Historical free-tier frozen-v2 and supplementary retries
@@ -427,11 +427,11 @@ uv run servewell eval run-frozen --manifest frozen-v5-vertex --max-calls 480
 uv run servewell eval edge --manifest frozen-v5-vertex --max-calls 70
 ```
 
-Saved manifests/ledgers define configuration. Current source may correctly refuse resume of older runs. Historical JSON still has partial_metrics_are_lower_bounds; dispatch 08 replaced the blanket flag in newly generated reports with scoped partial_lower_bounds. No saved report was rewritten.
+Saved manifests/ledgers define configuration. Current source may correctly refuse resume of older runs. Historical JSON still has partial_metrics_are_lower_bounds; change 08 replaced the blanket flag in newly generated reports with scoped partial_lower_bounds. No saved report was rewritten.
 
 ## Pending acceptance and limits
 
-PENDING: owner usability verdicts, 36 qualitative edge judgments, panel-supplied unseen-ticket acceptance and timed 12-minute rehearsal. Saved live demonstrations exist and do not replace those gates. Production load, business-hour SLAs, handling-time savings, review effort, ROI and billing-console reconciliation remain unmeasured. Synthetic correlated labels and lexical heuristics limit generalization; deterministic flag absence does not establish semantic safety.
+PENDING: owner usability verdicts, 36 qualitative edge judgments, pilot acceptance with client-supplied unseen tickets and a timed 12-minute end-to-end run. Saved live demonstrations exist and do not replace those gates. Production load, business-hour SLAs, handling-time savings, review effort, ROI and billing-console reconciliation remain unmeasured. Synthetic correlated labels and lexical heuristics limit generalization; deterministic flag absence does not establish semantic safety.
 
 
 ## v6 vs v5 routing change

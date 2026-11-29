@@ -1,7 +1,7 @@
 # Architecture
 
 
-The implemented CLI simulates platform building blocks locally. It is not a deployed phData platform. Source links identify ownership; [ADRs](decisions/README.md) explain choices. Official frozen-v8-vertex metrics are recorded in [evaluation](evaluation.md); v7 R12 sample passes 9/10; v8 R13 passes 10/10 sampled and 25/26 pool; qualitative edges and rehearsal remain pending.
+The implemented CLI simulates platform building blocks locally. It is not a deployed phData platform. Source links identify ownership; [ADRs](decisions/README.md) explain choices. Official frozen-v8-vertex metrics are recorded in [evaluation](evaluation.md); the v7 independent review passes 9/10 sampled; the v8 final independent review passes 10/10 sampled and 25/26 pool; qualitative edge judgments and a timed end-to-end run remain pending.
 
 ## Current v8 guard behavior
 
@@ -9,9 +9,9 @@ The deterministic two-call workflow is unchanged. V8 identities are GUARD `draft
 
 Escalation criteria match cited KB escalation lines and visible preconditions, with distinct SOP requester, observed-unknown-error and attributed snapshot-history bases. Collection bullets are not criteria. Collection fallback selects one relevant runbook section, deduplicates and caps at six. Provenance distinguishes suggested actions from verified completed work. Source-quoted orientation, reload and power repairs may cite loader-verified full KB outside retrieval; those additions are not raw retrieval hits.
 
-Dispatch 12f extends the head-cleaning audience rule to cross-sentence pronouns and alcohol-cleaning wording, seeds settings-procedure gating from every IT-gated chunk step, preserves self-restoring power-cycle steps, exempts FAQ-endorsed queue clearing and omits an empty prerequisite header. These are general deterministic rules, not ticket-ID branches. Full details/tests belong to sw-grok-exec; this documentation step does not edit runtime code. KB width/IPA conflicts and human approval remain explicit.
+Change 12f extends the head-cleaning audience rule to cross-sentence pronouns and alcohol-cleaning wording, seeds settings-procedure gating from every IT-gated chunk step, preserves self-restoring power-cycle steps, exempts FAQ-endorsed queue clearing and omits an empty prerequisite header. These are general deterministic rules, not ticket-ID branches. Full details are in the guard code and its tests; this documentation does not change runtime code. KB width/IPA conflicts and human approval remain explicit.
 
-Rules remain lexical heuristics, not semantic proof. A combined power-cycle sentence can still require sequence review; orientation checks can be thin without a confirming test. Independent R13 records 10/10 sample and 25/26 full-pool usable. One borderline unusable draft and six judged wrong deferrals remain. V8 delivered 26/52 pilot drafts; delivery is not usability or device resolution. Guard changes followed seen test reviews, so post-test tuning is disclosed. [Evaluation](evaluation.md) and the independent scorecard preserve actual limits.
+Rules remain lexical heuristics, not semantic proof. A combined power-cycle sentence can still require sequence review; orientation checks can be thin without a confirming test. The final independent review records 10/10 sample and 25/26 full-pool usable. One borderline unusable draft and six judged wrong deferrals remain. V8 delivered 26/52 pilot drafts; delivery is not usability or device resolution. Guard changes followed seen test reviews, so post-test tuning is disclosed. [Evaluation](evaluation.md) and the independent scorecard preserve actual limits.
 
 
 ## Components and state

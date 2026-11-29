@@ -13,11 +13,12 @@ DEV = ("dev-fresh-p1", "dev-snap-p1", "dev-snap-p2", "dev-snap-p3", "dev-snap-vx
        "dev-snap-vx36low-p1", "dev-snap-vx36med-p1", "dev-snap-v6-31lite", "dev-fresh-v6-31lite",
        "dev-snap-v6-35lite", "dev-fresh-v6-35lite")
 SMOKE = {"demo1": "Unsupported escalation", "demo2": "Undocumented system", "demo4": "Printer offline", "demo5": "Paper jam"}
+# (version, sampled usable, full pool, review). The console shows the review as the row's hover text.
 USABILITY = (
-    ("v5", "1/10", "", "R08 · owner accepted", "docs/reviews/owner-review-scorecard-independent.md"),
-    ("v6", "5/10", "", "R10 · independent", "docs/reviews/owner-review-scorecard-v6-independent.md"),
-    ("v7", "9/10", "27/29", "R12 · independent", "docs/reviews/owner-review-scorecard-v7-independent.md"),
-    ("v8", "10/10", "25/26", "R13 · independent", "docs/reviews/owner-review-scorecard-v8-independent.md"),
+    ("v5", "1/10", "", "accepted review"),
+    ("v6", "5/10", "", "independent review"),
+    ("v7", "9/10", "27/29", "independent review"),
+    ("v8", "10/10", "25/26", "independent review"),
 )
 
 

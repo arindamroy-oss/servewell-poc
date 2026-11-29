@@ -12,7 +12,7 @@ Use frozen 66 dev / 154 test labeled tickets and 36 separate author-evaluated ed
 
 Dev majority baseline was 42/66. The snapshot-only analyst-history rule was 54/66. Historical free-tier runs and retries remain separate in the evaluation record. [Evaluation](../evaluation.md)
 
-**Current v8, 2026-11-20.** Vertex snapshot routing is 128/154 and fresh is 117/154. Each task has delivery 14/154, coverage 152/154, two abstentions and zero unavailable. Edge automated checks passed 31/36. All 36 qualitative edge judgments are pending. Independent R13 judged 10/10 sampled and 25/26 eligible pilot drafts usable. [V8 evaluation](../evaluation.md), v8 manifest
+**Current v8, 2026-11-20.** Vertex snapshot routing is 128/154 and fresh is 117/154. Each task has delivery 14/154, coverage 152/154, two abstentions and zero unavailable. Edge automated checks passed 31/36. All 36 qualitative edge judgments are pending. The final independent review judged 10/10 sampled and 25/26 eligible pilot drafts usable. [V8 evaluation](../evaluation.md), v8 manifest
 
 **Historical v5.** Snapshot routing was 130/154 and fresh was 121/154. Delivery was 17/154 per task, with three abstentions and zero unavailable in each task. [Historical v5 evaluation](../evaluation.md#historical-v5-evidence-and-earlier-analysis), v5 manifest
 
